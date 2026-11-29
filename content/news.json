@@ -1,6 +1,6 @@
 {
  "week": "w/c 23 Nov 2026",
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "featuredTopics": [
   "art-fairs",
   "expressionism",
@@ -9,6 +9,68 @@
   "modern-british"
  ],
  "items": [
+  {
+   "id": "2026-11-iraq-museum-reopens",
+   "date": "2026-11-26",
+   "topic": "national-gallery",
+   "level": 2,
+   "headline": "Baghdad’s Iraq Museum reopens on 1 December",
+   "summary": "The Iraq Museum in Baghdad reopens on 1 December after nearly two years closed, with new Islamic galleries.",
+   "question": "Baghdad’s Iraq Museum holds treasures from which ancient land?",
+   "options": [
+    "Mesopotamia",
+    "Ancient Egypt",
+    "Ancient Greece",
+    "The Maya world"
+   ],
+   "answer": 0,
+   "explain": "Mesopotamia, the land between the Tigris and Euphrates rivers, was home to the Sumerians, Babylonians and Assyrians.",
+   "notes": {
+    "Ancient Egypt": "Egypt’s great collection is in the Grand Egyptian Museum, beside the pyramids of Giza."
+   },
+   "source": "https://hyperallergic.com/iraq-reopens-and-invites-you-to-visit-its-museums/",
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Warka_vase_%28background_retouched%29.jpg/960px-Warka_vase_%28background_retouched%29.jpg",
+    "artist": "Sumerian",
+    "title": "Warka Vase",
+    "year": -3000,
+    "yearLabel": "c.3000 BC",
+    "approx": true,
+    "place": "Iraq Museum, Baghdad",
+    "credit": "Wikimedia Commons"
+   }
+  },
+  {
+   "id": "2026-11-bayeux-report",
+   "date": "2026-11-27",
+   "topic": "national-gallery",
+   "level": 2,
+   "headline": "Bayeux Tapestry came through its trip to London",
+   "summary": "A final condition report found only minor damage, two areas of broken fibres and new folds, after its move to the British Museum in London.",
+   "question": "The Bayeux Tapestry, now in London, tells the story of which battle?",
+   "options": [
+    "Battle of Hastings",
+    "Battle of Agincourt",
+    "Battle of Bosworth",
+    "Battle of Waterloo"
+   ],
+   "answer": 0,
+   "explain": "It shows the Norman conquest of England, ending with William of Normandy’s victory at Hastings in 1066.",
+   "notes": {
+    "Battle of Agincourt": "Henry V won at Agincourt in 1415, more than 300 years after the tapestry was made.",
+    "Battle of Bosworth": "Bosworth, in 1485, put Henry VII, the first Tudor king, on the throne."
+   },
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Odo_bayeux_tapestry.png/960px-Odo_bayeux_tapestry.png",
+    "artist": "Unknown embroiderers",
+    "title": "Bayeux Tapestry (detail): Bishop Odo at Hastings",
+    "year": 1070,
+    "approx": true,
+    "place": "British Museum, London (on loan)",
+    "credit": "Wikimedia Commons",
+    "page": "https://www.britishmuseum.org/exhibitions/bayeux-tapestry"
+   }
+  },
   {
    "id": "2026-11-bern-klee-director",
    "date": "2026-11-26",
@@ -223,33 +285,6 @@
     "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Moor,_three_piece_sculpture_vertebrae_,1968-1969.jpg/960px-Moor,_three_piece_sculpture_vertebrae_,1968-1969.jpg",
     "photo": true,
     "title": "Henry Moore, Vertebrae, 1968–69 (Israel Museum). The Dallas Piece is a larger version."
-   }
-  },
-  {
-   "id": "2026-11-venice-closes",
-   "date": "2026-11-22",
-   "topic": "art-fairs",
-   "level": 3,
-   "headline": "Venice Biennale closes after a record turnout of nations",
-   "summary": "The 61st Venice Biennale, In Minor Keys, closed on 22 November after drawing 714,015 visitors.",
-   "question": "What record did the 2026 Venice Biennale set?",
-   "options": [
-    "Most countries ever taking part",
-    "Most visitors ever",
-    "Longest run ever",
-    "First edition held outside Venice"
-   ],
-   "answer": 0,
-   "explain": "A record 100 countries had their own national exhibitions at this edition.",
-   "notes": {
-    "Longest run ever": "It actually ran about three weeks shorter than earlier editions, from 9 May to 22 November.",
-    "First edition held outside Venice": "This edition was held in Venice, the city that gives the Biennale its name."
-   },
-   "source": "https://www.labiennale.org/en/news/biennale-arte-2026-koyo-kouoh-closes-high-note-714015-visitors",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Cannaregio%2C_30100_Venice%2C_Italy_-_panoramio_%28206%29.jpg/960px-Cannaregio%2C_30100_Venice%2C_Italy_-_panoramio_%28206%29.jpg",
-    "photo": true,
-    "title": "The Giardini in Venice, home of the Biennale national pavilions"
    }
   }
  ]
