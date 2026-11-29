@@ -4379,7 +4379,13 @@
    "page": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Two_Men_Contemplating_the_Moon_-_Google_Art_Project.jpg",
    "hw": 0.801,
    "hook": "Two figures, seen from behind, watch a thin moon rise beyond a bare tree.",
-   "why": "Two figures seen from behind beside a dead tree under the moon: Romantic mood and longing."
+   "why": "Two figures seen from behind beside a dead tree under the moon: Romantic mood and longing.",
+   "crop": [
+    0.3,
+    0.373,
+    0.899,
+    1
+   ]
   },
   {
    "id": "onchi-hagiwara",
@@ -4453,7 +4459,13 @@
    "hook": "A print from the year he died.",
    "why": "Mother and child reduced to simple printed shapes: Onchi's late, near-abstract style.",
    "solo": true,
-   "era": "Japanese creative prints"
+   "era": "Japanese creative prints",
+   "crop": [
+    0.06,
+    0.046,
+    0.925,
+    0.962
+   ]
   }
  ]
 }

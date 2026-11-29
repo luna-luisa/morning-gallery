@@ -1,6 +1,8 @@
 {
  "checked": "2026-11-29",
- "broken": {},
+ "broken": {
+  "gordon-square-plaques": "failed (unknown)"
+ },
  "hw": {
   "mona-lisa": 1.491,
   "last-supper": 0.5,
@@ -170,7 +172,6 @@
   "gris-breakfast": 1.364,
   "slodki-cabaret-voltaire-poster": 1.623,
   "saatchi-gallery-chelsea": 0.666,
-  "gordon-square-plaques": 1.333,
   "fry-plaque-fitzroy-square": 0.75,
   "henry-tate-plaque": 1.333,
   "lawrence-angerstein": 1.27,
@@ -294,6 +295,15 @@
   "kand-circles": 1.019,
   "kand-accent-pink": 1.235,
   "kand-blue-rider": 0.96,
-  "kand-blue-mountain": 1.081
+  "kand-blue-mountain": 1.081,
+  "friedrich-monk": 0.636,
+  "friedrich-chalk-cliffs": 1.259,
+  "friedrich-sea-of-ice": 0.748,
+  "friedrich-two-men": 0.801,
+  "onchi-hagiwara": 1.264,
+  "onchi-still-life": 0.926,
+  "onchi-lyric-12": 1.467,
+  "onchi-lyric-23": 1.485,
+  "onchi-mother-child": 1.16
  }
 }
