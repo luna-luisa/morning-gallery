@@ -834,7 +834,8 @@
     "british18c",
     "preraphaelites",
     "realism",
-    "tate"
+    "tate",
+    "caspar-david-friedrich"
    ],
    "intro": [
     {
@@ -1726,7 +1727,8 @@
     "impressionism",
     "postimpressionism",
     "van-gogh",
-    "mary-cassatt"
+    "mary-cassatt",
+    "koshiro-onchi"
    ],
    "intro": [
     {
@@ -2182,6 +2184,32 @@
      ],
      "explain": "The National Museum in Oslo.",
      "art": "scream"
+    },
+    {
+     "id": "expressionism-8",
+     "level": 3,
+     "q": "In 1911 Kirchner moved to which city, whose streets and nightlife he painted in sharp, jagged scenes?",
+     "options": [
+      "Berlin",
+      "Paris",
+      "Munich",
+      "Vienna"
+     ],
+     "explain": "His Berlin street scenes, like Potsdamer Platz (1914), show the city as glamorous but anxious.",
+     "reveal": "kirchner-potsdamer-platz"
+    },
+    {
+     "id": "expressionism-9",
+     "level": 5,
+     "q": "In Self-Portrait as a Soldier (1915), what has Kirchner painted himself without?",
+     "options": [
+      "His right hand",
+      "His left eye",
+      "His uniform",
+      "His shadow"
+     ],
+     "explain": "He had not lost his hand. The wound is often read as his fear that the war would end his life as a painter.",
+     "reveal": "kirchner-soldier"
     }
    ],
    "as": "Expressionist",
@@ -2360,7 +2388,8 @@
     "expressionism",
     "abexp",
     "hilma-af-klint",
-    "kandinsky"
+    "kandinsky",
+    "koshiro-onchi"
    ],
    "intro": [
     {
@@ -2482,6 +2511,19 @@
       "Salon des Refusés"
      ],
      "explain": "Said 'zero-ten'. The zero is often read as starting painting again from nothing.",
+     "reveal": "black-square"
+    },
+    {
+     "id": "abstraction-9",
+     "level": 4,
+     "q": "At its first showing in 1915, where did Malevich hang Black Square?",
+     "options": [
+      "High across a corner, where a Russian home places an icon",
+      "Flat on the floor",
+      "Upside down by the door",
+      "Alone in an empty room"
+     ],
+     "explain": "Hanging it in the icon's place showed he meant it as something almost sacred.",
      "reveal": "black-square"
     }
    ],
@@ -3175,6 +3217,32 @@
      ],
      "explain": "Born in Lisbon, she settled in London.",
      "art": "rego-dance"
+    },
+    {
+     "id": "modern-british-8",
+     "level": 4,
+     "q": "Francis Bacon's Three Studies for Figures at the Base of a Crucifixion (Tate, London) shocked visitors when first shown in London in…",
+     "options": [
+      "1945",
+      "1925",
+      "1965",
+      "1985"
+     ],
+     "explain": "It went on show in April 1945, in the last weeks of the Second World War.",
+     "reveal": "three-studies"
+    },
+    {
+     "id": "modern-british-9",
+     "level": 5,
+     "q": "Paul Nash based Totes Meer (Tate, London) on a dump of wrecked aircraft near which city?",
+     "options": [
+      "Oxford",
+      "Cambridge",
+      "Bristol",
+      "Leeds"
+     ],
+     "explain": "He sketched and photographed the dump at Cowley, then painted the planes as a frozen sea.",
+     "reveal": "totes-meer"
     }
    ],
    "as": "modern British art",
@@ -3200,7 +3268,7 @@
    "intro": [
     {
      "title": "Freeze, 1988",
-     "text": "A loud, shocking generation of London artists in the 1990s. It began when student Damien Hirst organised a show called Freeze in an empty Docklands building.",
+     "text": "The Young British Artists (YBAs): a loud, shocking generation of London artists in the 1990s. It began when student Damien Hirst organised a show called Freeze in an empty Docklands building.",
      "art": "pharmacy"
     },
     {
@@ -3218,7 +3286,7 @@
     {
      "id": "yba-1",
      "level": 1,
-     "q": "Which show launched the YBAs in 1988?",
+     "q": "Which 1988 show launched the Young British Artists (YBAs)?",
      "options": [
       "Freeze",
       "Sensation",
@@ -3231,14 +3299,14 @@
     {
      "id": "yba-2",
      "level": 1,
-     "q": "Who was the YBAs' big collector?",
+     "q": "Who was the big collector behind the Young British Artists?",
      "options": [
       "Charles Saatchi",
       "Peggy Guggenheim",
       "Nicholas Serota",
       "Larry Gagosian"
      ],
-     "explain": "His 'Sensation' show went to the RA in 1997.",
+     "explain": "His collection became the Sensation show at the Royal Academy, London, in 1997.",
      "reveal": "saatchi-gallery-chelsea"
     },
     {
@@ -3822,14 +3890,14 @@
     {
      "id": "royal-academy-4",
      "level": 4,
-     "q": "Which controversial YBA show did the RA host in 1997?",
+     "q": "In 1997 the Royal Academy in London showed a shocking collection of work by young British artists. What was the show called?",
      "options": [
       "Sensation",
       "Freeze",
       "Frieze",
       "Brilliant!"
      ],
-     "explain": "Charles Saatchi's collection.",
+     "explain": "Sensation showed Charles Saatchi's collection of Young British Artists (YBAs).",
      "reveal": "burlington"
     }
    ]
@@ -4760,7 +4828,7 @@
    "fade": true,
    "look": "Black figures painted at the centre of the grand traditions of Western painting",
    "span": "from the 1980s",
-   "year": 2016,
+   "year": 1980,
    "timeline": true,
    "as": "by a painter of Black figuration",
    "related": [
@@ -4939,7 +5007,7 @@
    "fade": true,
    "look": "whole rooms you walk into, made of light, mirrors, sound and everyday things",
    "span": "from the 1960s",
-   "year": 2000,
+   "year": 1960,
    "intro": [
     {
      "title": "Step inside",
@@ -5031,7 +5099,7 @@
    "fade": true,
    "look": "science fiction, history and myth imagining new Black futures",
    "span": "from the 1990s",
-   "year": 2019,
+   "year": 1993,
    "timeline": true,
    "related": [
     "surrealism",
@@ -5298,7 +5366,7 @@
    "fade": true,
    "look": "moving images on screens and projections, made for the gallery",
    "span": "from the 1960s",
-   "year": 1995,
+   "year": 1965,
    "timeline": true,
    "related": [
     "popart",
@@ -8354,6 +8422,412 @@
    "to": 1944,
    "fade": false,
    "look": "bright circles, lines and patches of colour that seem to sing like music"
+  },
+  "caspar-david-friedrich": {
+   "name": "Caspar David Friedrich",
+   "kind": "artist",
+   "group": "next",
+   "movement": "romanticism",
+   "era": "Romanticism",
+   "year": 1818,
+   "span": "1774–1840",
+   "timeline": false,
+   "related": [
+    "romanticism",
+    "modern-british",
+    "abexp"
+   ],
+   "intro": [
+    {
+     "title": "Who was he?",
+     "text": "A German painter (1774–1840) who spent his working life in Dresden. He painted lonely landscapes: misty mountains, empty shores and moonlit skies, full of quiet feeling.",
+     "art": "friedrich-monk"
+    },
+    {
+     "title": "Part of Romanticism",
+     "text": "He made landscape a picture of feeling and faith, not just a view. Out of fashion by the time he died, he was rediscovered in the early 1900s and is now one of Germany's best-loved painters.",
+     "art": "friedrich-sea-of-ice"
+    },
+    {
+     "title": "Look for",
+     "text": "Small figures seen from behind, gazing at fog, sea or moon, so you stand in their place. Bare trees, ruins and crosses hint at death and hope.",
+     "art": "friedrich-two-men"
+    }
+   ],
+   "questions": [
+    {
+     "id": "caspar-david-friedrich-1",
+     "level": 1,
+     "q": "Caspar David Friedrich was a painter from which country?",
+     "options": [
+      "Germany",
+      "France",
+      "England",
+      "The Netherlands"
+     ],
+     "explain": "Born on the Baltic coast in 1774, he settled in Dresden.",
+     "reveal": "friedrich-monk"
+    },
+    {
+     "id": "caspar-david-friedrich-2",
+     "level": 1,
+     "q": "What did Friedrich mostly paint?",
+     "options": [
+      "Landscapes",
+      "Portraits",
+      "Battle scenes",
+      "Still lifes of fruit"
+     ],
+     "explain": "Mountains, seas, forests and skies, often with a few small figures.",
+     "reveal": "friedrich-chalk-cliffs"
+    },
+    {
+     "id": "caspar-david-friedrich-3",
+     "level": 1,
+     "q": "How do we usually see the people in Friedrich's paintings?",
+     "options": [
+      "From behind",
+      "Face on",
+      "From above",
+      "Asleep"
+     ],
+     "explain": "Seeing them from the back invites you to stand in their place and share the view.",
+     "reveal": "wanderer"
+    },
+    {
+     "id": "caspar-david-friedrich-4",
+     "level": 1,
+     "q": "Which German city did Friedrich settle in for the rest of his life?",
+     "options": [
+      "Dresden",
+      "Berlin",
+      "Munich",
+      "Hamburg"
+     ],
+     "explain": "He moved there in 1798 and died there in 1840."
+    },
+    {
+     "id": "caspar-david-friedrich-5",
+     "level": 1,
+     "q": "Which movement was Friedrich part of?",
+     "options": [
+      "Romanticism",
+      "Impressionism",
+      "Cubism",
+      "Pop Art"
+     ],
+     "explain": "Like Turner and Constable, he made nature a subject of deep feeling.",
+     "reveal": "friedrich-sea-of-ice"
+    },
+    {
+     "id": "caspar-david-friedrich-6",
+     "level": 2,
+     "q": "Which three of these did Friedrich paint?",
+     "options": [
+      "Wanderer above the Sea of Fog",
+      "The Sea of Ice",
+      "The Monk by the Sea",
+      "The Hay Wain",
+      "The Fighting Temeraire",
+      "Liberty Leading the People"
+     ],
+     "correct": 3,
+     "explain": "The Hay Wain is by Constable, The Fighting Temeraire by Turner and Liberty Leading the People by Delacroix."
+    },
+    {
+     "id": "caspar-david-friedrich-7",
+     "level": 2,
+     "q": "Friedrich painted the white cliffs of Rügen, an island in which sea?",
+     "options": [
+      "The Baltic Sea",
+      "The North Sea",
+      "The Mediterranean",
+      "The Atlantic"
+     ],
+     "explain": "He grew up on the Baltic coast and often went back to sketch.",
+     "reveal": "friedrich-chalk-cliffs"
+    },
+    {
+     "id": "caspar-david-friedrich-8",
+     "level": 3,
+     "q": "Chalk Cliffs on Rügen (about 1818) was painted after what?",
+     "options": [
+      "His honeymoon",
+      "A shipwreck",
+      "A long illness",
+      "A trip to Italy"
+     ],
+     "explain": "He married Caroline Bommer in 1818, and his colours grew brighter.",
+     "reveal": "friedrich-chalk-cliffs"
+    },
+    {
+     "id": "caspar-david-friedrich-9",
+     "level": 3,
+     "q": "In The Sea of Ice (1823–24), what lies wrecked among the heaped slabs of ice?",
+     "options": [
+      "A ship",
+      "A church",
+      "A bridge",
+      "A tent"
+     ],
+     "explain": "A grim picture of human hopes defeated by nature. It was still unsold when he died in 1840.",
+     "reveal": "friedrich-sea-of-ice"
+    },
+    {
+     "id": "caspar-david-friedrich-10",
+     "level": 4,
+     "q": "Which famous German writer praised Friedrich's drawings at an art competition in Weimar in 1805?",
+     "options": [
+      "Johann Wolfgang von Goethe",
+      "Heinrich Heine",
+      "Thomas Mann",
+      "Bertolt Brecht"
+     ],
+     "explain": "Goethe ran the competition, and Friedrich won a prize."
+    },
+    {
+     "id": "caspar-david-friedrich-11",
+     "level": 4,
+     "q": "Why did his Cross in the Mountains (1808) cause a row?",
+     "options": [
+      "It used a landscape as an altarpiece",
+      "It showed a nude saint",
+      "It was painted on glass",
+      "It mocked the king"
+     ],
+     "explain": "A critic said landscape had no place on an altar. It was his first painting to be widely talked about."
+    },
+    {
+     "id": "caspar-david-friedrich-12",
+     "level": 5,
+     "q": "Which British painting is often said to echo The Sea of Ice?",
+     "options": [
+      "Paul Nash's Totes Meer",
+      "Francis Bacon's Three Studies for Figures at the Base of a Crucifixion",
+      "Stanley Spencer's The Resurrection, Cookham",
+      "David Hockney's A Bigger Splash"
+     ],
+     "explain": "Nash painted a sea of wrecked aircraft in 1940–41, like Friedrich's frozen sea.",
+     "reveal": "totes-meer"
+    },
+    {
+     "id": "caspar-david-friedrich-13",
+     "level": 5,
+     "q": "Art historian Robert Rosenblum compared The Monk by the Sea to the work of which American painter?",
+     "options": [
+      "Mark Rothko",
+      "Andy Warhol",
+      "Edward Hopper",
+      "Roy Lichtenstein"
+     ],
+     "explain": "In 1961 he linked Friedrich's vast, empty sky to Rothko's glowing fields of colour.",
+     "reveal": "friedrich-monk"
+    }
+   ],
+   "from": 1798,
+   "to": 1840,
+   "fade": false,
+   "look": "lonely, misty landscapes with small figures seen from behind, under vast skies"
+  },
+  "koshiro-onchi": {
+   "name": "Koshiro Onchi",
+   "kind": "artist",
+   "group": "next",
+   "movement": "abstraction",
+   "era": "Abstract art",
+   "year": 1930,
+   "span": "1891–1955",
+   "timeline": false,
+   "related": [
+    "abstraction",
+    "edo-japan",
+    "kandinsky"
+   ],
+   "intro": [
+    {
+     "title": "Who was he?",
+     "text": "A Japanese artist (1891–1955) from Tokyo, best known for woodblock prints: portraits, city scenes and, above all, bold abstract shapes. He also designed over a thousand books.",
+     "art": "onchi-hagiwara"
+    },
+    {
+     "title": "Creative prints",
+     "text": "He led Japan's creative print movement (sōsaku-hanga), where the artist, not a publisher with a team of craftsmen, was in charge of every print. He was also an early pioneer of abstract prints in Japan.",
+     "art": "onchi-still-life"
+    },
+    {
+     "title": "Look for",
+     "text": "Soft, floating shapes and grainy textures, sometimes printed from leaves, string or paper, meant to show a feeling rather than a scene.",
+     "art": "onchi-lyric-12"
+    }
+   ],
+   "questions": [
+    {
+     "id": "koshiro-onchi-1",
+     "level": 1,
+     "q": "Which country was Koshiro Onchi from?",
+     "options": [
+      "Japan",
+      "China",
+      "Korea",
+      "France"
+     ],
+     "explain": "He was born in Tokyo in 1891 and died there in 1955.",
+     "reveal": "onchi-hagiwara"
+    },
+    {
+     "id": "koshiro-onchi-2",
+     "level": 1,
+     "q": "What kind of art is Onchi best known for?",
+     "options": [
+      "Woodblock prints",
+      "Oil paintings",
+      "Marble sculptures",
+      "Stained glass"
+     ],
+     "explain": "Images carved into wood, inked and printed onto paper.",
+     "reveal": "onchi-lyric-23"
+    },
+    {
+     "id": "koshiro-onchi-3",
+     "level": 1,
+     "q": "In which city was Onchi born?",
+     "options": [
+      "Tokyo",
+      "Kyoto",
+      "Osaka",
+      "Nagasaki"
+     ],
+     "explain": "He lived and worked there all his life."
+    },
+    {
+     "id": "koshiro-onchi-4",
+     "level": 1,
+     "q": "What kind of picture is his Lyric No. 12: Uncertain Hope (1951)?",
+     "options": [
+      "Abstract",
+      "A portrait",
+      "A landscape",
+      "A battle scene"
+     ],
+     "explain": "After the war he turned fully to abstract prints.",
+     "reveal": "onchi-lyric-12"
+    },
+    {
+     "id": "koshiro-onchi-5",
+     "level": 1,
+     "q": "In Japan's creative print movement, what was the big idea?",
+     "options": [
+      "The artist made the print themselves",
+      "Prints copied famous paintings",
+      "A publisher hired teams to make prints",
+      "Prints were made by machine"
+     ],
+     "explain": "Older Japanese prints were made by teams of designer, carver and printer. These artists wanted the print to be their own."
+    },
+    {
+     "id": "koshiro-onchi-6",
+     "level": 2,
+     "q": "His Portrait of Hagiwara Sakutarō (1943) shows a famous…",
+     "options": [
+      "Poet",
+      "Emperor",
+      "Kabuki actor",
+      "Sumo wrestler"
+     ],
+     "explain": "Hagiwara, a leading modern Japanese poet, had died the year before.",
+     "reveal": "onchi-hagiwara"
+    },
+    {
+     "id": "koshiro-onchi-7",
+     "level": 2,
+     "q": "Besides prints, which art did Onchi explore in the 1930s?",
+     "options": [
+      "Photography",
+      "Opera",
+      "Ballet",
+      "Car design"
+     ],
+     "explain": "He photographed plants and objects and made photograms, pictures made without a camera."
+    },
+    {
+     "id": "koshiro-onchi-8",
+     "level": 3,
+     "q": "Onchi designed more than 1,000 of what?",
+     "options": [
+      "Books",
+      "Kimonos",
+      "Gardens",
+      "Stamps"
+     ],
+     "explain": "Prints alone could not pay the bills, so he worked as a book designer."
+    },
+    {
+     "id": "koshiro-onchi-9",
+     "level": 3,
+     "q": "What did he call many of his abstract prints, after a word for poetry that expresses feeling?",
+     "options": [
+      "Lyric",
+      "Sonnet",
+      "Haiku",
+      "Ballad"
+     ],
+     "explain": "He called this kind of work lyrique: art for the heart, not the mind.",
+     "reveal": "onchi-lyric-23"
+    },
+    {
+     "id": "koshiro-onchi-10",
+     "level": 4,
+     "q": "From 1939 young printmakers met once a month at Onchi's home. What was the group called?",
+     "options": [
+      "The First Thursday Society",
+      "The Sunday Painters",
+      "The Midnight Club",
+      "The Blue Rider"
+     ],
+     "explain": "It kept print artists together through the war years."
+    },
+    {
+     "id": "koshiro-onchi-11",
+     "level": 4,
+     "q": "In 1953 he printed a self-portrait from a board with what wound onto it?",
+     "options": [
+      "Thick string",
+      "Feathers",
+      "Coins",
+      "Rice"
+     ],
+     "explain": "He glued butcher's cord into the outline of a face, then printed from it."
+    },
+    {
+     "id": "koshiro-onchi-12",
+     "level": 5,
+     "q": "After which event did Onchi turn fully to abstract art?",
+     "options": [
+      "The Second World War",
+      "The 1923 Tokyo earthquake",
+      "The 1964 Tokyo Olympics",
+      "The First World War"
+     ],
+     "explain": "Abstract art had been banned in Japan during the war. Afterwards he made it his main work.",
+     "reveal": "onchi-lyric-12"
+    },
+    {
+     "id": "koshiro-onchi-13",
+     "level": 5,
+     "q": "Which international show in 1951 marked a turning point for Japanese creative prints?",
+     "options": [
+      "The São Paulo Biennial",
+      "The Venice Biennale",
+      "Documenta",
+      "The Armory Show"
+     ],
+     "explain": "Two Japanese printmakers won prizes there, and the movement gained respect at home."
+    }
+   ],
+   "from": 1914,
+   "to": 1955,
+   "fade": false,
+   "look": "woodblock prints of soft, floating abstract shapes and textures"
   }
  }
 }

@@ -1,11 +1,12 @@
 {
- "updated": "2026-11-26",
+ "updated": "2026-11-29",
  "note": "Current exhibitions by area. Kept up to date by the daily task. 'place' must match content/places.json for a photo; otherwise 'art' (a works.json id) is shown.",
  "areas": {
   "London": {
    "aliases": [
     "london",
-    "greater london"
+    "greater london",
+    "tulse hill"
    ],
    "items": [
     {
@@ -242,6 +243,34 @@
      "blurb": "A three-part video work on many screens (1990) by a pioneer of video art.",
      "from": "2026-04-01",
      "url": "https://ludwigforum.de/en/event/nam-june-paik-earth-moon-sun/"
+    }
+   ]
+  },
+  "Hamburg": {
+   "aliases": [
+    "hamburg"
+   ],
+   "items": [
+    {
+     "id": "hk-novros",
+     "title": "David Novros: Painting",
+     "venue": "Hamburger Kunsthalle",
+     "place": "Hamburger Kunsthalle",
+     "until": "2027-02-21",
+     "topic": "abstraction",
+     "blurb": "A retrospective of the American abstract painter, with more than 50 paintings, reliefs and works on paper.",
+     "from": "2026-10-09",
+     "url": "https://www.hamburger-kunsthalle.de/en/exhibitions/david-novros"
+    },
+    {
+     "id": "hk-impressionism",
+     "title": "Impressionism: Franco-German Encounters",
+     "venue": "Hamburger Kunsthalle",
+     "place": "Hamburger Kunsthalle",
+     "until": "2027-11-14",
+     "topic": "impressionism",
+     "blurb": "French and German Impressionist painting side by side.",
+     "url": "https://www.hamburger-kunsthalle.de/en/exhibitions/impressionism"
     }
    ]
   }

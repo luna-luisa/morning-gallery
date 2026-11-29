@@ -271,6 +271,112 @@
      "explain": "After the Second World War, New York painters took abstraction bigger and looser."
     }
    ]
+  },
+  {
+   "id": "dada-surrealism",
+   "title": "Dada or Surrealism?",
+   "topics": [
+    "dada",
+    "surrealism"
+   ],
+   "added": "2026-11-29",
+   "cards": [
+    {
+     "title": "Dada",
+     "sub": "About 1916 to the early 1920s, Zurich, Berlin, Paris and New York",
+     "art": "fountain",
+     "text": "An angry, joking reply to the First World War: nonsense poems, collages and everyday objects shown as art, to mock art itself."
+    },
+    {
+     "title": "Surrealism",
+     "sub": "From 1924, Paris",
+     "art": "narcissus",
+     "text": "Grew out of Dada in Paris, but turned to dreams and the unconscious: impossible scenes, often carefully painted, and strange objects."
+    },
+    {
+     "title": "How to tell them apart",
+     "pair": [
+      "fountain",
+      "narcissus"
+     ],
+     "text": "An everyday object or a joke at art's expense? Dada. A dreamlike scene that could not happen? Surrealism."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Which of these is a Dada work?",
+     "options": [
+      "Duchamp's Fountain",
+      "Dalí's Lobster Telephone",
+      "Magritte's The Reckless Sleeper",
+      "Dalí's Metamorphosis of Narcissus"
+     ],
+     "explain": "A shop-bought urinal sent to an art show in 1917: art as a joke on art."
+    },
+    {
+     "q": "Surrealism grew out of Dada. What did it add?",
+     "options": [
+      "Dreams and the unconscious",
+      "Everyday objects as art",
+      "Painting outdoors in sunlight",
+      "Comic strips and adverts"
+     ],
+     "explain": "André Breton's 1924 manifesto put dreams at its heart."
+    }
+   ]
+  },
+  {
+   "id": "popart-yba",
+   "title": "Pop Art or Young British Artists?",
+   "topics": [
+    "popart",
+    "yba"
+   ],
+   "added": "2026-11-29",
+   "cards": [
+    {
+     "title": "Pop Art",
+     "sub": "Mid-1950s to 1970s, Britain and the United States",
+     "art": "soup-cans",
+     "text": "Took its pictures from adverts, comics, film stars and shop shelves, in bright, flat colour, often printed or copied."
+    },
+    {
+     "title": "Young British Artists",
+     "sub": "Late 1980s and 1990s, London",
+     "art": "pharmacy",
+     "text": "Used real things to shock: animals in formaldehyde, an unmade bed, a room of medicine cabinets, often about death and private life."
+    },
+    {
+     "title": "How to tell them apart",
+     "pair": [
+      "soup-cans",
+      "pharmacy"
+     ],
+     "text": "Bright, flat images of brands and stars? Pop Art. Real objects, often shocking, about life and death? The YBAs."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Which artist was one of the Young British Artists?",
+     "options": [
+      "Tracey Emin",
+      "Andy Warhol",
+      "Roy Lichtenstein",
+      "Peter Blake"
+     ],
+     "explain": "Emin's My Bed was shown at the Turner Prize in 1999."
+    },
+    {
+     "q": "Which is more typical of Pop Art?",
+     "options": [
+      "Comic strips and soup cans",
+      "A shark in formaldehyde",
+      "An unmade bed",
+      "A room of medicine cabinets"
+     ],
+     "explain": "Pop took its look from mass culture. The others are YBA works by Hirst and Emin."
+    }
+   ]
   }
  ]
 }
