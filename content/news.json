@@ -1,14 +1,73 @@
 {
- "week": "w/c 23 Nov 2026",
- "updated": "2026-11-29",
+ "week": "w/c 30 Nov 2026",
+ "updated": "2026-11-30",
  "featuredTopics": [
+  "baroque",
   "art-fairs",
   "expressionism",
   "renaissance",
-  "abstraction",
-  "modern-british"
+  "abstraction"
  ],
  "items": [
+  {
+   "id": "2026-11-vermeer-doubts",
+   "date": "2026-11-28",
+   "topic": "baroque",
+   "level": 3,
+   "headline": "Expert doubts two paintings long credited to Vermeer",
+   "summary": "A former head of collections at the National Gallery of Ireland in Dublin says The Love Letter in Amsterdam and The Glass of Wine in Berlin are not Vermeer’s.",
+   "question": "An expert doubts two paintings in Amsterdam and Berlin are by which Dutch painter?",
+   "options": [
+    "Johannes Vermeer",
+    "Rembrandt",
+    "Frans Hals",
+    "Jan Steen"
+   ],
+   "answer": 0,
+   "explain": "Johannes Vermeer of Delft left very few paintings: the Rijksmuseum’s 2023 show counted 37 as his.",
+   "notes": {
+    "Rembrandt": "Rembrandt worked in Amsterdam and is best known for his portraits and The Night Watch.",
+    "Frans Hals": "Frans Hals of Haarlem painted lively portraits with loose, quick brushwork.",
+    "Jan Steen": "Jan Steen is known for rowdy, comic scenes of family life."
+   },
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/The_Love_Letter_-_Johannes_Vermeer.png/1280px-The_Love_Letter_-_Johannes_Vermeer.png",
+    "artist": "Johannes Vermeer",
+    "title": "The Love Letter",
+    "year": 1669,
+    "approx": true,
+    "place": "Rijksmuseum, Amsterdam",
+    "credit": "Wikimedia Commons",
+    "page": "https://www.rijksmuseum.nl/en/collection/SK-A-1595"
+   }
+  },
+  {
+   "id": "2026-11-old-acropolis-museum",
+   "date": "2026-11-23",
+   "topic": "national-gallery",
+   "level": 2,
+   "headline": "Athens reopens its Old Acropolis Museum",
+   "summary": "Completed on the Acropolis in 1874 and closed since 2007, it has reopened with ancient finds and a new installation by the artist Michael Rakowitz.",
+   "question": "Which ancient temple stands on the Acropolis in Athens?",
+   "options": [
+    "Parthenon",
+    "Pantheon",
+    "Temple of Karnak",
+    "Angkor Wat"
+   ],
+   "answer": 0,
+   "explain": "The Parthenon, a temple to the goddess Athena, was built on the hill above Athens in the 5th century BC.",
+   "notes": {
+    "Pantheon": "The Pantheon is a domed Roman temple in Rome.",
+    "Temple of Karnak": "Karnak is a vast temple complex at Luxor in Egypt.",
+    "Angkor Wat": "Angkor Wat is a huge temple in Cambodia, built in the 12th century."
+   },
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Athen%2C_Altes_Akropolismuseum%2C_Eingang_2015-09.jpg/960px-Athen%2C_Altes_Akropolismuseum%2C_Eingang_2015-09.jpg",
+    "photo": true,
+    "title": "The Old Acropolis Museum in Athens"
+   }
+  },
   {
    "id": "2026-11-iraq-museum-reopens",
    "date": "2026-11-26",
@@ -260,32 +319,6 @@
    },
    "source": "https://www.mynewsdesk.com/munchmuseet/pressreleases/new-director-appointed-to-munch-3483636",
    "reveal": "scream"
-  },
-  {
-   "id": "2026-11-dallas-city-hall",
-   "date": "2026-11-24",
-   "topic": "modern-british",
-   "level": 3,
-   "headline": "Vote looms over I.M. Pei’s Dallas City Hall",
-   "summary": "Campaigners gathered well over the 20,000 signatures needed for a likely May 2027 vote on keeping the 1978 building, which the mayor has suggested the city leave.",
-   "question": "Which British sculptor made the giant three-part work outside Dallas City Hall?",
-   "options": [
-    "Henry Moore",
-    "Barbara Hepworth",
-    "Antony Gormley",
-    "Anish Kapoor"
-   ],
-   "answer": 0,
-   "explain": "Moore’s Vertebra in Three Pieces, also called The Dallas Piece, dates from 1978, the year the building was completed.",
-   "notes": {
-    "Barbara Hepworth": "Hepworth’s best-known public work in the United States is Single Form, at the United Nations in New York.",
-    "Antony Gormley": "Gormley is best known for the Angel of the North in Gateshead."
-   },
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Moor,_three_piece_sculpture_vertebrae_,1968-1969.jpg/960px-Moor,_three_piece_sculpture_vertebrae_,1968-1969.jpg",
-    "photo": true,
-    "title": "Henry Moore, Vertebrae, 1968–69 (Israel Museum). The Dallas Piece is a larger version."
-   }
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "note": "Current exhibitions by area. Kept up to date by the daily task. 'place' must match content/places.json for a photo; otherwise 'art' (a works.json id) is shown.",
  "areas": {
   "London": {
@@ -107,6 +107,16 @@
      "url": "https://www.southbankcentre.co.uk/whats-on/nan-goldin-you-never-did-anything-wrong/",
      "blurb": "Her first museum exhibition in the UK since 2002.",
      "from": "2026-11-24"
+    },
+    {
+     "id": "va-constantinople",
+     "title": "Constantinople to Istanbul: One City, Two Empires",
+     "venue": "V&A South Kensington",
+     "place": "V&A",
+     "from": "2026-11-07",
+     "until": "2027-05-09",
+     "blurb": "1,600 years of Byzantine and Ottoman treasures from one great city.",
+     "url": "https://www.vam.ac.uk/exhibitions/constantinople-to-istanbul-one-city-two-empires"
     }
    ]
   },
@@ -125,6 +135,27 @@
      "blurb": "A big retrospective of the Spanish Golden Age painter.",
      "from": "2026-10-07",
      "url": "https://www.louvre.fr/en/what-s-on/exhibitions/zurbaran"
+    },
+    {
+     "id": "orsay-cassatt",
+     "title": "Mary Cassatt. L’indépendante",
+     "venue": "Musée d’Orsay",
+     "place": "Musée d'Orsay, Paris",
+     "from": "2026-10-06",
+     "until": "2027-01-31",
+     "topic": "mary-cassatt",
+     "blurb": "A big show on the American painter who joined the Impressionists.",
+     "url": "https://www.musee-orsay.fr/fr/programme/agenda/expositions/presentation/mary-cassatt-lindependante"
+    },
+    {
+     "id": "mam-kerry-james-marshall",
+     "title": "Kerry James Marshall: The Histories",
+     "venue": "Musée d’Art Moderne de Paris",
+     "from": "2026-09-18",
+     "until": "2027-01-24",
+     "topic": "kerry-james-marshall",
+     "blurb": "His first big show in France: grand paintings of Black life.",
+     "url": "https://www.mam.paris.fr/en/node/2250"
     }
    ]
   },
