@@ -1,8 +1,7 @@
 {
- "checked": "2026-11-29",
+ "checked": "2026-11-30",
  "broken": {
-  "fry-plaque-fitzroy-square": "failed (unknown)",
-  "lyb-black-watchful": "HTTP 502"
+  "fry-plaque-fitzroy-square": "failed (unknown)"
  },
  "hw": {
   "mona-lisa": 1.491,
@@ -205,6 +204,7 @@
   "mehretu-black-city": 0.625,
   "mehretu-retopistics": 0.483,
   "lyb-10pm-saturday": 1.662,
+  "lyb-black-watchful": 1.336,
   "lyb-razorbill": 1.239,
   "lyb-generosity": 0.898,
   "ofili-no-woman-no-cry": 1.333,
