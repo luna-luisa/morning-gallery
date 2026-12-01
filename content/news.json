@@ -1,14 +1,54 @@
 {
  "week": "w/c 30 Nov 2026",
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "featuredTopics": [
-  "baroque",
   "art-fairs",
-  "expressionism",
   "renaissance",
+  "baroque",
+  "video-art",
   "abstraction"
  ],
  "items": [
+  {
+   "id": "2026-12-art-basel-miami",
+   "date": "2026-12-01",
+   "topic": "art-fairs",
+   "level": 2,
+   "headline": "Art Basel Miami Beach opens this week",
+   "summary": "272 exhibitors from more than 40 countries show at Art Basel Miami Beach, open to the public from 4 to 6 December.",
+   "question": "This week’s Art Basel fair takes place in which US city?",
+   "options": [
+    "Miami Beach",
+    "Los Angeles",
+    "Chicago",
+    "Houston"
+   ],
+   "answer": 0,
+   "explain": "Art Basel Miami Beach, first held in December 2002, is the Swiss fair’s American edition.",
+   "source": "https://www.artbasel.com/stories/art-basel-announces-exhibitors-and-a-reconfigured-showfloor-for-miami-beach-2026"
+  },
+  {
+   "id": "2026-11-oursler-space",
+   "date": "2026-11-30",
+   "topic": "video-art",
+   "level": 3,
+   "headline": "Tony Oursler artwork flies to the space station",
+   "summary": "A small embroidered patch by the American artist Tony Oursler launched on 29 November on a cargo spacecraft bound for the International Space Station.",
+   "question": "Tony Oursler, whose patch just flew to space, is best known for what?",
+   "options": [
+    "Videos projected onto sculptures",
+    "Giant spider sculptures",
+    "Polka-dot rooms",
+    "Wrapping buildings in fabric"
+   ],
+   "answer": 0,
+   "explain": "Since the 1990s Oursler has projected filmed faces onto dolls, so the figures seem to talk.",
+   "notes": {
+    "Giant spider sculptures": "Louise Bourgeois made the giant spider sculptures, such as Maman.",
+    "Polka-dot rooms": "Yayoi Kusama is the artist famous for polka-dot rooms.",
+    "Wrapping buildings in fabric": "Christo and Jeanne-Claude wrapped buildings, including the Reichstag in Berlin in 1995."
+   }
+  },
   {
    "id": "2026-11-vermeer-doubts",
    "date": "2026-11-28",
@@ -39,64 +79,6 @@
     "place": "Rijksmuseum, Amsterdam",
     "credit": "Wikimedia Commons",
     "page": "https://www.rijksmuseum.nl/en/collection/SK-A-1595"
-   }
-  },
-  {
-   "id": "2026-11-old-acropolis-museum",
-   "date": "2026-11-23",
-   "topic": "national-gallery",
-   "level": 2,
-   "headline": "Athens reopens its Old Acropolis Museum",
-   "summary": "Completed on the Acropolis in 1874 and closed since 2007, it has reopened with ancient finds and a new installation by the artist Michael Rakowitz.",
-   "question": "Which ancient temple stands on the Acropolis in Athens?",
-   "options": [
-    "Parthenon",
-    "Pantheon",
-    "Temple of Karnak",
-    "Angkor Wat"
-   ],
-   "answer": 0,
-   "explain": "The Parthenon, a temple to the goddess Athena, was built on the hill above Athens in the 5th century BC.",
-   "notes": {
-    "Pantheon": "The Pantheon is a domed Roman temple in Rome.",
-    "Temple of Karnak": "Karnak is a vast temple complex at Luxor in Egypt.",
-    "Angkor Wat": "Angkor Wat is a huge temple in Cambodia, built in the 12th century."
-   },
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Athen%2C_Altes_Akropolismuseum%2C_Eingang_2015-09.jpg/960px-Athen%2C_Altes_Akropolismuseum%2C_Eingang_2015-09.jpg",
-    "photo": true,
-    "title": "The Old Acropolis Museum in Athens"
-   }
-  },
-  {
-   "id": "2026-11-iraq-museum-reopens",
-   "date": "2026-11-26",
-   "topic": "national-gallery",
-   "level": 2,
-   "headline": "Baghdad’s Iraq Museum reopens on 1 December",
-   "summary": "The Iraq Museum in Baghdad reopens on 1 December after nearly two years closed, with new Islamic galleries.",
-   "question": "Baghdad’s Iraq Museum holds treasures from which ancient land?",
-   "options": [
-    "Mesopotamia",
-    "Ancient Egypt",
-    "Ancient Greece",
-    "The Maya world"
-   ],
-   "answer": 0,
-   "explain": "Mesopotamia, the land between the Tigris and Euphrates rivers, was home to the Sumerians, Babylonians and Assyrians.",
-   "notes": {
-    "Ancient Egypt": "Egypt’s great collection is in the Grand Egyptian Museum, beside the pyramids of Giza."
-   },
-   "source": "https://hyperallergic.com/iraq-reopens-and-invites-you-to-visit-its-museums/",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Warka_vase_%28background_retouched%29.jpg/960px-Warka_vase_%28background_retouched%29.jpg",
-    "artist": "Sumerian",
-    "title": "Warka Vase",
-    "year": -3000,
-    "yearLabel": "c.3000 BC",
-    "approx": true,
-    "place": "Iraq Museum, Baghdad",
-    "credit": "Wikimedia Commons"
    }
   },
   {
@@ -131,27 +113,35 @@
    }
   },
   {
-   "id": "2026-11-bern-klee-director",
+   "id": "2026-11-iraq-museum-reopens",
    "date": "2026-11-26",
-   "topic": "expressionism",
-   "level": 3,
-   "headline": "Bern’s Paul Klee museums pick a new director",
-   "summary": "Lisa Marei Schmidt, head of the Brücke-Museum in Berlin, will lead the Kunstmuseum Bern and the Zentrum Paul Klee from August 2027.",
-   "question": "Bern’s new museum director runs a Berlin museum devoted to which art group?",
+   "topic": "national-gallery",
+   "level": 2,
+   "headline": "Baghdad’s Iraq Museum reopens after two years",
+   "summary": "The Iraq Museum in Baghdad was due to reopen on 1 December after two years closed, with new Islamic galleries.",
+   "question": "Baghdad’s Iraq Museum holds treasures from which ancient land?",
    "options": [
-    "Die Brücke",
-    "Der Blaue Reiter",
-    "The Bauhaus",
-    "De Stijl"
+    "Mesopotamia",
+    "Ancient Egypt",
+    "Ancient Greece",
+    "The Maya world"
    ],
    "answer": 0,
-   "explain": "Die Brücke (The Bridge) was founded in Dresden in 1905 by Ernst Ludwig Kirchner and fellow architecture students.",
+   "explain": "Mesopotamia, the land between the Tigris and Euphrates rivers, was home to the Sumerians, Babylonians and Assyrians.",
    "notes": {
-    "Der Blaue Reiter": "This Munich group was formed in 1911 by Kandinsky and Franz Marc, and Paul Klee showed with it.",
-    "The Bauhaus": "Paul Klee taught at the Bauhaus art school from 1921 to 1931."
+    "Ancient Egypt": "Egypt’s great collection is in the Grand Egyptian Museum, beside the pyramids of Giza."
    },
-   "source": "https://www.zpk.org/en/about-us/media",
-   "reveal": "kirchner-street-dresden"
+   "source": "https://hyperallergic.com/iraq-reopens-and-invites-you-to-visit-its-museums/",
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Warka_vase_%28background_retouched%29.jpg/960px-Warka_vase_%28background_retouched%29.jpg",
+    "artist": "Sumerian",
+    "title": "Warka Vase",
+    "year": -3000,
+    "yearLabel": "c.3000 BC",
+    "approx": true,
+    "place": "Iraq Museum, Baghdad",
+    "credit": "Wikimedia Commons"
+   }
   },
   {
    "id": "2026-11-titian-self-portrait",
@@ -224,6 +214,27 @@
    }
   },
   {
+   "id": "2026-11-venice-visitors-lions",
+   "date": "2026-11-25",
+   "topic": "art-fairs",
+   "level": 2,
+   "headline": "Venice Biennale visitors pick Nick Cave and India",
+   "summary": "The new Visitors' Lions, voted for by ticket holders after the jury quit, went to the American artist Nick Cave and India's national pavilion.",
+   "question": "Who chose this year's Venice Biennale prizes?",
+   "options": [
+    "Its visitors",
+    "A jury of curators",
+    "The Italian culture minister",
+    "The exhibiting artists"
+   ],
+   "answer": 0,
+   "explain": "After the jury resigned, the Biennale replaced its Golden and Silver Lions with two Visitors' Lions voted for by visitors.",
+   "notes": {
+    "A jury of curators": "A jury normally awards the Golden Lions, but this year's jury resigned nine days before the opening."
+   },
+   "source": "https://hyperallergic.com/nick-cave-and-india-pavilion-win-widely-boycotted-venice-biennale-awards/"
+  },
+  {
    "id": "2026-11-london-museum",
    "date": "2026-11-24",
    "topic": "national-gallery",
@@ -277,48 +288,27 @@
    }
   },
   {
-   "id": "2026-11-venice-visitors-lions",
-   "date": "2026-11-25",
-   "topic": "art-fairs",
-   "level": 2,
-   "headline": "Venice Biennale visitors pick Nick Cave and India",
-   "summary": "The new Visitors' Lions, voted for by ticket holders after the jury quit, went to the American artist Nick Cave and India's national pavilion.",
-   "question": "Who chose this year's Venice Biennale prizes?",
+   "id": "2026-11-altdorfer-landscape",
+   "date": "2026-11-05",
+   "topic": "renaissance",
+   "level": 3,
+   "headline": "Unknown Altdorfer landscape on view in London",
+   "summary": "A small wooded landscape with a rainbow, credited to Albrecht Altdorfer and painted around 1520, goes on free view at Sotheby’s in London this week before its sale on 9 December.",
+   "question": "The rainbow landscape for sale in London is credited to which German painter?",
    "options": [
-    "Its visitors",
-    "A jury of curators",
-    "The Italian culture minister",
-    "The exhibiting artists"
+    "Albrecht Altdorfer",
+    "Hans Holbein the Younger",
+    "Lucas Cranach the Elder",
+    "Matthias Grünewald"
    ],
    "answer": 0,
-   "explain": "After the jury resigned, the Biennale replaced its Golden and Silver Lions with two Visitors' Lions voted for by visitors.",
+   "explain": "Altdorfer, who worked in Regensburg, was one of the first European artists to make landscape itself the subject of a painting.",
    "notes": {
-    "A jury of curators": "A jury normally awards the Golden Lions, but this year's jury resigned nine days before the opening."
+    "Hans Holbein the Younger": "Holbein is best known for his portraits, painted in Basel and at Henry VIII’s court in London.",
+    "Lucas Cranach the Elder": "Cranach was court painter in Wittenberg and a friend of Martin Luther.",
+    "Matthias Grünewald": "Grünewald painted the Isenheim Altarpiece, now in Colmar in France."
    },
-   "source": "https://hyperallergic.com/nick-cave-and-india-pavilion-win-widely-boycotted-venice-biennale-awards/"
-  },
-  {
-   "id": "2026-11-munch-director",
-   "date": "2026-11-24",
-   "topic": "expressionism",
-   "level": 2,
-   "headline": "Munch museum in Oslo names a new director",
-   "summary": "Thorsten Sadowsky, who runs the Schloss Gottorf museums in northern Germany, will lead the Munch museum in Oslo from May 2027.",
-   "question": "The Munch museum, which has just named a new director, is in which city?",
-   "options": [
-    "Oslo",
-    "Bergen",
-    "Stockholm",
-    "Copenhagen"
-   ],
-   "answer": 0,
-   "explain": "Its 13-storey building on the Oslo waterfront opened in 2021 and holds the works Edvard Munch left to the city in his will.",
-   "notes": {
-    "Bergen": "KODE in Bergen also has a major Munch collection, but the Munch museum itself is in Oslo.",
-    "Stockholm": "Tone Hansen, the museum’s previous director, left this year to run Moderna Museet in Stockholm."
-   },
-   "source": "https://www.mynewsdesk.com/munchmuseet/pressreleases/new-director-appointed-to-munch-3483636",
-   "reveal": "scream"
+   "source": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036"
   }
  ]
 }
