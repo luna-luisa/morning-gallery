@@ -1,14 +1,66 @@
 {
  "week": "w/c 30 Nov 2026",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "featuredTopics": [
   "art-fairs",
   "renaissance",
+  "rococo",
   "baroque",
-  "video-art",
-  "abstraction"
+  "video-art"
  ],
  "items": [
+  {
+   "id": "2026-12-david-netflix",
+   "date": "2026-12-01",
+   "topic": "renaissance",
+   "level": 2,
+   "headline": "Italian court fines Netflix over a joke about David",
+   "summary": "An appeal court in Florence fined Netflix more than €400,000 for a crude joke about Michelangelo’s David in the 2019 film 6 Underground.",
+   "question": "Michelangelo’s David stands in which museum in Florence?",
+   "options": [
+    "Galleria dell’Accademia",
+    "Uffizi Gallery",
+    "Bargello",
+    "Palazzo Pitti"
+   ],
+   "answer": 0,
+   "explain": "The David was moved indoors to the Galleria dell’Accademia in 1873, after more than 360 years outside in Piazza della Signoria.",
+   "notes": {
+    "Bargello": "The Bargello is home to Donatello’s bronze David, made decades before Michelangelo’s.",
+    "Uffizi Gallery": "The Uffizi is Florence’s great painting gallery, home to Botticelli’s Birth of Venus.",
+    "Palazzo Pitti": "Palazzo Pitti was a Medici palace and now holds several museums."
+   },
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Michelangelo%27s_David_-_right_view_2.jpg/960px-Michelangelo%27s_David_-_right_view_2.jpg",
+    "artist": "Michelangelo",
+    "title": "David",
+    "year": 1504,
+    "place": "Galleria dell’Accademia, Florence",
+    "credit": "Wikimedia Commons"
+   }
+  },
+  {
+   "id": "2026-12-meissonnier-tureen",
+   "date": "2026-12-01",
+   "topic": "rococo",
+   "level": 2,
+   "headline": "Silver soup tureen sets a world record at Christie’s",
+   "summary": "A 1730s tureen designed by Juste-Aurèle Meissonnier, once owned by J. P. Morgan, sold for over £10m in London, a record for silver.",
+   "question": "The record-breaking silver tureen is in which 18th-century style?",
+   "options": [
+    "Rococo",
+    "Gothic",
+    "Art Deco",
+    "Art Nouveau"
+   ],
+   "answer": 0,
+   "explain": "Rococo, the playful, curving style of 1730s France, loved shells and natural forms, like this tureen’s shell shape and vegetables.",
+   "notes": {
+    "Gothic": "Gothic art flourished in medieval Europe, centuries before this tureen.",
+    "Art Deco": "Art Deco is the sleek, geometric style of the 1920s and 1930s.",
+    "Art Nouveau": "Art Nouveau, with its flowing plant-like lines, dates from around 1900."
+   }
+  },
   {
    "id": "2026-12-art-basel-miami",
    "date": "2026-12-01",
@@ -26,6 +78,29 @@
    "answer": 0,
    "explain": "Art Basel Miami Beach, first held in December 2002, is the Swiss fair’s American edition.",
    "source": "https://www.artbasel.com/stories/art-basel-announces-exhibitors-and-a-reconfigured-showfloor-for-miami-beach-2026"
+  },
+  {
+   "id": "2026-11-heard-museum-gift",
+   "date": "2026-11-30",
+   "topic": "national-gallery",
+   "level": 2,
+   "headline": "MacKenzie Scott gives $20m to Phoenix’s Heard Museum",
+   "summary": "The unrestricted gift is the largest in the history of the Heard Museum in Phoenix, Arizona, which was founded in 1929.",
+   "question": "The Heard Museum in Phoenix is best known for which art?",
+   "options": [
+    "Native American art",
+    "Ancient Egyptian art",
+    "Japanese woodblock prints",
+    "French Impressionism"
+   ],
+   "answer": 0,
+   "explain": "The Heard is devoted to the art and cultures of American Indian peoples, especially those of the Southwest.",
+   "source": "https://hyperallergic.com/mackenzie-scott-gifts-20m-to-heard-museum-in-phoenix/",
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/HeardMuseum_May2013.jpg/960px-HeardMuseum_May2013.jpg",
+    "photo": true,
+    "title": "The Heard Museum in Phoenix"
+   }
   },
   {
    "id": "2026-11-oursler-space",
@@ -233,82 +308,6 @@
     "A jury of curators": "A jury normally awards the Golden Lions, but this year's jury resigned nine days before the opening."
    },
    "source": "https://hyperallergic.com/nick-cave-and-india-pavilion-win-widely-boycotted-venice-biennale-awards/"
-  },
-  {
-   "id": "2026-11-london-museum",
-   "date": "2026-11-24",
-   "topic": "national-gallery",
-   "level": 2,
-   "headline": "London Museum opens its new home at Smithfield",
-   "summary": "The former Museum of London opened on 28 November in Smithfield's Victorian General Market after a £437m project, with free permanent galleries.",
-   "question": "The London Museum's new home is in which old London market?",
-   "options": [
-    "Smithfield",
-    "Covent Garden",
-    "Billingsgate",
-    "Borough Market"
-   ],
-   "answer": 0,
-   "explain": "It has moved into Smithfield's General Market, opened in 1883 and designed by Sir Horace Jones.",
-   "notes": {
-    "Covent Garden": "Covent Garden's fruit, vegetable and flower market moved out in 1974.",
-    "Billingsgate": "Billingsgate is London's wholesale fish market."
-   },
-   "source": "https://www.londonmuseum.org.uk/about/press/press-releases/london-museum-unveils-new-home-smithfield/",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/London_Museum_entrance_2026.jpg/960px-London_Museum_entrance_2026.jpg",
-    "photo": true,
-    "title": "The London Museum's new entrance at Smithfield"
-   }
-  },
-  {
-   "id": "2026-11-thelma-golden",
-   "date": "2026-11-24",
-   "topic": "black-figuration",
-   "level": 3,
-   "headline": "Thelma Golden to leave the Studio Museum in Harlem",
-   "summary": "After 21 years as director and chief curator of the Studio Museum in Harlem, New York, she will step down once a successor is found.",
-   "question": "Thelma Golden is stepping down after 21 years leading which museum?",
-   "options": [
-    "Studio Museum in Harlem, New York",
-    "Whitney Museum of American Art, New York",
-    "Museum of Modern Art, New York",
-    "Guggenheim Museum, New York"
-   ],
-   "answer": 0,
-   "explain": "Golden has led the Studio Museum since 2005; it reopened in a new building in Harlem in November 2025.",
-   "notes": {
-    "Whitney Museum of American Art, New York": "Golden worked as a curator at the Whitney earlier in her career."
-   },
-   "source": "https://hyperallergic.com/thelma-golden-stepping-down-as-studio-museum-director-after-21-years/",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Studio_Museum_in_Harlem%2C_Nov_2025.jpg/960px-Studio_Museum_in_Harlem%2C_Nov_2025.jpg",
-    "photo": true,
-    "title": "The Studio Museum in Harlem's new building"
-   }
-  },
-  {
-   "id": "2026-11-altdorfer-landscape",
-   "date": "2026-11-05",
-   "topic": "renaissance",
-   "level": 3,
-   "headline": "Unknown Altdorfer landscape on view in London",
-   "summary": "A small wooded landscape with a rainbow, credited to Albrecht Altdorfer and painted around 1520, goes on free view at Sotheby’s in London this week before its sale on 9 December.",
-   "question": "The rainbow landscape for sale in London is credited to which German painter?",
-   "options": [
-    "Albrecht Altdorfer",
-    "Hans Holbein the Younger",
-    "Lucas Cranach the Elder",
-    "Matthias Grünewald"
-   ],
-   "answer": 0,
-   "explain": "Altdorfer, who worked in Regensburg, was one of the first European artists to make landscape itself the subject of a painting.",
-   "notes": {
-    "Hans Holbein the Younger": "Holbein is best known for his portraits, painted in Basel and at Henry VIII’s court in London.",
-    "Lucas Cranach the Elder": "Cranach was court painter in Wittenberg and a friend of Martin Luther.",
-    "Matthias Grünewald": "Grünewald painted the Isenheim Altarpiece, now in Colmar in France."
-   },
-   "source": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036"
   }
  ]
 }
