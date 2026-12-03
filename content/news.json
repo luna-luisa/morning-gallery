@@ -1,14 +1,80 @@
 {
  "week": "w/c 30 Nov 2026",
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "featuredTopics": [
   "art-fairs",
+  "baroque",
   "renaissance",
   "rococo",
-  "baroque",
-  "video-art"
+  "installation-art"
  ],
  "items": [
+  {
+   "id": "2026-12-basquiat-miami",
+   "date": "2026-12-03",
+   "topic": "art-fairs",
+   "level": 3,
+   "headline": "Basquiat painting sells for over $20m in Miami Beach",
+   "summary": "An untitled 1981-82 painting by Jean-Michel Basquiat, offered by Gagosian, reportedly sold for over $20m, the top reported sale at Art Basel Miami Beach.",
+   "question": "Before he was famous, Basquiat wrote graffiti in New York under which name?",
+   "options": [
+    "SAMO",
+    "Banksy",
+    "Invader",
+    "Blek le Rat"
+   ],
+   "answer": 0,
+   "explain": "In the late 1970s Basquiat and a friend sprayed witty sayings signed SAMO around downtown Manhattan.",
+   "notes": {
+    "Banksy": "Banksy is the anonymous street artist from Bristol, England.",
+    "Invader": "Invader is a French street artist who sticks tile mosaics of video-game aliens on walls.",
+    "Blek le Rat": "Blek le Rat is a Paris street artist famous for stencilled rats."
+   }
+  },
+  {
+   "id": "2026-12-holzer-times-square",
+   "date": "2026-12-01",
+   "topic": "installation-art",
+   "level": 2,
+   "headline": "Jenny Holzer fills Times Square with words",
+   "summary": "For World AIDS Day, Jenny Holzer showed texts by writers and artists on moving screens in Times Square, her first solo work there in over 40 years.",
+   "question": "The American artist Jenny Holzer is best known for art made from what?",
+   "options": [
+    "Words and short texts",
+    "Dripped and poured paint",
+    "Polka dots",
+    "Soup can labels"
+   ],
+   "answer": 0,
+   "explain": "Since the late 1970s Holzer has put short, punchy texts on posters, stone benches, LED signs and light projections.",
+   "notes": {
+    "Dripped and poured paint": "Jackson Pollock made his name dripping and pouring paint onto canvas laid on the floor.",
+    "Polka dots": "Yayoi Kusama is the artist famous for polka dots.",
+    "Soup can labels": "Andy Warhol painted Campbell’s soup cans in 1962."
+   },
+   "source": "https://www.timessquarenyc.org/news-and-press-releases/world-aids-day-2026"
+  },
+  {
+   "id": "2026-12-lachmann-restitution",
+   "date": "2026-12-01",
+   "topic": "baroque",
+   "level": 2,
+   "headline": "Germany returns a painting bought for Hitler’s museum",
+   "summary": "A 17th-century Dutch shipwreck painting by Jan Abrahamsz was returned to the heirs of Ernst Lachmann, a Jewish Berliner forced to sell it in the late 1930s.",
+   "question": "Hitler’s planned art museum, the Führermuseum, was to be built in which city?",
+   "options": [
+    "Linz",
+    "Vienna",
+    "Munich",
+    "Nuremberg"
+   ],
+   "answer": 0,
+   "explain": "Hitler planned a vast museum in Linz, the Austrian city where he went to school, but it was never built.",
+   "notes": {
+    "Munich": "Munich already had the Nazis’ House of German Art, opened in 1937.",
+    "Nuremberg": "Nuremberg was the city of the huge Nazi party rallies."
+   }
+  },
   {
    "id": "2026-12-david-netflix",
    "date": "2026-12-01",
@@ -60,24 +126,6 @@
     "Art Deco": "Art Deco is the sleek, geometric style of the 1920s and 1930s.",
     "Art Nouveau": "Art Nouveau, with its flowing plant-like lines, dates from around 1900."
    }
-  },
-  {
-   "id": "2026-12-art-basel-miami",
-   "date": "2026-12-01",
-   "topic": "art-fairs",
-   "level": 2,
-   "headline": "Art Basel Miami Beach opens this week",
-   "summary": "272 exhibitors from more than 40 countries show at Art Basel Miami Beach, open to the public from 4 to 6 December.",
-   "question": "This week’s Art Basel fair takes place in which US city?",
-   "options": [
-    "Miami Beach",
-    "Los Angeles",
-    "Chicago",
-    "Houston"
-   ],
-   "answer": 0,
-   "explain": "Art Basel Miami Beach, first held in December 2002, is the Swiss fair’s American edition.",
-   "source": "https://www.artbasel.com/stories/art-basel-announces-exhibitors-and-a-reconfigured-showfloor-for-miami-beach-2026"
   },
   {
    "id": "2026-11-heard-museum-gift",
@@ -188,37 +236,6 @@
    }
   },
   {
-   "id": "2026-11-iraq-museum-reopens",
-   "date": "2026-11-26",
-   "topic": "national-gallery",
-   "level": 2,
-   "headline": "Baghdad’s Iraq Museum reopens after two years",
-   "summary": "The Iraq Museum in Baghdad was due to reopen on 1 December after two years closed, with new Islamic galleries.",
-   "question": "Baghdad’s Iraq Museum holds treasures from which ancient land?",
-   "options": [
-    "Mesopotamia",
-    "Ancient Egypt",
-    "Ancient Greece",
-    "The Maya world"
-   ],
-   "answer": 0,
-   "explain": "Mesopotamia, the land between the Tigris and Euphrates rivers, was home to the Sumerians, Babylonians and Assyrians.",
-   "notes": {
-    "Ancient Egypt": "Egypt’s great collection is in the Grand Egyptian Museum, beside the pyramids of Giza."
-   },
-   "source": "https://hyperallergic.com/iraq-reopens-and-invites-you-to-visit-its-museums/",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Warka_vase_%28background_retouched%29.jpg/960px-Warka_vase_%28background_retouched%29.jpg",
-    "artist": "Sumerian",
-    "title": "Warka Vase",
-    "year": -3000,
-    "yearLabel": "c.3000 BC",
-    "approx": true,
-    "place": "Iraq Museum, Baghdad",
-    "credit": "Wikimedia Commons"
-   }
-  },
-  {
    "id": "2026-11-titian-self-portrait",
    "date": "2026-11-26",
    "topic": "renaissance",
@@ -260,54 +277,6 @@
    "notes": {
     "Qatar": "Qatar’s capital, Doha, is home to the Museum of Islamic Art, designed by I.M. Pei."
    }
-  },
-  {
-   "id": "2026-11-kanal-brussels",
-   "date": "2026-11-25",
-   "topic": "abstraction",
-   "level": 2,
-   "headline": "Brussels opens its huge KANAL art museum",
-   "summary": "KANAL-Centre Pompidou, in a former Citroën garage in Brussels built in 1933-34, opened on 28 November with more than 350 works.",
-   "question": "Brussels’s huge new art museum, opened on 28 November, works with which Paris museum?",
-   "options": [
-    "Centre Pompidou, Paris",
-    "Louvre, Paris",
-    "Musée d'Orsay, Paris",
-    "Musée Picasso, Paris"
-   ],
-   "answer": 0,
-   "explain": "Its partnership with the Centre Pompidou began in 2017, and the opening show includes a 1937 painting by Piet Mondrian.",
-   "notes": {
-    "Louvre, Paris": "The Louvre’s regional branch is the Louvre-Lens, in northern France.",
-    "Musée d'Orsay, Paris": "The Musée d'Orsay is itself a converted building: a railway station built for the 1900 World’s Fair."
-   },
-   "source": "https://www.centrepompidou.fr/en/lieu/kanal-centre-pompidou",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Kanal_Centre_Pompidou_Brussels.jpg/960px-Kanal_Centre_Pompidou_Brussels.jpg",
-    "photo": true,
-    "title": "KANAL-Centre Pompidou, the former Citroën garage in Brussels"
-   }
-  },
-  {
-   "id": "2026-11-venice-visitors-lions",
-   "date": "2026-11-25",
-   "topic": "art-fairs",
-   "level": 2,
-   "headline": "Venice Biennale visitors pick Nick Cave and India",
-   "summary": "The new Visitors' Lions, voted for by ticket holders after the jury quit, went to the American artist Nick Cave and India's national pavilion.",
-   "question": "Who chose this year's Venice Biennale prizes?",
-   "options": [
-    "Its visitors",
-    "A jury of curators",
-    "The Italian culture minister",
-    "The exhibiting artists"
-   ],
-   "answer": 0,
-   "explain": "After the jury resigned, the Biennale replaced its Golden and Silver Lions with two Visitors' Lions voted for by visitors.",
-   "notes": {
-    "A jury of curators": "A jury normally awards the Golden Lions, but this year's jury resigned nine days before the opening."
-   },
-   "source": "https://hyperallergic.com/nick-cave-and-india-pavilion-win-widely-boycotted-venice-biennale-awards/"
   }
  ]
 }

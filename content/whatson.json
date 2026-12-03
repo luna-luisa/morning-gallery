@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-03",
  "note": "Current exhibitions by area. Kept up to date by the daily task. 'place' must match content/places.json for a photo; otherwise 'art' (a works.json id) is shown.",
  "areas": {
   "London": {
@@ -225,6 +225,16 @@
      "until": "2027-02-27",
      "blurb": "Brancusi's sculptures shown alongside the story of his Paris studio.",
      "url": "https://www.moma.org/calendar/exhibitions/5910"
+    },
+    {
+     "id": "met-wine-dark-seas",
+     "title": "Across Wine-Dark Seas: Art and Identity beyond Ancient Greece",
+     "venue": "The Met",
+     "place": "Metropolitan Museum of Art, New York",
+     "from": "2026-12-20",
+     "until": "2027-04-11",
+     "blurb": "How meeting other peoples shaped the art of ancient Greece.",
+     "url": "https://www.metmuseum.org/exhibitions/across-wine-dark-seas-art-and-identity-beyond-ancient-greece"
     }
    ]
   },
