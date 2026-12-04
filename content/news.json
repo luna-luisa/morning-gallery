@@ -1,14 +1,57 @@
 {
  "week": "w/c 30 Nov 2026",
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "featuredTopics": [
+  "guggenheim",
   "art-fairs",
   "baroque",
-  "renaissance",
   "rococo",
   "installation-art"
  ],
  "items": [
+  {
+   "id": "2026-12-guggenheim-abu-dhabi",
+   "date": "2026-12-01",
+   "topic": "guggenheim",
+   "level": 2,
+   "headline": "Guggenheim Abu Dhabi reveals its collection",
+   "summary": "Opening on 11 December, the new museum in Abu Dhabi will show works by more than 500 artists from over 80 countries, including Basquiat and Louise Bourgeois.",
+   "question": "Which architect designed the new Guggenheim Abu Dhabi?",
+   "options": [
+    "Frank Gehry",
+    "Zaha Hadid",
+    "Jean Nouvel",
+    "Norman Foster"
+   ],
+   "answer": 0,
+   "explain": "Frank Gehry, the architect of the Guggenheim Bilbao, designed it before his death in 2025.",
+   "notes": {
+    "Jean Nouvel": "Jean Nouvel designed the Louvre Abu Dhabi, with its huge lace-like dome, on the same island.",
+    "Norman Foster": "Norman Foster’s firm designed the Zayed National Museum, also on Saadiyat Island.",
+    "Zaha Hadid": "Zaha Hadid, who died in 2016, designed the Sheikh Zayed Bridge in Abu Dhabi."
+   },
+   "source": "https://www.mediaoffice.abudhabi/en/arts-culture/guggenheim-abu-dhabi-collection-to-connect-artists-and-ideas-across-cultures-and-generations/"
+  },
+  {
+   "id": "2026-12-jungen-venice",
+   "date": "2026-12-02",
+   "topic": "art-fairs",
+   "level": 3,
+   "headline": "Brian Jungen will represent Canada in Venice in 2028",
+   "summary": "The Dane-zaa artist from British Columbia will fill the Canada Pavilion at the 2028 Venice Biennale.",
+   "question": "Brian Jungen turned Nike Air Jordan trainers into masks inspired by which art?",
+   "options": [
+    "Northwest Coast Indigenous art",
+    "Venetian carnival masks",
+    "Japanese Noh theatre",
+    "Ancient Greek theatre"
+   ],
+   "answer": 0,
+   "explain": "In his series Prototypes for New Understanding (1998 to 2005), Jungen cut up trainers into masks that echo Northwest Coast Indigenous carving.",
+   "notes": {
+    "Japanese Noh theatre": "Noh actors wear carved wooden masks, in a stage tradition going back to the 1300s."
+   }
+  },
   {
    "id": "2026-12-basquiat-miami",
    "date": "2026-12-03",
@@ -233,49 +276,6 @@
     "place": "British Museum, London (on loan)",
     "credit": "Wikimedia Commons",
     "page": "https://www.britishmuseum.org/exhibitions/bayeux-tapestry"
-   }
-  },
-  {
-   "id": "2026-11-titian-self-portrait",
-   "date": "2026-11-26",
-   "topic": "renaissance",
-   "level": 2,
-   "headline": "Self-portrait sold for $69,850 now priced at £1.5m",
-   "summary": "A small self-portrait sold in New York in 2024 for $69,850 as ‘attributed to’ the artist is now offered for £1.5m at Dickinson in London.",
-   "question": "A newly attributed self-portrait by which Venetian painter is on sale in London?",
-   "options": [
-    "Titian",
-    "Leonardo da Vinci",
-    "Raphael",
-    "Michelangelo"
-   ],
-   "answer": 0,
-   "explain": "If accepted, it would be one of only three known self-portraits by Titian, the great painter of Renaissance Venice.",
-   "notes": {
-    "Leonardo da Vinci": "Leonardo worked mainly in Florence and Milan.",
-    "Michelangelo": "Michelangelo worked mainly in Florence and Rome."
-   },
-   "source": "https://simondickinson.com/artworks/57391-tiziano-vecellio-called-titian-self-portrait-of-the-artist/",
-   "reveal": "venus-urbino"
-  },
-  {
-   "id": "2026-11-venice-2028-curator",
-   "date": "2026-11-26",
-   "topic": "art-fairs",
-   "level": 2,
-   "headline": "Hoor Al Qasimi will curate the 2028 Venice Biennale",
-   "summary": "The founder of the Sharjah Art Foundation will curate the next Venice Biennale art show, following the late Koyo Kouoh.",
-   "question": "The 2028 Venice Biennale curator runs an art foundation in which country?",
-   "options": [
-    "United Arab Emirates",
-    "Qatar",
-    "Saudi Arabia",
-    "Kuwait"
-   ],
-   "answer": 0,
-   "explain": "Hoor Al Qasimi founded the Sharjah Art Foundation in 2009 and also directs the Sharjah Biennial.",
-   "notes": {
-    "Qatar": "Qatar’s capital, Doha, is home to the Museum of Islamic Art, designed by I.M. Pei."
    }
   }
  ]
