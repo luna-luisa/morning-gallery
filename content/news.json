@@ -1,14 +1,63 @@
 {
  "week": "w/c 30 Nov 2026",
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "featuredTopics": [
   "guggenheim",
   "art-fairs",
   "baroque",
-  "rococo",
-  "installation-art"
+  "tate",
+  "marina-abramovic"
  ],
  "items": [
+  {
+   "id": "2026-12-turner-prize-date",
+   "date": "2026-12-03",
+   "topic": "tate",
+   "level": 2,
+   "headline": "Turner Prize winner to be named on 10 December",
+   "summary": "Simeon Barclay, Kira Freije, Marguerite Humeau and Tanoa Sasraku are shortlisted, and the winner is revealed in Middlesbrough on 10 December.",
+   "question": "The Turner Prize is named after which British painter?",
+   "options": [
+    "J. M. W. Turner",
+    "John Constable",
+    "Thomas Gainsborough",
+    "William Hogarth"
+   ],
+   "answer": 0,
+   "explain": "The prize, run by Tate, honours J. M. W. Turner, the painter of stormy seas and blazing light.",
+   "notes": {
+    "John Constable": "John Constable, Turner’s great rival, painted the Suffolk countryside, as in The Hay Wain.",
+    "Thomas Gainsborough": "Thomas Gainsborough was an 18th-century portrait and landscape painter from Suffolk.",
+    "William Hogarth": "William Hogarth painted satirical picture series such as A Rake’s Progress."
+   },
+   "source": "https://www.tate.org.uk/press/press-releases/turner-prize-2026-opens-in-middlesbrough",
+   "reveal": "temeraire"
+  },
+  {
+   "id": "2026-11-abramovic-80",
+   "date": "2026-11-30",
+   "topic": "marina-abramovic",
+   "level": 2,
+   "headline": "Marina Abramović, pioneer of performance art, turns 80",
+   "summary": "The Serbian-born artist, famous for using her own body as her material, was born in Belgrade on 30 November 1946.",
+   "question": "In 2010 Abramović sat silently facing visitors in which New York performance?",
+   "options": [
+    "The Artist Is Present",
+    "Rhythm 0",
+    "Cut Piece",
+    "Seedbed"
+   ],
+   "answer": 0,
+   "explain": "For nearly three months at the Museum of Modern Art in New York, she sat at a table as visitors took turns sitting opposite her.",
+   "notes": {
+    "Seedbed": "In Seedbed (1972) Vito Acconci lay hidden under a ramp in a New York gallery."
+   },
+   "reveal": {
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/MoMa_NY_USA_1.jpg/960px-MoMa_NY_USA_1.jpg",
+    "photo": true,
+    "title": "The Museum of Modern Art in New York"
+   }
+  },
   {
    "id": "2026-12-guggenheim-abu-dhabi",
    "date": "2026-12-01",
@@ -245,37 +294,6 @@
     "place": "Rijksmuseum, Amsterdam",
     "credit": "Wikimedia Commons",
     "page": "https://www.rijksmuseum.nl/en/collection/SK-A-1595"
-   }
-  },
-  {
-   "id": "2026-11-bayeux-report",
-   "date": "2026-11-27",
-   "topic": "national-gallery",
-   "level": 2,
-   "headline": "Bayeux Tapestry came through its trip to London",
-   "summary": "A final condition report found only minor damage, two areas of broken fibres and new folds, after its move to the British Museum in London.",
-   "question": "The Bayeux Tapestry, now in London, tells the story of which battle?",
-   "options": [
-    "Battle of Hastings",
-    "Battle of Agincourt",
-    "Battle of Bosworth",
-    "Battle of Waterloo"
-   ],
-   "answer": 0,
-   "explain": "It shows the Norman conquest of England, ending with William of Normandy’s victory at Hastings in 1066.",
-   "notes": {
-    "Battle of Agincourt": "Henry V won at Agincourt in 1415, more than 300 years after the tapestry was made.",
-    "Battle of Bosworth": "Bosworth, in 1485, put Henry VII, the first Tudor king, on the throne."
-   },
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Odo_bayeux_tapestry.png/960px-Odo_bayeux_tapestry.png",
-    "artist": "Unknown embroiderers",
-    "title": "Bayeux Tapestry (detail): Bishop Odo at Hastings",
-    "year": 1070,
-    "approx": true,
-    "place": "British Museum, London (on loan)",
-    "credit": "Wikimedia Commons",
-    "page": "https://www.britishmuseum.org/exhibitions/bayeux-tapestry"
    }
   }
  ]
