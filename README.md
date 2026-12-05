@@ -128,3 +128,8 @@ The nightly picture check (tools/trim_deck.py) finds paper margins, mounts and p
 - Monday screens, the waiting prize line, New picture and Frame links, the Wall folding players on 0, the level line, tickets with clean sweep, joint places and easy-to-confuse callouts. Only "Preview the Monday screens" stays on Luna's profile. On the first open after this went live, the current week counts as seen, so everyone's first Monday screen comes on Monday 7 December.
 - Starter round: two free rounds in all (one reroll). After that, "Choose your picture" on the Wall picks from Everything you loved.
 - What's new announced tickets and Monday winners (id 2026-12-05-tickets).
+
+## Pictures stay put (5 Dec 2026)
+- The Swipe deck is rebuilt every Monday, and players' chosen pictures and loved works pointed at deck works, so they vanished when a work left the deck (lu lost her Bronzino). Works that leave the deck now go into content/discover-archive.json (tools/build_discover.py does it each rebuild, and the archive was backfilled from the deck's git history). The app looks there too, and keeps a copy of the chosen picture in the player's own data (`picW`).
+- Changing your picture: only after a top-3 week (the "100 more points" rule is gone, Luna's call).
+- Tickets: coffee, topic, quick fire and Spot the difference rounds use one; Swipe rounds never do.

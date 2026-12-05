@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 21:30"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 21:34"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -1432,7 +1432,7 @@ function openProfile(focus){
    Points: a coffee round 10, a mistake fixed for good 5, another day in a row 3, a Swipe round 2.
    Your first picture comes at 100 points; the top 3 each week may choose a new one; pictures are kept.
    Last week's winner's picture wears the frame until someone else wins it. Admin profile only for now. */
-const picOf = st => st && st.pic && WD(st.pic);
+const picOf = st => st && st.pic && (WD(st.pic) || st.picW);
 const FRAMES = [["ink", "Black"], ["gilt", "Gold"], ["white", "White"], ["klein", "Blue"], ["pink", "Pink"], ["baroque", "Baroque gold"], ["museum", "Museum green"], ["neon", "Neon"], ["pop", "Pop"], ["mondrian", "Mondrian"]];
 /* place the art's own box (found by the nightly picture check) in the middle of a 4:5 picture box,
    so paper margins, mounts and pencil notes fall outside it */
@@ -1449,7 +1449,7 @@ const picHTML = (st, prof, cls = "") => { const w = picOf(st); return w ? `<span
 /* this week's wall: everyone shown by a picture they love (their initial until they choose one).
    Points: a coffee round 10, a mistake fixed for good 5, another day in a row 3, a Swipe round 2.
    Your first picture comes from a free starter Swipe. You can change it after finishing in the top 3,
-   or after 100 more points. Last week's winner wears a frame of their choosing until someone else wins. */
+   Last week's winner wears a frame of their choosing until someone else wins. */
 const WALLC = {};
 /* what the Wall needs from each player. "ptsS" (the season) must be kept: without it everyone else's points read as 0 */
 const wallEntry = st => ({pts: st.pts, ptsPrev: st.ptsPrev, ptsS: st.ptsS, pic: st.pic, frame: st.frame, stats: st.stats});
@@ -1491,7 +1491,7 @@ async function leaderboard(attempt = 0){
   const PLACES = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
   const wonTop3 = (J ? lastTop.some(r => r.id === pid && rankIn(lastTop, "last", r) <= 3) : lastTop.slice(0, 3).some(r => r.id === pid)) && state.picWeek !== weekKey();
   const more = Math.max(0, 100 - ((state.ptsAll || 0) - (state.picAt || 0)));
-  const canChange = picOf(state) && (wonTop3 || !more);
+  const canChange = picOf(state) && wonTop3; // only a top-3 week lets you change your picture (Luna, 5 Dec 2026)
   const frameOf = r => isChamp(r.id) ? ` champ fr-${(r.st.frame || "ink")}` : "";
   const rowHTML = (r, i) => `<div class="wrow${r.id === pid ? " me" : ""}"><span class="rk">${J ? rankIn(rows, "n", r) : i + 1}</span>${picHTML(r.st, profiles[r.id], frameOf(r).trim())}<span class="nm">${esc(profiles[r.id].name)}${picOf(r.st) ? `<small><i>${esc(picOf(r.st).title)}</i>, ${esc(plainArtist(picOf(r.st).artist))}</small>` : ""}</span><span class="pt">${r.n}</span></div>`;
   /* players on 0 this week are folded into one line, so the wall shows who's actually playing; one tap shows everyone */
@@ -1512,7 +1512,7 @@ async function leaderboard(attempt = 0){
       : mine && mine.n ? `<div class="wgap"><b>You're ${tied ? "joint " : ""}top of the wall.</b> Keep it up until Sunday.</div>`
       : `<div class="wgap"><b>Everyone's on 0 so far.</b> One coffee round (10 points) puts you at the top.</div>`}
     <div class="wrows">${rows.map((r, i) => false || r.n > 0 || r.id === pid || WALLOPEN ? rowHTML(r, i) : "").join("")}${true && !WALLOPEN && quiet.length ? `<button class="wquiet" id="wquiet"><span class="wqdots">${quiet.slice(0, 5).map(r => picHTML(r.st, profiles[r.id], "mini")).join("")}</span><span class="wqtext">${quiet.length} ${quiet.length === 1 ? "hasn't" : "haven't"} played yet this week</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}</div>
-    <p class="small muted">The top 3 each week can choose a new picture. Last week's winner wears a frame until someone else wins it.${mypic && !canChange ? ` Get ${more} more points to change your picture.` : ""}</p>
+    <p class="small muted">The top 3 each week can choose a new picture. Last week's winner wears a frame until someone else wins it.</p>
     ${!mypic ? `<button class="btn" id="choosepic">Choose your picture</button>` : (true ? "" : `<div class="row two">${canChange ? `<button class="btn ghost" id="choosepic">New picture</button>` : ""}${isChamp(pid) ? `<button class="btn ghost" id="frame">Your frame</button>` : ""}</div>`)}
     ${isAdmin() ? `<button class="btn link center" id="monprev">Preview the Monday screens</button>` : ""}`);
   const choose = () => mypic ? choosePicture(wonTop3) : (state.starterN || 0) >= 2 ? choosePicture(false) : startStarter();
@@ -1594,13 +1594,13 @@ function starterEnd(loved){
   }
   const one = NEWX && loved.length === 1; let pick = one ? loved[0].id : null;
   view.innerHTML = `<div class="qhead"><span class="eyebrow swey">Your picture</span><button class="btn link" id="x">${NEWX ? "Choose later" : "Close"}</button></div>
-    <div class="stack"><h1>${one ? `Your <span class="serif">picture</span>` : `Pick your <span class="serif">picture</span>`}</h1><p class="muted">${one ? "This is the one you liked. Use it as your picture, or look at a few more first." : "Choose carefully: you can change it after a week in the top 3, or 100 more points. We'll add the artist to your picks too."}</p></div>
+    <div class="stack"><h1>${one ? `Your <span class="serif">picture</span>` : `Pick your <span class="serif">picture</span>`}</h1><p class="muted">${one ? "This is the one you liked. Use it as your picture, or look at a few more first." : "Choose carefully: you can only change it after a week in the top 3."}</p></div>
     <div class="swpicks${loved.length <= 6 ? " big" : ""}">${loved.map(w => `<button class="swpick${pick === w.id ? " sel" : ""}" data-id="${w.id}" aria-pressed="${pick === w.id}"><span class="ph" style="background-image:url('${esc(tsrc(w.img))}')"></span><span class="cap">${esc(plainArtist(w.artist))}</span></button>`).join("")}</div>
     <div class="swfoot"><button class="btn" id="ok" ${pick ? "" : "disabled"}>${one ? "Use as my picture" : "This one"}</button>${loved.length < 10 && more ? `<button class="btn link center" id="more">Show me more first</button>` : ""}${NEWX ? `<p class="small muted center">Your other likes are always saved in Everything you loved.</p>` : ""}</div>`;
   if ($("#more")) $("#more").onclick = () => startSwipeNow({starter: true, keep: loved});
   $$(".swpick").forEach(b => b.onclick = () => { pick = b.dataset.id; $$(".swpick").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); $("#ok").disabled = false; });
   $("#ok").onclick = () => {
-    const w = WD(pick); state.pic = pick; state.picAt = state.ptsAll || 0;
+    const w = WD(pick); state.pic = pick; { const pw = WD(pick); if (pw) state.picW = {id: pw.id, artist: pw.artist, title: pw.title, year: pw.year, img: pw.img, hw: pw.hw}; } state.picAt = state.ptsAll || 0;
     if (w){ const a = plainArtist(w.artist), t = artistTopic(a);
       state.picks = (state.picks || []).filter(p => p.a !== a).concat([{a, id: w.id, d: today(), n0: t ? T(t).n : 0}]);
       if (!t && !state.asked["artist:" + a] && store.online){ state.asked["artist:" + a] = today(); requestMore("", "content", `Chose ${a}'s work as their picture and would like a topic on ${a}`, "artist:" + a).catch(() => {}); } }
@@ -1618,7 +1618,7 @@ function choosePicture(won){
     <div class="swpicks${ws.length <= 6 ? " big" : ""}">${ws.map(w => `<button class="swpick${w.id === pick ? " sel" : ""}" data-id="${w.id}" aria-pressed="${w.id === pick}"><span class="ph" style="background-image:url('${esc(tsrc(w.img))}')"></span><span class="cap">${w.id === cur ? "Your picture now" : esc(plainArtist(w.artist))}</span></button>`).join("")}</div>
     <div class="swfoot"><button class="btn" id="ok">${cur && pick === cur ? "Keep this one" : "This one"}</button></div>`;
   $$(".swpick").forEach(b => b.onclick = () => { pick = b.dataset.id; $$(".swpick").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); $("#ok").textContent = cur && pick === cur ? "Keep this one" : "This one"; });
-  $("#ok").onclick = () => { if (!pick) return; if (pick === cur) return go("me"); /* keeping it doesn't use up the change */ state.pic = pick; state.picAt = state.ptsAll || 0; if (won) state.picWeek = weekKey(); save(); setWho(); go("me"); };
+  $("#ok").onclick = () => { if (!pick) return; if (pick === cur) return go("me"); /* keeping it doesn't use up the change */ state.pic = pick; { const pw = WD(pick); if (pw) state.picW = {id: pw.id, artist: pw.artist, title: pw.title, year: pw.year, img: pw.img, hw: pw.hw}; } state.picAt = state.ptsAll || 0; if (won) state.picWeek = weekKey(); save(); setWho(); go("me"); };
   $("#x").onclick = () => go("me");
 }
 /* the winner's frame, chosen to suit their picture */
@@ -1754,9 +1754,10 @@ let DISC = null, DISCMAP = {};
 async function loadDisc(){
   if (DISC) return DISC;
   /* the Art Institute of Chicago's pictures won't show inside other apps, so they're left out */
-  try { const d = await getJSON("discover.json"); DISC = (d.items || []).filter(w => /^https:/.test(w.img) && !/artic\.edu/.test(w.img)); }
-  catch(e){ DISC = []; }
-  DISCMAP = Object.fromEntries(DISC.map(w => [w.id, w])); return DISC;
+  /* the archive holds works that have left the weekly deck, so chosen pictures and loved works never disappear */
+  const [d, a] = await Promise.all([getJSON("discover.json").catch(() => null), getJSON("discover-archive.json").catch(() => null)]);
+  DISC = ((d && d.items) || []).filter(w => /^https:/.test(w.img) && !/artic\.edu/.test(w.img));
+  DISCMAP = Object.assign(Object.fromEntries(((a && a.items) || []).map(w => [w.id, w])), Object.fromEntries(DISC.map(w => [w.id, w]))); return DISC;
 }
 const WD = id => W[id] || DISCMAP[id];
 /* everyone gets the same three rounds each week, so the picks gather around the same artists:

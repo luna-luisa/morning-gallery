@@ -206,6 +206,23 @@ with cf.ThreadPoolExecutor(8) as ex:
                       "img": u, "hw": hw, "link": c["link"], "museum": c["museum"]})
         t = im.convert("RGB"); t.thumbnail((240, 240)); thumbs.append((c["id"], c["artist"], t))
 
+# works leaving the deck are kept in an archive: players' chosen pictures and everything they loved must never disappear
+try:
+    prev = json.load(open("content/discover.json")).get("items", [])
+except Exception:
+    prev = []
+try:
+    arch = {x["id"]: x for x in json.load(open("content/discover-archive.json")).get("items", [])}
+except Exception:
+    arch = {}
+now = {x["id"] for x in items}
+for x in prev:
+    if x["id"] not in now:
+        arch[x["id"]] = x
+for k in list(arch):
+    if k in now:
+        del arch[k]
+json.dump({"items": sorted(arch.values(), key=lambda x: x["id"])}, open("content/discover-archive.json", "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump({"built": datetime.date.today().isoformat(), "items": items}, open("content/discover.json", "w"), ensure_ascii=False, indent=0)
 
 os.makedirs("sheets", exist_ok=True)
