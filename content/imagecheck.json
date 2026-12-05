@@ -1,7 +1,10 @@
 {
  "checked": "2026-12-05",
  "broken": {
-  "starry-night": "HTTP 422"
+  "starry-night": "HTTP 422",
+  "gris-breakfast": "failed (unknown)",
+  "slodki-cabaret-voltaire-poster": "failed (unknown)",
+  "henry-tate-plaque": "failed (unknown)"
  },
  "hw": {
   "mona-lisa": 1.491,
@@ -68,7 +71,7 @@
   "card-players": 0.82,
   "sainte-victoire": 0.66,
   "grande-jatte": 0.666,
-  "asnieres": 0.663,
+  "asnieres": 0.664,
   "gauguin-where": 0.368,
   "moulin-rouge": 0.875,
   "great-wave": 0.672,
@@ -168,12 +171,9 @@
   "kirchner-soldier": 1.156,
   "kirchner-street-dresden": 0.754,
   "marc-blue-horse": 1.339,
-  "gris-breakfast": 1.364,
-  "slodki-cabaret-voltaire-poster": 1.623,
   "saatchi-gallery-chelsea": 0.666,
   "gordon-square-plaques": 1.333,
   "fry-plaque-fitzroy-square": 0.75,
-  "henry-tate-plaque": 1.333,
   "lawrence-angerstein": 1.27,
   "frith-private-view": 0.525,
   "sothebys-new-bond-street": 0.562,
