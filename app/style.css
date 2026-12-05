@@ -1035,3 +1035,21 @@ body.newlook .wnx{display:none}
 @keyframes plw{from{background-color:#ebe7df}to{background-color:#dedad1}}
 @keyframes pfade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.pl,.pin{animation:none}}
+/* the Wall: players on 0 folded into one line */
+.wquiet{display:flex;align-items:center;gap:12px;width:100%;padding:14px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:var(--muted);text-align:left;cursor:pointer}
+.wqdots{display:flex;padding-left:8px}.wqdots .wpic{width:28px!important;height:28px!important;border-radius:50%!important;margin-left:-8px;border:2px solid var(--bg,#f3f1ec);box-shadow:none;font-size:11px;overflow:hidden}
+.wqtext{flex:1;font-size:15px}.wquiet svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+/* progress to the next level */
+.lvbar{display:block;width:140px;max-width:100%;height:3px;border-radius:2px;background:#e2ded6;margin-top:6px;overflow:hidden}.lvbar i{display:block;height:100%;background:var(--ink);border-radius:2px}
+/* Monday screens */
+.monday{display:flex;flex-direction:column;gap:22px;padding-bottom:20px}
+.mhead{display:flex;flex-direction:column;gap:8px}.mhead h1{margin:0}
+.mbig{display:flex;justify-content:center;padding:10px 0}.mbig .wpic.big{width:190px;height:240px}
+.mpod{display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:8px 0}
+.mpodc{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.mpodc .wpic{width:84px;height:108px}.mpodc.first .wpic{width:100px;height:130px}
+.mpodc.me .wpic{outline:3px solid var(--pink);outline-offset:3px}
+/* easy to confuse */
+.confuse{background:#fdf3e1;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45}
+.confuse.good{background:#eaf4ee}
+.mpodc .wpic.none{width:84px;height:84px}.mpodc.first .wpic.none{width:100px;height:100px}.mbig .wpic.none{width:170px;height:170px}

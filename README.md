@@ -107,3 +107,9 @@ The nightly picture check (tools/trim_deck.py) finds paper margins, mounts and p
 - Order questions only use movements that started at least 20 years apart (`orderFair` in app.js).
 - Quick fire: no two questions of the same kind on one topic in a round, never the same topic twice running, and about a third from today's topic.
 - Afrofuturism (5 Dec 2026): now has its own works by Ellen Gallagher and Larry Achiampong, plus three questions about them. When adding more, prefer artists other than Wangechi Mutu.
+
+## The new week, the Wall and levels (Luna's profile only, 5 Dec 2026)
+- Monday screens: on the first visit of a new week (`state.weekSeen`), last week's winner sees "You won the week" (choose a frame, choose a new picture), 2nd and 3rd see "You came second/third" with the top 3 (choose a new picture), everyone else sees "A new week" with the top 3 and their own place. Nothing shows if nobody played last week. On Luna's profile the Wall has "Preview the Monday screens".
+- The Wall folds everyone on 0 this week into one line ("4 haven't played yet this week"); one tap shows everyone.
+- Topic rows have a thin line under the level dots that fills towards the next level (70% questions right, 30% days played).
+- Easy-to-confuse works: works with `looksLike` stay in as answer options on Luna's profile, and the answer panel explains them from the work's `confuse` text ("Easy to mix up" when you fall for it, "Well spotted" when you don't). Everyone else still never gets them as wrong answers until this goes live.
