@@ -99,3 +99,11 @@ The nightly picture check (tools/trim_deck.py) finds paper margins, mounts and p
 - Round summaries have no "Back to today" button (the tab bar does that).
 - New picture: your current picture comes first, already chosen; "Keep this one" doesn't use up the change.
 - The Swipe card says "new to play" (no number) only when a loved artist has a topic you haven't started.
+
+## Writing questions and news (from player feedback, 5 Dec 2026)
+- A news headline or line must name the artist or the work ("Titian self-portrait…", not "Self-portrait…").
+- The picture shown with a question or news item must be the work the question is about. If there is no picture of that exact work, show none: a different work by the same artist (the Titian story showed Venus of Urbino) or an unrelated one (McQueen's Year 3 showed Portrait as an Escapologist) confuses people. For hand-written questions set `"reveal": "none"` to stop the app picking one.
+- Wrong answers must be clearly wrong. A work that looks like another movement without belonging to it gets `"looksLike": ["<topic id>"]` in works.json (Bacon's Three Studies: Surrealism), and is then never used as a wrong answer for that topic.
+- Order questions only use movements that started at least 20 years apart (`orderFair` in app.js).
+- Quick fire: no two questions of the same kind on one topic in a round, never the same topic twice running, and about a third from today's topic.
+- To do (Sunday weekly task, when there is room): Afrofuturism leans almost entirely on Wangechi Mutu, so its quiz feels the same as hers. Add works by other Afrofuturist artists (for example Kerry James Marshall, Ellen Gallagher, Jean-Michel Basquiat) and one or two questions that aren't about Mutu.

@@ -2078,7 +2078,10 @@
    "img": "https://media.tate.org.uk/art/images/work/N/N06/N06171_10.jpg",
    "hw": 0.424,
    "note": "Three writhing creatures based on the Furies of Greek tragedy, in oil and pastel on cheap fibreboard against a harsh burnt orange.",
-   "why": "Three distorted, half-human creatures against harsh orange: raw figurative painting from Britain near the end of the war."
+   "why": "Three distorted, half-human creatures against harsh orange: raw figurative painting from Britain near the end of the war.",
+   "looksLike": [
+    "surrealism"
+   ]
   },
   {
    "id": "riley-fall",

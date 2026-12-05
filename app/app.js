@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 18:59"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 19:01"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -202,22 +202,26 @@ function mc(o){ const opts = shuffle(o.options); return Object.assign({}, o, {ty
 const CONFUSE = [["romanticism","british18c"],["rococo","british18c"],["rococo","baroque"],["realism","impressionism"],["popart","modern-british"],["yba","modern-british"],["bloomsbury","modern-british"],["abstraction","cubism"],["abstraction","expressionism"],["expressionism","vienna-1900"],["surrealism","dada"],["renaissance","van-eyck"],["van-gogh","postimpressionism"],["van-gogh","expressionism"],["alfred-wallis","modern-british"],["impressionism","postimpressionism"],["impressionism","van-gogh"],["expressionism","postimpressionism"],["modern-british","expressionism"],["modern-british","abstraction"]];
 // a work counts for its own topic and for the movement its artist topic belongs to
 const inT = (w, tid) => w.topic === tid || (!w.solo && !!(TOPICS[w.topic] && TOPICS[w.topic].movement === tid));
+/* works that look like another movement without belonging to it (Bacon looks Surrealist) are never used as a wrong answer for that movement: set "looksLike" on the work */
+/* order questions only use movements that started at least 20 years apart, so overlapping ones (Afrofuturism and Superflat) never have to be split hairs over */
+const orderFair = ys => ys.every((y, i) => !i || y - ys[i - 1] >= 20);
+const unfair = (w, tid) => (w.looksLike || []).includes(tid);
 const clash = (a, b) => a === b || CONFUSE.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
 const qName = t => t.as || "from " + t.name.replace(/:.*$/, "").replace(/^The /, "the ");
 const BUILD = {
   Q(key){ const [, tid, i] = key.split(":"); const t = TOPICS[tid]; const x = t && t.questions[+i]; if (!x) return null;
     if (x.correct > 1){ const opts = shuffle(x.options); return {key, topic:tid, level:x.level, type:"mc", multi:true, prompt:x.q, options:opts, answers:x.options.slice(0, x.correct).map(o => opts.indexOf(o)), answer:opts.indexOf(x.options[0]), explain:x.explain, art:x.art}; }
     const aw = W[x.art], gives = aw && !x.keepArt && givesAway(x, aw);
-    return mc({key, topic:tid, level:x.level, prompt:x.q, options:x.options, explain:x.explain, notes:x.notes, art: gives ? null : x.art, reveal: gives ? x.art : x.reveal || (aw ? null : revealFor(tid, x))}); },
+    return mc({key, topic:tid, level:x.level, prompt:x.q, options:x.options, explain:x.explain, notes:x.notes, art: gives ? null : x.art, reveal: gives ? x.art : x.reveal === "none" ? null : x.reveal || (aw ? null : revealFor(tid, x))}); },
   P(key){ // which of these is <topic>
     const [, tid, wid] = key.split(":"), t = TOPICS[tid], right = W[wid]; if (!t || !right) return null;
     const r = rng(key);
-    const others = ART.filter(w => !clash(w.topic, tid) && !inT(w, tid) && !(t.kind === "artist" && w.artist === right.artist)).sort((a, b) => Math.abs(a.year - right.year) - Math.abs(b.year - right.year)).slice(0, 16);
+    const others = ART.filter(w => !clash(w.topic, tid) && !inT(w, tid) && !unfair(w, tid) && !(t.kind === "artist" && w.artist === right.artist)).sort((a, b) => Math.abs(a.year - right.year) - Math.abs(b.year - right.year)).slice(0, 16);
     const chosen = shuffle(others, r).slice(0, 3), set = shuffle([right, ...chosen]);
     return {key, topic:tid, level:1, type:"pick", prompt:`Which of these is ${t.kind === "artist" ? "by *" + byWho(t) + "*" : "*" + qName(t) + "*"}?`, images:set.map(w => w.id), answer:set.indexOf(right), art:right.id, explain:right.hook, spare:others.filter(o => !chosen.includes(o)).map(w => w.id)};
   },
   I(key){ // which one isn't
-    const [, tid, odd] = key.split(":"), t = TOPICS[tid], oddW = W[odd]; if (!t || !oddW) return null;
+    const [, tid, odd] = key.split(":"), t = TOPICS[tid], oddW = W[odd]; if (!t || !oddW || unfair(oddW, tid)) return null;
     const r = rng(key), pool = shuffle(ART.filter(w => inT(w, tid)), r), mine = pool.slice(0, 3); if (mine.length < 3) return null;
     const set = shuffle([oddW, ...mine]);
     return {key, topic:tid, level:3, type:"pick", odd:true, prompt:`Which one is NOT ${t.kind === "artist" ? "by *" + byWho(t) + "*" : "*" + qName(t) + "*"}?`, images:set.map(w => w.id), answer:set.indexOf(oddW), art:oddW.id, explain:`The odd one out is ${oddW.artist}, ${oddW.title} (${yearText(oddW)}).`, spare:pool.slice(3).map(w => w.id)};
@@ -229,7 +233,7 @@ const BUILD = {
   K(key){ // comparison picture question: which of these is X, the others from the movements it is compared with
     const [, cid, wid] = key.split(":"), c = cmpById(cid), right = W[wid]; if (!c || !right) return null;
     const tid = right.topic, t = TOPICS[tid]; if (!t) return null;
-    const others = shuffle(ART.filter(w => c.topics.includes(w.topic) && w.topic !== tid), rng(key)).slice(0, 3); if (others.length < 3) return null;
+    const others = shuffle(ART.filter(w => c.topics.includes(w.topic) && w.topic !== tid && !unfair(w, tid)), rng(key)).slice(0, 3); if (others.length < 3) return null;
     const set = shuffle([right, ...others]);
     return {key, topic:tid, level:1, type:"pick", prompt:`Which of these is *${qName(t)}*?`, images:set.map(w => w.id), answer:set.indexOf(right), art:right.id, explain:right.hook};
   },
@@ -238,7 +242,7 @@ const BUILD = {
     const [, tid, n] = key.split(":"), t = TOPICS[tid]; if (!t) return null;
     const r = rng(key), mine = shuffle(ART.filter(w => inT(w, tid)), r), k = r() < .5 ? 2 : 3; if (mine.length < k + 1) return null;
     const right = mine.slice(0, k), yr = right.reduce((s, w) => s + w.year, 0) / k;
-    const others = ART.filter(w => !clash(w.topic, tid) && !inT(w, tid) && !(t.kind === "artist" && right.some(x => x.artist === w.artist))).sort((a, b) => Math.abs(a.year - yr) - Math.abs(b.year - yr)).slice(0, 16);
+    const others = ART.filter(w => !clash(w.topic, tid) && !inT(w, tid) && !unfair(w, tid) && !(t.kind === "artist" && right.some(x => x.artist === w.artist))).sort((a, b) => Math.abs(a.year - yr) - Math.abs(b.year - yr)).slice(0, 16);
     const wrong = shuffle(others, r).slice(0, 4 - k), set = shuffle([...right, ...wrong], r);
     const what = t.kind === "artist" ? "by *" + byWho(t) + "*" : "*" + qName(t) + "*";
     const names = set.filter(w => right.includes(w)).map(w => `${w.artist}'s ${w.title}`); // in the order they appear on screen
@@ -259,8 +263,8 @@ const BUILD = {
     const mine = ART.filter(x => x.topic === w.topic && x.title !== w.title); if (mine.length < 3) return null;
     return mc({key, topic:w.topic, level:4, prompt:"Which work is this?", options:[w.title, ...shuffle(mine, rng(key)).slice(0, 3).map(x => x.title)], art:w.id, explain:w.hook, needsArt:true, long:true});
   },
-  O(key){
-    const set = key.slice(2).split(","); if (!set.every(x => TOPICS[x])) return null;
+  O(key){ // also drops older saved ones that break today's rule
+    const set = key.slice(2).split(","); if (!set.every(x => TOPICS[x]) || !orderFair(set.map(x => TOPICS[x].year).sort((a, b) => a - b))) return null;
     return {key, topic:set[0], level:2, type:"order", prompt:"Put these in order, oldest first.", topics:set, items: shuffle(set.map(x => ({label:TOPICS[x].name, sub:TOPICS[x].span, year:TOPICS[x].year, art:(ART.find(w => w.topic === x) || W[(TOPICS[x].intro[0] || {}).art] || {}).id})))};
   },
   N(key){ const id = key.slice(2), it = newsItems().find(n => n.id === id); if (!it) return null; const a = it.answer || 0; return mc({key, topic:TOPICS[it.topic] ? it.topic : null, level:0, prompt:it.question, options:[it.options[a], ...it.options.filter((_, i) => i !== a)], explain:it.explain, notes:it.notes, source:it.source, reveal: it.reveal || (W[it.art] ? it.art : null), news:true, long:true}); }
@@ -422,14 +426,14 @@ function allQuestions(tid){
   });
   if (mine.length >= 3 && (t.kind === "movement" || t.kind === "artist")){
     const r = rng("odd" + tid);
-    shuffle(ART.filter(w => !clash(w.topic, tid) && !inT(w, tid)), r).slice(0, Math.min(6, mine.length)).forEach(o => keys.push(`I:${tid}:${o.id}`));
+    shuffle(ART.filter(w => !clash(w.topic, tid) && !inT(w, tid) && !unfair(w, tid)), r).slice(0, Math.min(6, mine.length)).forEach(o => keys.push(`I:${tid}:${o.id}`));
     for (let n = 0; n < Math.min(4, mine.length - 1); n++) keys.push(`A:${tid}:${n}`);
   }
   if (t.kind === "movement" && t.timeline){
     const tl = Object.keys(TOPICS).filter(k => TOPICS[k].kind === "movement" && TOPICS[k].timeline && k !== tid), r = rng("tl" + tid);
     for (let n = 0, made = 0; n < 60 && made < 2; n++){
       const set = [tid, ...shuffle(tl, r).slice(0, 3)], ys = set.map(x => TOPICS[x].year).sort((a, b) => a - b);
-      if (ys.every((y, i) => !i || y - ys[i - 1] >= 10)){ keys.push("O:" + set.join(",")); made++; }
+      if (orderFair(ys)){ keys.push("O:" + set.join(",")); made++; }
     }
   }
   return qcache[tid] = keys.map(fromKey).filter(Boolean);
@@ -690,14 +694,18 @@ function quickFireIntro(){
   $("#go").onclick = startEndless;
 }
 function startEndless(){ S = {mode:"endless", q:[], i:0, score:0, results:[], used:new Set()}; next(0); }
+/* a question's kind: picture questions made from a topic count as one kind however their pictures were drawn */
+const qSig = q => /^[AKP]:/.test(q.key || "") ? q.key.split(":").slice(0, 2).join(":") : q.key;
 function pushEndless(){
   const tid = topicOfDay().topic; let x = null;
   const d = due().filter(k => !S.used.has(k));
   if (d.length && Math.random() < .25){ x = fromKey(d[0]); if (x) x.section = "review"; }
   if (!x && S.q.length % 8 === 7){ const n = newsItems().filter(n => !S.used.has("N:" + n.id) && !state.seenNews[n.id] && !HIDDEN.has("N:" + n.id)); if (n.length){ x = fromKey("N:" + pick(n).id); if (x) x.section = "news"; } }
   for (let tries = 0; !x && tries < 10; tries++){ // never repeat what you've already answered today
-    const t = tries === 0 && Math.random() < .55 ? tid : pick(Object.keys(TOPICS).filter(k => TOPICS[k].group !== "specialist" || T(k).n > 0));
-    const c = topicSet(t, 3, S.used).find(q => !seenToday(q.key) && !restingRight(q.key)); if (c) x = Object.assign({}, c, {section: t === tid ? "topic" : "mixed", stretch: c.stretch && t === tid});
+    const t = tries === 0 && Math.random() < .35 ? tid : pick(Object.keys(TOPICS).filter(k => TOPICS[k].group !== "specialist" || T(k).n > 0));
+    /* no two questions of the same kind on the same topic in one round (the "pick the 2 or 3 that are X" questions came up twice in a row), and never the same topic twice running */
+    const prev = S.q[S.q.length - 1], kinds = new Set(S.q.map(qSig));
+    const c = topicSet(t, 3, S.used).find(q => !seenToday(q.key) && !restingRight(q.key) && !kinds.has(qSig(q)) && !(prev && prev.topic === q.topic && tries < 8)); if (c) x = Object.assign({}, c, {section: t === tid ? "topic" : "mixed", stretch: c.stretch && t === tid});
   }
   if (!x) x = Object.assign({}, topicSet(tid, 6)[0], {section:"topic"});
   S.used.add(x.key); S.q.push(x);
