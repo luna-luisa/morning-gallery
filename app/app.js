@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 20:24"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 20:34"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -1498,9 +1498,11 @@ async function mondayScreen(preview){
   const PL = ["first", "second", "third"], ORD = n => n + (["st", "nd", "rd"][n - 1] || "th");
   const draw = () => {
     const kind = kinds[k], at = preview ? {won: 0, top3: 1, rest: Math.max(3, mineAt)}[kind] : mineAt;
-    const pic = r => picHTML(r.st, profiles[r.id], r.id === top[0].id ? "champ fr-" + (r.st.frame || "ink") : "");
+    /* in the preview you're put into the place you'd have, so you can see how it looks for you */
+    const tp = preview && kind !== "rest" ? (() => { const c = top.filter(r => r.id !== pid); c.splice(at, 0, {id: pid, st: state, last: (c[at] ? c[at].last : 0) + 7}); return c; })() : top;
+    const pic = r => picHTML(r.st, profiles[r.id], r.id === tp[0].id ? "champ fr-" + (r.st.frame || "ink") : "");
     /* the top 3 hung on a lit wall: each drops in on its hook, 3rd then 2nd then the winner, with a rosette and a museum label */
-    const podium = `<div class="mpod">${[top[1], top[0], top[2]].filter(Boolean).map(r => { const n = top.indexOf(r) + 1; return `<div class="mpodc p${n}${r.id === pid ? " me" : ""}" style="--d:${[0, .55, .3, .05][n]}s"><span class="mhang">${pic(r)}<i class="mros r${n}">${n}</i></span><span class="mlab"><b class="serif">${ORD(n)}</b><span>${r.id === pid ? "You" : esc(profiles[r.id].name)}</span><small>${r.last} points</small></span></div>`; }).join("")}</div>`;
+    const podium = `<div class="mpod">${[tp[1], tp[0], tp[2]].filter(Boolean).map(r => { const n = tp.indexOf(r) + 1; return `<div class="mpodc p${n}${r.id === pid ? " me" : ""}" style="--d:${[0, .55, .3, .05][n]}s"><span class="mhang">${pic(r)}<i class="mros r${n}">${ORD(n)}</i>${r.id === pid ? `<i class="myou">You</i>` : ""}</span><span class="mlab"><span>${r.id === pid ? "You" : esc(profiles[r.id].name)}</span><small>${r.last} points</small></span></div>`; }).join("")}</div>`;
     const head = (t, x) => `<div class="mhead"><span class="eyebrow">${x}</span><h1>${t}</h1></div>`;
     let body;
     if (kind === "won") body = `${head(`You <span class="serif">won</span> the week`, "Last week's wall")}${podium}
@@ -1510,8 +1512,8 @@ async function mondayScreen(preview){
       <p class="muted center">The top 3 can put up a new picture. Yours to change this week.</p>
       <div class="dock stack"><button class="btn" id="m2">Choose a new picture</button><button class="btn link center" id="mx">Keep my picture</button></div>`;
     else body = `${head(`A new <span class="serif">week</span>`, "This week's wall")}
-      <p class="muted">Everyone's back to 0. Play today's round to get on the wall.</p>${podium}
-      ${mine && mine.last ? `<p class="small muted center">Last week you were ${ORD(at + 1)} with ${mine.last} points.</p>` : ""}
+      <p class="muted">Everyone's back to 0. Play today's round to get on the wall.</p><span class="eyebrow mlast">Last week's top 3</span>${podium}
+      <div class="mme">${picHTML(state, profiles[pid], "")}<span><b>You</b><span class="small muted">${mine && mine.last ? `${ORD(at + 1)} last week · ${mine.last} points` : "Not on last week's wall"}</span></span><span class="mmego">A fresh start</span></div>
       <div class="dock stack"><button class="btn" id="m3">Play today's round</button><button class="btn link center" id="mx">See the wall</button></div>`;
     inRound(true); scrollTo(0, 0);
     view.innerHTML = `<div class="monday ${kind}">${preview ? `<div class="qhead"><span class="eyebrow">Preview ${k + 1} of ${kinds.length}</span><button class="btn link" id="mclose">Close</button></div>` : ""}${body}</div>`;

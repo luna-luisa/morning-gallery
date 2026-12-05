@@ -1084,3 +1084,24 @@ body.newlook .wnx{display:none}
 .fr-pop{box-shadow:0 0 0 3px #1a1a1a,7px 7px 0 3px #f2c230,7px 7px 0 6px #1a1a1a!important}
 .fr-mondrian{box-shadow:0 0 0 3px #1a1a1a,-6px -6px 0 3px #d62a1e,6px 6px 0 3px #1f3fd1,6px -6px 0 3px #f2c230,0 0 0 6px #1a1a1a!important}
 .mpodc .wpic.none{width:84px;height:84px}.mpodc.p1 .wpic.none{width:112px;height:112px}
+/* Monday, fresher: stickers instead of rosettes, no strings, a cooler light */
+.mhang::before,.mhang::after{display:none}
+.monday .mpod::before{background:radial-gradient(ellipse 50% 55% at 50% 35%,rgba(31,63,209,.12),rgba(31,63,209,0) 70%)}
+.mpodc{animation:mpopin .55s cubic-bezier(.2,1.5,.4,1) both;animation-delay:var(--d,0s)}
+@keyframes mpopin{0%{opacity:0;transform:translateY(18px) scale(.85) rotate(-3deg)}100%{opacity:1;transform:none}}
+.mros{right:auto;left:50%;top:auto;bottom:-12px;width:auto!important;height:auto!important;border-radius:6px;padding:4px 9px;font-size:13px!important;letter-spacing:.04em;color:#fff;transform:translateX(-50%) rotate(-4deg);box-shadow:0 4px 10px rgba(40,30,15,.25)!important;background:var(--ink)!important;animation:mstick .35s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--d,0s) + .4s)}
+.mros.r1{background:var(--klein)!important;font-size:15px!important;padding:5px 11px;transform:translateX(-50%) rotate(3deg)}
+.mros.r2{background:var(--pink)!important;color:#1a1a1a}
+@keyframes mstick{from{opacity:0;transform:translateX(-50%) scale(1.6) rotate(-12deg)}}
+.myou{position:absolute;left:-10px;top:-10px;background:var(--pink);color:#1a1a1a;font-style:normal;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;transform:rotate(-8deg);box-shadow:0 3px 8px rgba(40,30,15,.2)}
+.mpodc.me .wpic{outline:3px solid var(--pink)!important;outline-offset:3px}
+.mlab{background:none;box-shadow:none;padding:16px 0 0;gap:0}
+.mlab span{font-size:15px}
+/* a new week: the top 3 smaller and calm, your own row below */
+.monday.rest .mpod::before{display:none}
+.monday.rest .mpodc .wpic{width:64px;height:82px}.monday.rest .mpodc.p1 .wpic{width:76px;height:98px}
+.monday.rest .mpodc.p2,.monday.rest .mpodc.p3{margin-top:16px}
+.mlast{margin-bottom:-18px}
+.mme{display:flex;align-items:center;gap:14px;background:#e6eafb;border-radius:12px;padding:12px 14px}
+.mme .wpic{width:48px;height:60px}.mme > span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}.mme b{color:var(--klein)}
+.mmego{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--klein)}
