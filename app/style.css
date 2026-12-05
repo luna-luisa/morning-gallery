@@ -1105,3 +1105,22 @@ body.newlook .wnx{display:none}
 .mme{display:flex;align-items:center;gap:14px;background:#e6eafb;border-radius:12px;padding:12px 14px}
 .mme .wpic{width:48px;height:60px}.mme > span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}.mme b{color:var(--klein)}
 .mmego{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--klein)}
+/* tickets (Luna's profile first) */
+.tix{display:none;align-self:center;margin-left:auto;padding:8px 4px;border:0;background:none;cursor:pointer}
+body.hastix[data-tab="today"]:not(.inround) .tix{display:flex}
+.tixs{display:inline-flex;gap:5px}
+.tixs i{display:block;width:24px;height:16px;border-radius:3px;border:1.5px dashed #a9a396;box-sizing:border-box}
+.tixs i.on{border:0;background:var(--ink);-webkit-mask:radial-gradient(circle at 0 50%,transparent 4px,#000 4.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 4px,#000 4.5px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,transparent 4px,#000 4.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 4px,#000 4.5px) right/51% 100% no-repeat}
+.tixs.big{gap:8px;justify-content:center;width:100%;margin:6px 0 4px}.tixs.big i{width:62px;height:40px;border-radius:5px}
+.tixs.big i.on{-webkit-mask:radial-gradient(circle at 0 50%,transparent 8px,#000 8.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 8px,#000 8.5px) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,transparent 8px,#000 8.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 8px,#000 8.5px) right/51% 100% no-repeat}
+.tixwrap{position:fixed;inset:0;z-index:60;background:rgba(26,26,26,0);display:flex;align-items:flex-end;justify-content:center;transition:background .25s}
+.tixwrap.on{background:rgba(26,26,26,.35)}
+.tixsheet{width:100%;max-width:560px;background:var(--paper);border-radius:22px 22px 0 0;padding:14px 24px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.tixwrap.on .tixsheet{transform:none}
+.tixsheet h2{margin:0}.tixsheet p{margin:0}
+.grabbar{display:block;width:44px;height:4px;border-radius:2px;background:#dcd8d0;margin:0 auto 6px}
+.trow.pick{position:relative}
+.ptag{position:absolute;right:16px;top:14px;font-weight:800;font-size:14px;color:var(--ink)}
+.wprize{display:flex;flex-direction:column;gap:12px;background:#e6eafb;border-radius:14px;padding:16px}
+.wprize .eyebrow{color:var(--klein)}
+nav.tabs button.dot{position:relative}nav.tabs button.dot::after{content:"";position:absolute;top:8px;right:calc(50% - 30px);width:8px;height:8px;border-radius:50%;background:var(--pink)}

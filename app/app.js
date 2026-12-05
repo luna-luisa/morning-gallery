@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 20:34"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 20:46"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -554,6 +554,28 @@ function markPlayed(tid){
 /* points for this week's wall: counted for everyone, shown on the admin profile while it's a trial */
 const PTS = {round: 10, fixed: 5, streak: 3, swipe: 2, level: 5, cmpFirst: 5, cmpAgain: 2, topic: 5, quick: 5};
 /* points that come with a round are also written on its bill (shown on the summary): label, points, small line underneath */
+/* ---------- tickets (Luna's profile first): three a day on the phone's own clock; each round uses one and earns full points, after that a round earns 1. Playing is never blocked. ---------- */
+const TIX = 3;
+const tixLeft = () => { const t = state && state.tix; return t && t.d === today() ? Math.max(0, TIX - t.used) : TIX; };
+function useTix(){ if (!state.tix || state.tix.d !== today()) state.tix = {d: today(), used: 0}; if (state.tix.used >= TIX) return false; state.tix.used++; return true; }
+const tixDots = (n, cls = "") => `<span class="tixs ${cls}">${[0, 1, 2].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
+/* a dot on the Wall tab while a prize from last week is waiting */
+function prizeDot(){ const b = document.querySelector('nav.tabs [data-tab="me"]'); if (!b || !state) return; const waiting = isAdmin() && state.prizeWeek === weekKey() && state.picWeek !== weekKey() && state.frameWeek !== weekKey(); b.classList.toggle("dot", waiting); }
+function drawTix(){
+  let b = $("#tix");
+  if (!b){ b = document.createElement("button"); b.id = "tix"; b.className = "tix"; b.onclick = () => tixInfo(); $(".top").appendChild(b); }
+  const on = !!(state && isAdmin()); document.body.classList.toggle("hastix", on); if (!on) return;
+  const n = tixLeft(); b.innerHTML = tixDots(n); b.setAttribute("aria-label", `${n} of ${TIX} tickets left today`);
+}
+function tixInfo(){
+  if ($(".tixwrap")) return;
+  const w = document.createElement("div"); w.className = "tixwrap";
+  w.innerHTML = `<div class="tixsheet" role="dialog" aria-modal="true"><i class="grabbar"></i>${tixDots(tixLeft(), "big")}<h2>Play as much as <span class="serif">you like</span></h2><p class="muted">Each round uses a ticket and earns full points. You get three a day, new every morning. When they're gone, rounds still count, for a point each.</p><button class="btn" id="tixok">Got it</button></div>`;
+  document.body.appendChild(w); requestAnimationFrame(() => w.classList.add("on"));
+  const close = () => { w.classList.remove("on"); setTimeout(() => w.remove(), 260); };
+  w.onclick = e => { if (e.target === w) close(); }; w.querySelector("#tixok").onclick = close;
+  if (!state.tixIntro){ state.tixIntro = true; save(); }
+}
 function billAdd(label, n, sub){ addPts(n); if (S) (S.bill = S.bill || []).push({label, n, sub: sub || ""}); }
 /* points count from the Wall's launch for everyone (24 Nov 2026), so nobody starts ahead */
 const SEASON = "2026-11-24";
@@ -1179,16 +1201,21 @@ function billHTML(){
 }
 function finish(){
   dropRound(); inRound(false);
-  if (S.mode === "round"){ state.stats.rounds++; state.stats.lastRound = today(); markPlayed(topicOfDay().topic); billAdd("Coffee round", PTS.round); }
+  const tixOn = isAdmin() && ["round", "topic", "endless", "compare"].includes(S.mode), full = !tixOn || useTix(), val = n => full ? n : 1, after = full ? "" : "Today's tickets are used";
+  if (S.mode === "round"){ state.stats.rounds++; state.stats.lastRound = today(); markPlayed(topicOfDay().topic); billAdd("Coffee round", val(PTS.round), after); }
   if (S.mode === "topic") markPlayed(S.topic);
   /* preview (Luna's profile only): a topic round and a round of 10 quick fire questions each earn 5 */
-  if (NEWX && S.mode === "topic") billAdd("Topic round", PTS.topic);
-  if (NEWX && S.mode === "endless") billAdd("Quick fire round", PTS.quick);
+  if (NEWX && S.mode === "topic") billAdd("Topic round", val(PTS.topic), after);
+  if (NEWX && S.mode === "endless") billAdd("Quick fire round", val(PTS.quick), after);
+  /* no mistakes in a round that used a ticket: 3 extra */
+  if (tixOn && full && S.results.length >= 5 && S.score === S.results.length) billAdd("Clean sweep", 3);
   /* Spot the difference earns 5 the first time on a comparison, 2 each time after */
-  if (S.mode === "compare"){ const pl = state.cmpPlays = state.cmpPlays || {}; billAdd("Spot the difference", pl[S.cmp.id] ? PTS.cmpAgain : PTS.cmpFirst, S.cmp.title); pl[S.cmp.id] = (pl[S.cmp.id] || 0) + 1; }
+  if (S.mode === "compare"){ const pl = state.cmpPlays = state.cmpPlays || {}; billAdd("Spot the difference", val(pl[S.cmp.id] ? PTS.cmpAgain : PTS.cmpFirst), full ? S.cmp.title : after); pl[S.cmp.id] = (pl[S.cmp.id] || 0) + 1; }
   save();
   const cmpWas = S.mode === "compare" ? S.cmp : null, wasEndless = S.mode === "endless";
   const tid = S.mode === "topic" ? S.topic : cmpWas ? cmpWas.topics[0] : topicOfDay().topic, ups = NEWX ? [...new Set(S.results.map(r => r.topic).filter(t => t && TOPICS[t]))].map(t => ({topic: t, up: maybeLevelUp(t)})).filter(u => u.up) : S.results.filter(r => r.up), L = lvlOf(tid);
+  if (tixOn && S.mode === "round" && !state.tixIntro) setTimeout(() => { if (document.body.dataset.tab === "today" || $(".bill")) tixInfo(); }, 1400);
+  drawTix();
   ups.forEach(u => billAdd("Level up", PTS.level, `${LEVELS[u.up - 1]} in ${tName(u.topic)}`)); if (ups.length) save(); // 5 points for each level gained
   const missed = S.results.filter(r => !r.ok).length;
   view.innerHTML = `
@@ -1223,15 +1250,16 @@ function renderToday(){
   const first = W[(t.intro[0] || {}).art], others = ART.filter(x => inT(x, td.topic) && x !== first && !x.photo);
   const w = td.back && others.length ? pickBy(others, "pic:" + today()) || first : first, played = state.stats.lastRound === today(), items = newsItems();
   const ex = played ? extraPicks() : {};
-  const opt = (id, tid, label) => tid ? `<button class="trow pick" id="${id}"><span class="eyebrow">${label}</span><span class="tname">${esc(tName(tid))}</span><span class="lv">${dots(lvlOf(tid))} ${LEVELS[lvlOf(tid)-1]}</span></button>` : "";
+  const tag = n => isAdmin() ? `<span class="ptag">+${tixLeft() ? n : 1}</span>` : "";
+  const opt = (id, tid, label) => tid ? `<button class="trow pick" id="${id}">${tag(PTS.topic)}<span class="eyebrow">${label}</span><span class="tname">${esc(tName(tid))}</span><span class="lv">${dots(lvlOf(tid))} ${LEVELS[lvlOf(tid)-1]}</span></button>` : "";
   view.innerHTML = `
     <div class="stack"><span class="eyebrow">${new Date().toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long"})}</span>
       <h1>${played ? `Another <span class="serif">round?</span>` : `Your <span class="serif">coffee round</span>`}</h1>
-      ${played ? `<p class="muted">Today's round on ${esc(t.name)} is done. Pick one more, or play freely.</p>` : ""}<i id="wntoday" hidden></i></div>
+      ${played ? `<p class="muted">${isAdmin() && !tixLeft() ? "Keep playing: every round still counts. New tickets tomorrow." : `Today's round on ${esc(t.name)} is done. Pick one more, or play freely.`}</p>` : ""}<i id="wntoday" hidden></i></div>
     ${played ? `<div class="profiles${NEWX ? " adm" : ""}">${opt("pnew", ex.fresh, "Something new")}${opt("pdeep", ex.deep, "Go deeper")}${opt("pnew2", ex.fresh2, "Something else")}</div>`
       : `<button class="todcard" id="tod">${figure(w)}<span class="eyebrow">${featured().includes(td.topic) ? "Today's topic · in the news" : "Today's topic"}</span><span class="todname">${esc(t.name)}</span>${td.back ? `<span class="small muted ahead">You already know a bit about this one, so today goes a step further.</span>` : ""}${NEW() ? "" : `<span class="lv">${dots(L)} ${LEVELS[L-1]}</span>`}</button>
     <button class="btn" id="go">Start</button>`}
-    ${played && NEWX ? `<button class="trow pick qf" id="endless"><span class="eyebrow">Quick fire</span><span class="tname">A round of 10 random questions</span><span class="small muted">A mix from all over the gallery</span></button>`
+    ${played && NEWX ? `<button class="trow pick qf" id="endless">${tag(PTS.quick)}<span class="eyebrow">Quick fire</span><span class="tname">A round of 10 random questions</span><span class="small muted">A mix from all over the gallery</span></button>`
       : NEW() ? `<button class="btn link center freeplay" id="endless">or play any topic</button>` : `<button class="btn ghost" id="endless">Free play</button>`}
     ${items.length ? (NEW() ? `<section class="weekart"><span class="eyebrow gold">${new Date().toLocaleDateString("en-GB", {weekday:"long"})}'s papers</span><h2>This week <span class="serif">in art</span></h2><div>${items.slice(0, 5).map(n => okSrc(n.source) ? `<a class="newsitem link" href="${esc(n.source || "#")}" target="_blank" rel="noopener"><b>${esc(n.headline)}</b><span class="small muted">${esc(n.summary || "")}</span>${n.source ? `<span class="src">Read at ${esc(srcName(n.source))} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>` : ""}</a>` : `<div class="newsitem link"><b>${esc(n.headline)}</b><span class="small muted">${esc(n.summary || "")}</span></div>`).join("")}</div></section>`
       : `<div class="stack"><span class="eyebrow gold">This week in art</span><div>${items.slice(0, 5).map(n => `<div class="newsitem"><b>${esc(n.headline)}</b><span class="small muted">${esc(n.summary || "")}</span></div>`).join("")}</div></div>`) : ""}
@@ -1242,6 +1270,7 @@ function renderToday(){
   if ($("#pdeep")) $("#pdeep").onclick = () => playTopic(ex.deep);
   if ($("#pnew2")) $("#pnew2").onclick = () => playTopic(ex.fresh2);
   if (wnState() === "new") wnSoon();
+  drawTix(); prizeDot();
 }
 /* wait until the opening picture has gone, then show what's new once */
 function wnSoon(){
@@ -1468,6 +1497,7 @@ async function leaderboard(attempt = 0){
     <h2 class="wplace">${mine && mine.n ? `You're <span class="serif">${PLACES[me] || "#" + (me + 1)}</span>` : `Play a round to get <span class="serif">on the wall</span>`}</h2>
     <div class="wme">${mypic ? picHTML(state, profiles[pid], "big" + frameOf({id: pid, st: state})) : `<button class="wpic empty big" id="firstpic" aria-label="Choose your picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`}
       <div class="wmeinfo">${mypic ? `<span class="wrank">${mine && mine.n ? `${me + 1}<sup>${["st", "nd", "rd"][me] || "th"}</sup>` : "–"}<small>of ${rows.length} on the wall</small></span>` : `<span class="small"><b>Choose your picture.</b> <span class="muted">Swipe a free round and pick a work you love. It stands for you on the wall.</span></span>`}<span class="wpts">${mine ? mine.n : 0} <small>points this week</small></span></div></div>
+    ${isAdmin() && state.prizeWeek === weekKey() && (champ === pid || canChange) ? `<div class="wprize"><span class="eyebrow">${champ === pid ? "You won last week" : "You were in last week's top 3"}</span><div class="row two">${champ === pid ? `<button class="btn" id="pfr">Choose your frame</button>` : ""}${canChange ? `<button class="btn ${champ === pid ? "ghost" : ""}" id="ppic">Choose a new picture</button>` : ""}</div></div>` : ""}
     ${above && above.n > mine.n ? `<div class="wgap"><b>${above.n - mine.n + 1} points to pass ${esc(profiles[above.id].name)}.</b> A coffee round is 10, a fixed mistake 5.</div>`
       : mine && mine.n ? `<div class="wgap"><b>You're top of the wall.</b> Keep it up until Sunday.</div>`
       : `<div class="wgap"><b>Everyone's on 0 so far.</b> One coffee round (10 points) puts you at the top.</div>`}
@@ -1479,6 +1509,8 @@ async function leaderboard(attempt = 0){
   if ($("#choosepic")) $("#choosepic").onclick = choose;
   if ($("#firstpic")) $("#firstpic").onclick = choose;
   if ($("#frame")) $("#frame").onclick = chooseFrame;
+  if ($("#pfr")) $("#pfr").onclick = () => { state.frameWeek = weekKey(); save(); chooseFrame(); };
+  if ($("#ppic")) $("#ppic").onclick = () => choosePicture(true);
   if ($("#wquiet")) $("#wquiet").onclick = () => { WALLOPEN = true; leaderboard(99); };
   if ($("#monprev")) $("#monprev").onclick = () => mondayScreen(true);
   wireHold(el);
@@ -1490,7 +1522,7 @@ async function mondayScreen(preview){
   await refreshWall(); await loadDisc();
   const all = wallIds().map(id => ({id, st: id === pid ? state : WALLC[id]})).filter(r => r.st).map(r => Object.assign(r, {last: lastPts(r.st)}));
   const top = all.filter(r => r.last > 0).sort((a, b) => b.last - a.last);
-  if (!top.length) return; // nobody played last week: nothing to tell
+  if (!top.length){ if (!preview){ state.weekSeen = weekKey(); save(); } return false; } // nobody played last week: nothing to tell
   if (!preview){ state.weekSeen = weekKey(); save(); }
   const mineAt = top.findIndex(r => r.id === pid), mine = all.find(r => r.id === pid);
   const kinds = preview ? ["won", "top3", "rest"] : [mineAt === 0 ? "won" : mineAt > 0 && mineAt < 3 ? "top3" : "rest"];
@@ -1518,13 +1550,14 @@ async function mondayScreen(preview){
     inRound(true); scrollTo(0, 0);
     view.innerHTML = `<div class="monday ${kind}">${preview ? `<div class="qhead"><span class="eyebrow">Preview ${k + 1} of ${kinds.length}</span><button class="btn link" id="mclose">Close</button></div>` : ""}${body}</div>`;
     const done = () => { if (preview && ++k < kinds.length) return draw(); inRound(false); go(preview ? "me" : "today"); };
+    if (!preview && kind !== "rest"){ state.prizeWeek = weekKey(); save(); }
     if ($("#mclose")) $("#mclose").onclick = () => { inRound(false); go("me"); };
     if ($("#mx")) $("#mx").onclick = () => { if (!preview && kind === "rest") { inRound(false); return go("me"); } done(); };
     if ($("#m1")) $("#m1").onclick = () => preview ? done() : chooseFrame();
     if ($("#m2")) $("#m2").onclick = () => preview ? done() : choosePicture(true);
     if ($("#m3")) $("#m3").onclick = () => { if (preview) return done(); inRound(false); go("today"); };
   };
-  draw();
+  draw(); return true;
 }
 /* your first picture: a free round of 15 random works, not counted in your three a week, so everyone ends up with a different picture */
 async function startStarter(){ await loadDisc(); startSwipeNow({starter: true}); }
@@ -2103,7 +2136,11 @@ async function use(id){
   const p = profiles[id];
   setWho(); warmWall(); if (state.pic && !DISC) loadDisc().then(() => { if (pid === id) setWho(); }); // a Swipe picture needs the deck before it can show
   $("#who").classList.remove("hidden"); $("#tabs").classList.remove("hidden");
-  if (!resumeRound()){ go("today"); if (isAdmin()) mondayScreen(false).catch(() => {}); }
+  /* a new week: the Monday screen comes first, before Today, so nothing flashes up behind it */
+  if (!resumeRound()){
+    if (isAdmin() && state.weekSeen !== weekKey()){ view.innerHTML = `<p class="muted hang">Hanging the pictures…</p>`; mondayScreen(false).then(shown => { if (!shown) go("today"); }).catch(() => go("today")); }
+    else go("today");
+  }
 }
 $("#who").onclick = renderProfiles;
 
