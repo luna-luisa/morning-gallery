@@ -88,3 +88,14 @@ The nightly picture check (tools/trim_deck.py) finds paper margins, mounts and p
 ## Questions in mixed rounds
 - In the coffee round and quick fire, a plain text question that doesn't already name its topic gets the topic in front of it ("Pre-Raphaelites: which was NOT a founding member?"). Topic rounds and picture questions are left as written. When writing questions, name the subject in the question itself where you can.
 - After a Spot the difference round the summary lists every topic in the comparison, each with its level.
+
+## Pictures: one loading queue (5 Dec 2026)
+- Every picture loads through one queue in app.js (`getPic`): at most 3 at a time from Wikimedia (it refuses bursts) and 5 from other museums, up to three tries, and a failure is never remembered for the whole session. Pictures drawn as backgrounds (thumbnails, the Swipe stack, comparison cards, the Wall) show a soft tile until loaded, then fade in; if one fails, the full-size copy and then `data-alts` are tried (comparison cards pass other pictures from the same side).
+- Pictures that loaded are remembered on the phone (`mg:good`). The Swipe stack on Topics uses those first, so it shows at once and still changes each visit, and quietly warms 6 new ones for next time.
+- Hosting our own copies of the pictures would be faster still, but many are in copyright, so it needs Luna's decision first.
+
+## Small rules (5 Dec 2026)
+- The topic name is put in front of plain questions in mixed rounds, but never on order questions.
+- Round summaries have no "Back to today" button (the tab bar does that).
+- New picture: your current picture comes first, already chosen; "Keep this one" doesn't use up the change.
+- The Swipe card says "new to play" (no number) only when a loved artist has a topic you haven't started.

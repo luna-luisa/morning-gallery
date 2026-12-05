@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "26 Nov, 18:57"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 18:59"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -557,18 +557,55 @@ function sm(u){
 }
 const tsrc = u => imgOK[sm(u)] === false ? u : sm(u); // small copy unless it failed to load
 const loadSm = async u => (await loadImg(sm(u))) || (sm(u) !== u && loadImg(u));
+/* every picture goes through one queue: a few at a time per museum (Wikimedia refuses bursts), up to three tries, and a picture that failed once is tried again later instead of being written off for the session */
+const PQ = {act: {}, q: []}, PCACHE = {}, LOADED = new Set();
+const hostOf = u => { try { return new URL(u, location.href).host; } catch(e){ return ""; } };
+const GOOD = (() => { try { return JSON.parse(localStorage.getItem("mg:good") || "[]"); } catch(e){ return []; } })(), GOODS = new Set(GOOD);
+function markGood(u){ LOADED.add(u); if (GOODS.has(u)) return; GOODS.add(u); GOOD.push(u); try { localStorage.setItem("mg:good", JSON.stringify(GOOD.slice(-600))); } catch(e){} }
+function fetchPic(u, ms){
+  return new Promise(res => { const i = new Image(); let done = false; const fin = ok => { if (done) return; done = true; clearTimeout(tm); res(ok); };
+    const tm = setTimeout(() => fin(false), ms); i.onload = () => fin(i.naturalWidth > 40); i.onerror = () => fin(false); i.referrerPolicy = "no-referrer"; i.src = u; });
+}
+function pump(){
+  for (let k = 0; k < PQ.q.length; k++){
+    const job = PQ.q[k], h = hostOf(job.u);
+    if ((PQ.act[h] || 0) >= (/wikimedia/.test(h) ? 3 : 5)) continue;
+    PQ.q.splice(k--, 1); PQ.act[h] = (PQ.act[h] || 0) + 1;
+    fetchPic(job.u, job.ms).then(ok => { PQ.act[h]--; job.done(ok); pump(); });
+  }
+}
+function getPic(u, {front = false, tries = 3, ms = 15000} = {}){
+  if (!u) return Promise.resolve(false);
+  if (LOADED.has(u)) return Promise.resolve(true);
+  const key = u + "|" + tries;
+  if (PCACHE[key]) return PCACHE[key];
+  return PCACHE[key] = new Promise(res => {
+    let n = 0;
+    const go = () => { const job = {u, ms, done: ok => { if (ok){ markGood(u); res(true); } else if (++n < tries) setTimeout(go, [0, 1500, 5000][n]); else { delete PCACHE[key]; res(false); } }};
+      front ? PQ.q.unshift(job) : PQ.q.push(job); pump(); };
+    go();
+  });
+}
+/* for questions: two quick tries, so a round never waits long */
 function loadImg(url){
   if (!url) return Promise.resolve(false);
-  if (url in imgOK) return Promise.resolve(imgOK[url]);
-  return imgOK[url + "#p"] || (imgOK[url + "#p"] = new Promise(res => {
-    const i = new Image(); let done = false;
-    const fin = ok => { if (done) return; done = true; imgOK[url] = ok; res(ok); };
-    const tm = setTimeout(() => fin(false), 9000);
-    i.onload = () => { clearTimeout(tm); fin(i.naturalWidth > 40); };
-    i.onerror = () => { clearTimeout(tm); fin(false); };
-    i.referrerPolicy = "no-referrer"; i.src = url;
-  }));
+  return getPic(url, {front: true, tries: 2, ms: 9000}).then(ok => (imgOK[url] = ok));
 }
+/* pictures drawn as backgrounds (thumbnails, Swipe stack, comparison cards, the Wall): hidden until loaded through the queue, then faded in; if one fails, the full-size copy and then any alternatives (data-alts) are tried */
+function hydrate(el){
+  const m = /url\(["']?(.*?)["']?\)/.exec(el.style.backgroundImage || ""); if (!m || el.dataset.hy) return;
+  const u = m[1]; el.dataset.hy = "1";
+  if (LOADED.has(u)) return;
+  el.style.backgroundImage = ""; el.classList.add("pl");
+  const holder = el.closest("[data-src]"), full = holder && holder.dataset.src;
+  const tries = [u]; if (full && full !== u) tries.push(full);
+  (el.dataset.alts || "").split("|").filter(Boolean).forEach(a => tries.push(sm(a)));
+  const next = k => k >= tries.length ? Promise.resolve(null) : getPic(tries[k], {front: true}).then(ok => ok ? tries[k] : next(k + 1));
+  next(0).then(src => { if (!el.isConnected) return; el.classList.remove("pl");
+    if (src){ el.style.backgroundImage = `url('${src}')`; el.classList.add("pin"); } else el.classList.add("pgone"); });
+}
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes){ if (n.nodeType !== 1) continue; if (n.style && n.style.backgroundImage) hydrate(n); n.querySelectorAll('[style*="background-image"]').forEach(hydrate); } })
+  .observe(document.documentElement, {childList: true, subtree: true});
 async function prepare(q){
   if (!q || q.type === "divider") return q;
   if (q.type === "pick"){
@@ -712,7 +749,7 @@ function label(w){
 /* in mixed rounds a plain question has to say what it is about: "Pre-Raphaelites: which was NOT a founding member?" (only when the question doesn't already name the topic) */
 function askPrompt(x, hasPic){
   const base = String(x.prompt || "");
-  if (!S || S.mode === "topic" || S.mode === "compare" || hasPic || x.news || x.type === "pick" || x.venues || !x.topic || !TOPICS[x.topic]) return base;
+  if (!S || S.mode === "topic" || S.mode === "compare" || hasPic || x.news || x.type === "pick" || x.type === "order" || x.venues || !x.topic || !TOPICS[x.topic]) return base;
   const name = tName(x.topic), low = base.toLowerCase();
   if (name.split(/[^A-Za-zÀ-ÿ]+/).some(w => w.length >= 4 && low.includes(w.slice(0, 5).toLowerCase()))) return base;
   const first = base.match(/^(Which|What|Who|Whose|Where|When|How|Why|In|Name|The|A|An)\b/) ? base.charAt(0).toLowerCase() + base.slice(1) : base;
@@ -751,8 +788,10 @@ const cmpById = id => cmps().find(c => c.id === id);
 const cmpFor = tid => cmps().filter(c => c.topics.includes(tid));
 const cmpNew = c => c.added && (Date.now() - new Date(c.added + "T12:00:00").getTime()) / 864e5 <= 7 && !(state.cmpDone || {})[c.id];
 const cmpPics = c => { const a = c.cards.filter(k => k.art).map(k => k.art); return a.length >= 2 ? [a[0], a[a.length - 1]] : a; };
+/* other pictures from the same side of the comparison, in case one won't load */
+function cmpAlts(c, k){ const a = c.cards.filter(x => x.art && W[x.art]).map(x => x.art), shown = cmpPics(c), half = Math.ceil(a.length / 2), side = k === 0 ? a.slice(0, half) : a.slice(half); return side.filter(id => !shown.includes(id)).map(id => W[id].img); }
 function cmpCardHTML(c){
-  return `<button class="cmpcard" data-cmp="${esc(c.id)}"><span class="cmppics">${cmpPics(c).map(id => `<span style="background-image:url('${esc(tsrc(W[id].img))}')"></span>`).join("")}<b class="cmpvs" aria-hidden="true">or</b></span><span class="cmptitle">${esc(c.title)}</span>${cmpNew(c) ? `<span class="tag new">New</span>` : ""}</button>`;
+  return `<button class="cmpcard" data-cmp="${esc(c.id)}"><span class="cmppics">${cmpPics(c).map((id, k) => `<span style="background-image:url('${esc(tsrc(W[id].img))}')" data-alts="${esc(cmpAlts(c, k).join("|"))}"></span>`).join("")}<b class="cmpvs" aria-hidden="true">or</b></span><span class="cmptitle">${esc(c.title)}</span>${cmpNew(c) ? `<span class="tag new">New</span>` : ""}</button>`;
 }
 function startCompare(cid){
   const c = cmpById(cid); if (!c) return go("topics");
@@ -968,14 +1007,21 @@ function answered(x, ok){
   requestAnimationFrame(() => sh.classList.add("up"));
   if (document.body.dataset.screen === "q") keepPromptVisible(); else setTimeout(keepPromptVisible, 320);
   const inner = sh.querySelector(".sheetin");
-  const setMin = m => {
+  /* folding the explanation away (and back) is one slide of the whole panel, starting from wherever your finger left it */
+  const setMin = (m, from = 0) => {
     const bd = sh.querySelector(".sheetbody"), after = () => { if (document.body.dataset.screen === "q") view.style.paddingBottom = (inner.offsetHeight + 14) + "px"; };
-    if (m === sh.classList.contains("min")) return;
-    /* fold the explanation away (and open it again) smoothly instead of snapping */
-    if (!NEWX || !bd || !bd.animate || matchMedia("(prefers-reduced-motion: reduce)").matches){ sh.classList.toggle("min", m); requestAnimationFrame(after); return; }
-    const ease = {duration: 260, easing: "cubic-bezier(.2,.8,.2,1)"}; bd.style.overflow = "hidden";
-    if (m){ const h = bd.offsetHeight, a = bd.animate([{maxHeight: h + "px", opacity: 1}, {maxHeight: "0px", opacity: 0}], Object.assign({fill: "forwards"}, ease)); a.onfinish = () => { sh.classList.add("min"); a.cancel(); bd.style.overflow = ""; after(); }; }
-    else { sh.classList.remove("min"); const h = bd.offsetHeight, a = bd.animate([{maxHeight: "0px", opacity: 0}, {maxHeight: h + "px", opacity: 1}], ease); a.onfinish = () => { bd.style.overflow = ""; after(); }; }
+    if (m === sh.classList.contains("min")){ inner.style.transition = ""; inner.style.transform = ""; return; }
+    if (!bd || matchMedia("(prefers-reduced-motion: reduce)").matches){ sh.classList.toggle("min", m); inner.style.transform = ""; requestAnimationFrame(after); return; }
+    const slide = (y0, y1, done) => {
+      inner.style.transition = "none"; inner.style.transform = `translateY(${y0}px)`; inner.offsetHeight;
+      inner.style.transition = "transform .3s cubic-bezier(.2,.8,.2,1)"; inner.style.transform = `translateY(${y1}px)`;
+      let fin = false; const end = () => { if (fin) return; fin = true; inner.style.transition = "none"; done(); inner.style.transform = ""; inner.offsetHeight; inner.style.transition = ""; after(); };
+      inner.addEventListener("transitionend", end, {once: true}); setTimeout(end, 420);
+    };
+    /* how far the panel's top moves: its height open minus its height folded (measured, so padding and gaps are included) */
+    sh.classList.remove("min"); const H = inner.offsetHeight; sh.classList.add("min"); const h = H - inner.offsetHeight;
+    if (m){ sh.classList.remove("min"); slide(from, h, () => sh.classList.add("min")); }
+    else { sh.classList.remove("min"); slide(h + from, 0, () => {}); }
   };
   /* scrolling the panel's content opens it to full height; swipe down or tap the handle to bring it back */
   const body = sh.querySelector(".sheetbody"), setFull = f => { sh.classList.toggle("full", f); if (!f && body) body.scrollTop = 0; };
@@ -983,8 +1029,14 @@ function answered(x, ok){
   $("#grab").onclick = () => sh.classList.contains("full") ? setFull(false) : setMin(!sh.classList.contains("min"));
   let y0 = null, dy = 0;
   inner.addEventListener("pointerdown", e => { if (e.target.closest("button:not(.grab), a, .rimg, .mini") || e.clientY - inner.getBoundingClientRect().top > 90) return; y0 = e.clientY; dy = 0; inner.style.transition = "none"; });
-  addEventListener("pointermove", e => { if (y0 === null || !sh.isConnected) return; dy = e.clientY - y0; if (!sh.classList.contains("min")) inner.style.transform = `translateY(${Math.max(0, dy)}px)`; });
-  const dragEnd = () => { if (y0 === null || !sh.isConnected) return; y0 = null; inner.style.transition = ""; inner.style.transform = ""; if (dy > 50) { if (sh.classList.contains("full")) setFull(false); else setMin(true); } else if (dy < -30) setMin(false); };
+  /* the panel follows your finger: freely downwards, with a little give upwards */
+  const pos = () => dy > 0 && !sh.classList.contains("min") ? dy : dy * 0.35;
+  addEventListener("pointermove", e => { if (y0 === null || !sh.isConnected) return; dy = e.clientY - y0; inner.style.transform = `translateY(${pos()}px)`; });
+  const dragEnd = () => { if (y0 === null || !sh.isConnected) return; y0 = null; const at = pos();
+    if (dy > 50 && sh.classList.contains("full")){ inner.style.transition = ""; inner.style.transform = ""; setFull(false); }
+    else if (dy > 50) setMin(true, at);
+    else if (dy < -30 && sh.classList.contains("min")) setMin(false, at);
+    else { inner.style.transition = ""; inner.style.transform = ""; } };
   addEventListener("pointerup", dragEnd); addEventListener("pointercancel", dragEnd);
   wireHold(sh);
   if ($("#flag")) wireFlag(x);
@@ -1120,14 +1172,14 @@ function finish(){
     ${roundTimeline(tid)}
     ${NEWX ? "" : ups.map(u => `<div class="levelup big">${dots(u.up)}<span>You're now ${an(LEVELS[u.up-1])} <b>${LEVELS[u.up-1]}</b> in ${esc(tName(u.topic))}.</span></div>`).join("")}
     ${(cmpWas ? cmpWas.topics.filter(t => TOPICS[t]) : [tid]).map(t => `<button class="trow tcard" data-t="${t}"><span class="tname">${esc(tName(t))}</span><span class="lv">${dots(lvlOf(t))} ${LEVELS[lvlOf(t)-1]}</span>${nextLine(t)}</button>`).join("")}
-    <div class="stack">${S.mode === "topic" ? `<button class="btn" id="again">Another round of ${esc(tName(tid))}</button>` : cmpWas ? `<button class="btn" id="again">Another round</button>` : S.mode === "endless" && NEWX ? `<button class="btn" id="again">Another quick fire round</button>` : ""}${S.mode === "endless" ? "" : `<button class="btn ${S.mode === "topic" || cmpWas ? "ghost" : ""}" id="keep">Quick fire: a mix of everything</button>`}<button class="btn ghost" id="home">Back to today</button></div>
+    <div class="stack">${S.mode === "topic" ? `<button class="btn" id="again">Another round of ${esc(tName(tid))}</button>` : cmpWas ? `<button class="btn" id="again">Another round</button>` : S.mode === "endless" && NEWX ? `<button class="btn" id="again">Another quick fire round</button>` : ""}${S.mode === "endless" ? "" : `<button class="btn ${S.mode === "topic" || cmpWas ? "ghost" : ""}" id="keep">Quick fire: a mix of everything</button>`}</div>
     <button class="btn link center" id="fbk">Something to say? Send feedback</button>`;
   $$("[data-tl]").forEach(b => b.onclick = () => { const p = TLP[+b.dataset.tl]; $$("[data-tl]").forEach(o => o.classList.toggle("on", o === b)); $("#tlcap").innerHTML = `<span class="pthumb" style="background-image:url('${esc(tsrc(p.w.img))}')"></span><span><b><i>${esc(p.w.title)}</i></b><br><span class="small">${esc(p.w.artist)}, ${esc(yearText(p.w))}</span> ${eraTag(p.w)}</span>`; });
   $$(".tcard").forEach(b => b.onclick = () => go("topic", b.dataset.t));
   if ($("#keep")) $("#keep").onclick = quickFireIntro;
   if ($("#again")) $("#again").onclick = () => cmpWas ? cmpRound(cmpWas) : wasEndless ? startEndless() : startTopic(tid);
   if ($("#seewall")) $("#seewall").onclick = () => go("me");
-  $("#home").onclick = () => go("today");
+  if ($("#home")) $("#home").onclick = () => go("today");
   $("#fbk").onclick = () => go("me", "feedback");
   S = null; scrollTo(0, 0);
 }
@@ -1334,17 +1386,6 @@ const cropPos = w => {
   const L = cl(0.5 - (c[0] + cw / 2) * k, 1 - k), T = cl(0.5 - (c[1] + ch / 2) * H, 1 - H);
   return `;width:${(k * 100).toFixed(2)}%;height:${(H * 100).toFixed(2)}%;left:${(L * 100).toFixed(2)}%;top:${(T * 100).toFixed(2)}%;right:auto;bottom:auto;background-size:100% 100%`;
 };
-/* Wall and profile pictures are CSS backgrounds, so a picture that fails to load stays blank for good. This checks them and tries again a few times (1.5s, 5s, 12s). */
-function healPics(){
-  document.querySelectorAll(".wpic[data-src] > i").forEach(el => {
-    if (el.dataset.heal) return; el.dataset.heal = "1";
-    const m = /url\(["']?(.*?)["']?\)/.exec(el.style.backgroundImage || ""); if (!m) return;
-    const url = m[1], orig = el.parentNode.dataset.src;
-    const tryLoad = (u, n) => { const im = new Image(); im.onload = () => { if (el.isConnected) el.style.backgroundImage = `url('${u}')`; }; im.onerror = () => { if (n < 3) setTimeout(() => tryLoad(n === 1 ? orig : u, n + 1), [0, 1500, 5000, 12000][n]); }; im.referrerPolicy = "no-referrer"; im.src = u; };
-    const probe = new Image(); probe.onerror = () => tryLoad(url, 1); probe.referrerPolicy = "no-referrer"; probe.src = url;
-  });
-}
-{ let ht = 0; new MutationObserver(() => { clearTimeout(ht); ht = setTimeout(healPics, 400); }).observe(document.body, {childList: true, subtree: true}); }
 const picHTML = (st, prof, cls = "") => { const w = picOf(st); return w ? `<span class="wpic ${cls}" data-src="${esc(w.img)}" role="img" aria-label="${esc(plainArtist(w.artist) + ", " + w.title)}" ><i style="background-image:url('${esc(tsrc(w.img))}')${cropPos(w)}"></i></span>` : `<span class="wpic none ${cls}" style="${dotStyle(prof)}">${esc(prof.name[0])}</span>`; };
 /* this week's wall: everyone shown by a picture they love (their initial until they choose one).
    Points: a coffee round 10, a mistake fixed for good 5, another day in a row 3, a Swipe round 2.
@@ -1390,7 +1431,9 @@ async function leaderboard(attempt = 0){
   const canChange = picOf(state) && (wonTop3 || !more);
   const frameOf = r => r.id === champ ? ` champ fr-${(r.st.frame || "ink")}` : "";
   const mypic = picOf(state);
-  el.querySelector("div").outerHTML = `
+  /* everything after the eyebrow is redrawn, so a refresh replaces the wall instead of adding a second copy */
+  [...el.children].slice(1).forEach(c => c.remove());
+  el.insertAdjacentHTML("beforeend", `
     <h2 class="wplace">${mine && mine.n ? `You're <span class="serif">${PLACES[me] || "#" + (me + 1)}</span>` : `Play a round to get <span class="serif">on the wall</span>`}</h2>
     <div class="wme">${mypic ? picHTML(state, profiles[pid], "big" + frameOf({id: pid, st: state})) : `<button class="wpic empty big" id="firstpic" aria-label="Choose your picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`}
       <div class="wmeinfo">${mypic ? `<span class="wrank">${mine && mine.n ? `${me + 1}<sup>${["st", "nd", "rd"][me] || "th"}</sup>` : "–"}<small>of ${rows.length} on the wall</small></span>` : `<span class="small"><b>Choose your picture.</b> <span class="muted">Swipe a free round and pick a work you love. It stands for you on the wall.</span></span>`}<span class="wpts">${mine ? mine.n : 0} <small>points this week</small></span></div></div>
@@ -1399,7 +1442,7 @@ async function leaderboard(attempt = 0){
       : `<div class="wgap"><b>Everyone's on 0 so far.</b> One coffee round (10 points) puts you at the top.</div>`}
     <div class="wrows">${rows.map((r, i) => `<div class="wrow${r.id === pid ? " me" : ""}"><span class="rk">${i + 1}</span>${picHTML(r.st, profiles[r.id], frameOf(r).trim())}<span class="nm">${esc(profiles[r.id].name)}${picOf(r.st) ? `<small><i>${esc(picOf(r.st).title)}</i>, ${esc(plainArtist(picOf(r.st).artist))}</small>` : ""}</span><span class="pt">${r.n}</span></div>`).join("")}</div>
     <p class="small muted">The top 3 each week can choose a new picture. Last week's winner wears a frame until someone else wins it.${mypic && !canChange ? ` Get ${more} more points to change your picture.` : ""}</p>
-    ${!mypic ? `<button class="btn" id="choosepic">Choose your picture</button>` : `<div class="row two">${canChange ? `<button class="btn ghost" id="choosepic">New picture</button>` : ""}${champ === pid ? `<button class="btn ghost" id="frame">Your frame</button>` : ""}</div>`}`;
+    ${!mypic ? `<button class="btn" id="choosepic">Choose your picture</button>` : `<div class="row two">${canChange ? `<button class="btn ghost" id="choosepic">New picture</button>` : ""}${champ === pid ? `<button class="btn ghost" id="frame">Your frame</button>` : ""}</div>`}`);
   const choose = () => mypic ? choosePicture(wonTop3) : startStarter();
   if ($("#choosepic")) $("#choosepic").onclick = choose;
   if ($("#firstpic")) $("#firstpic").onclick = choose;
@@ -1434,14 +1477,15 @@ function starterEnd(loved){
 }
 function choosePicture(won){
   inRound(true); scrollTo(0, 0);
-  const ws = [...new Set((state.taste || []).map(x => x.id))].map(WD).filter(Boolean).reverse();
-  let pick = state.pic || null;
+  /* your current picture comes first and is already chosen, so keeping it is one tap */
+  const cur = state.pic || null, ws = [...new Set([cur].concat((state.taste || []).map(x => x.id).reverse()).filter(Boolean))].map(WD).filter(Boolean);
+  let pick = cur;
   view.innerHTML = `<div class="qhead"><span class="eyebrow swey">Your picture</span><button class="btn link" id="x">Close</button></div>
     <div class="stack"><h1>A new <span class="serif">picture</span></h1><p class="muted">From everything you've loved in Swipe.</p></div>
-    <div class="swpicks${ws.length <= 6 ? " big" : ""}">${ws.map(w => `<button class="swpick${w.id === pick ? " sel" : ""}" data-id="${w.id}" aria-pressed="${w.id === pick}"><span class="ph" style="background-image:url('${esc(tsrc(w.img))}')"></span><span class="cap">${esc(plainArtist(w.artist))}</span></button>`).join("")}</div>
-    <div class="swfoot"><button class="btn" id="ok">This one</button></div>`;
-  $$(".swpick").forEach(b => b.onclick = () => { pick = b.dataset.id; $$(".swpick").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); });
-  $("#ok").onclick = () => { state.pic = pick; state.picAt = state.ptsAll || 0; if (won) state.picWeek = weekKey(); save(); setWho(); go("me"); };
+    <div class="swpicks${ws.length <= 6 ? " big" : ""}">${ws.map(w => `<button class="swpick${w.id === pick ? " sel" : ""}" data-id="${w.id}" aria-pressed="${w.id === pick}"><span class="ph" style="background-image:url('${esc(tsrc(w.img))}')"></span><span class="cap">${w.id === cur ? "Your picture now" : esc(plainArtist(w.artist))}</span></button>`).join("")}</div>
+    <div class="swfoot"><button class="btn" id="ok">${pick === cur ? "Keep this one" : "This one"}</button></div>`;
+  $$(".swpick").forEach(b => b.onclick = () => { pick = b.dataset.id; $$(".swpick").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); $("#ok").textContent = pick === cur ? "Keep this one" : "This one"; });
+  $("#ok").onclick = () => { if (pick === cur) return go("me"); /* keeping it doesn't use up the change */ state.pic = pick; state.picAt = state.ptsAll || 0; if (won) state.picWeek = weekKey(); save(); setWho(); go("me"); };
   $("#x").onclick = () => go("me");
 }
 /* the winner's frame, chosen to suit their picture */
@@ -1504,7 +1548,9 @@ function swBoxOut(pics, left, line){
 }
 function swBoxHTML(pics){
   const left = swRoundsLeft(), ps = livePicks(), ready = readyPicks().length, loves = (state.taste || []).length;
-  if (NEWX){ const ln = loves ? `${ready ? `<span class="pdot" aria-hidden="true"></span>` : ""}Everything you loved${ready ? `<span class="muted"> · ${ready} ready to play</span>` : ""}` : ""; return swBoxOut(pics, left, ln); }
+  /* "new to play": an artist you loved now has a topic you haven't started; no count, it only has to say there's something new */
+  const fresh = [...new Set((state.taste || []).map(x => WD(x.id)).filter(Boolean).map(w => artistTopic(plainArtist(w.artist))).filter(Boolean))].some(t => !(T(t).n > 0));
+  if (NEWX){ const ln = loves ? `${fresh ? `<span class="pdot" aria-hidden="true"></span>` : ""}Everything you loved${fresh ? `<span class="muted"> · new to play</span>` : ""}` : ""; return swBoxOut(pics, left, ln); }
   const line = ready ? `<span class="pdot" aria-hidden="true"></span>${ready === 1 ? "1 of your picks is" : `${ready} of your picks are`} ready to play`
     : ps.length ? `${ps.length === 1 ? "Your pick is" : `Your ${ps.length} picks are`} coming soon` : loves ? "Everything you loved" : "";
   return `<div class="swbox"><button class="swcta" id="swipe"><span class="swthumbs">${pics.map(w => `<span style="background-image:url('${esc(tsrc(w.img))}')"></span>`).join("")}</span><span class="swtext"><b>Swipe to <span class="serif">discover</span></b><span class="small muted">${left ? `${left === SW_WEEKLY ? "3 fresh rounds" : left === 1 ? "1 round left" : left + " rounds left"} this week` : "New rounds on Monday"}</span></span></button>${line ? `<button class="swline" id="picks"><span>${line}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}</div>`;
@@ -1584,7 +1630,12 @@ const WD = id => W[id] || DISCMAP[id];
    the week's date chooses them from the deck. Thumbnails elsewhere (peek) can be any works */
 function swipeDeck(n = 10, peek = false){
   const ok = w => !(PICS.broken && PICS.broken[w.id]);
-  if (peek) return shuffle((DISC && DISC.length ? DISC : swipePool()).filter(ok)).slice(0, n);
+  if (peek){
+    /* the Swipe stack on Topics: pictures already loaded on this phone first, so it shows at once and still changes each visit; new ones are warmed quietly for next time */
+    const pool = shuffle((DISC && DISC.length ? DISC : swipePool()).filter(ok)), known = pool.filter(w => GOODS.has(sm(w.img)));
+    pool.filter(w => !GOODS.has(sm(w.img))).slice(0, 6).forEach(w => getPic(sm(w.img)));
+    return known.concat(pool.filter(w => !known.includes(w))).slice(0, n);
+  }
   const k = weekKey(), per = new Set(), week = [];
   /* upright pictures fill the phone and look best, so they come first; squarer ones only if the deck runs short */
   const up = (DISC || []).filter(w => ok(w) && realHW(w) >= 1.1), disc = shuffle(up.length >= 60 ? up : (DISC || []).filter(ok), rng("swipe:" + k)), mine = shuffle(swipePool().filter(ok), rng("swipe-app:" + k));
