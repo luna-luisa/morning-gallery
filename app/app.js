@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 21:08"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 21:15"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -152,7 +152,7 @@ function maybeLevelUp(tid){
 }
 /* a thin line under the level dots, filling towards the next one (Eric's idea); none at the top level or before you've played */
 function lvBar(tid){
-  if (!isAdmin() || !(T(tid).n > 0)) return "";
+  if (false || !(T(tid).n > 0)) return "";
   const s = levelStatus(tid); if (!s.hasNext || !s.need) return "";
   const f = Math.max(.04, Math.min(1, .7 * Math.min(1, s.have / s.need) + .3 * Math.min(1, s.days / s.daysNeed)));
   return `<span class="lvbar" aria-hidden="true"><i style="width:${Math.round(f * 100)}%"></i></span>`;
@@ -214,7 +214,7 @@ const inT = (w, tid) => w.topic === tid || (!w.solo && !!(TOPICS[w.topic] && TOP
 /* works that look like another movement without belonging to it (Bacon looks Surrealist) are never used as a wrong answer for that movement: set "looksLike" on the work */
 /* order questions only use movements that started at least 20 years apart, so overlapping ones (Afrofuturism and Superflat) never have to be split hairs over */
 const orderFair = ys => ys.every((y, i) => !i || y - ys[i - 1] >= 20);
-const unfair = (w, tid) => !isAdmin() && (w.looksLike || []).includes(tid); // Luna's profile: shown, and explained
+const unfair = (w, tid) => false && (w.looksLike || []).includes(tid); // Luna's profile: shown, and explained
 const clash = (a, b) => a === b || CONFUSE.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
 const qName = t => t.as || "from " + t.name.replace(/:.*$/, "").replace(/^The /, "the ");
 const BUILD = {
@@ -562,11 +562,11 @@ function useTix(){ if (!state.tix || state.tix.d !== today()) state.tix = {d: to
 const TIXSVG = `<svg viewBox="0 0 34 26" aria-hidden="true"><path class="tb" d="M3 1.5h28A1.5 1.5 0 0 1 32.5 3v7a3 3 0 0 0 0 6v7a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 23v-7a3 3 0 0 0 0-6V3A1.5 1.5 0 0 1 3 1.5z"/><path class="tp" d="M24 5v16"/></svg>`;
 const tixDots = (n, cls = "") => `<span class="tixs ${cls}">${[0, 1, 2].map(i => `<i class="${i < n ? "on" : ""}">${TIXSVG}</i>`).join("")}</span>`;
 /* a dot on the Wall tab while a prize from last week is waiting */
-function prizeDot(){ const b = document.querySelector('nav.tabs [data-tab="me"]'); if (!b || !state) return; const waiting = !!PRIZEPREV || (isAdmin() && state.prizeWeek === weekKey() && state.picWeek !== weekKey() && state.frameWeek !== weekKey()); b.classList.toggle("haswait", waiting); }
+function prizeDot(){ const b = document.querySelector('nav.tabs [data-tab="me"]'); if (!b || !state) return; const waiting = !!PRIZEPREV || (true && state.prizeWeek === weekKey() && state.picWeek !== weekKey() && state.frameWeek !== weekKey()); b.classList.toggle("haswait", waiting); }
 function drawTix(){
   let b = $("#tix");
   if (!b){ b = document.createElement("button"); b.id = "tix"; b.className = "tix"; b.onclick = () => tixInfo(); $(".top").appendChild(b); }
-  const on = !!(state && isAdmin()); document.body.classList.toggle("hastix", on); if (!on) return;
+  const on = !!(state && true); document.body.classList.toggle("hastix", on); if (!on) return;
   const n = tixLeft(); b.innerHTML = tixDots(n); b.setAttribute("aria-label", `${n} of ${TIX} tickets left today`);
 }
 function tixInfo(){
@@ -1042,7 +1042,7 @@ function answered(x, ok){
   sh.innerHTML = `<div class="sheetin"><button class="grab" id="grab" aria-label="Show or hide the explanation"><i></i></button>
       <div class="vrow"><span class="verdict">${ok ? pick(["Spot on.", "Yes.", "Exactly.", "Nicely seen."]) : x.unsure ? (x.type === "order" ? "Here's the right order." : "Now you know.") : x.type === "order" ? "Not quite. Here's the right order." : x.multi ? "Not quite." : "Not this time."}</span>${store.online ? `<button class="flag" id="flag" aria-label="Report this question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg></button>` : ""}</div>
       <div class="sheetbody">
-      ${isAdmin() && x.type === "pick" ? confuseNote(x, ok, wrongIds) : ""}
+      ${true && x.type === "pick" ? confuseNote(x, ok, wrongIds) : ""}
       <div class="flagbox hidden" id="flagbox"></div>
       ${!ok && x.type === "mc" && !x.multi ? `<p class="answerline">${x.mine && x.mine.length ? `You said <s>${esc(x.options[x.mine[0]])}</s>. ` : ""}The answer: <b>${esc(x.options[x.answer])}</b></p>${x.mine && x.mine.length && wrongNote(x, x.mine[0]) ? `<p class="wrongnote">${wrongNote(x, x.mine[0])}</p>` : ""}` : ""}
       ${x.type === "pick" && (x.multi || !ok) ? `<div class="minis">${x.images.map((id, i) => { const t = $$(".tile")[i], c = t ? ["right","wrong","missed","dim"].find(k => t.classList.contains(k)) || "" : ""; return `<span class="mini ${c}" data-tip="${esc(W[id].title + " · " + W[id].artist + ", " + yearText(W[id]) + (eraOf(W[id]) ? " · " + eraOf(W[id]) : ""))}" data-src="${esc(W[id].img)}" style="background-image:url('${esc(tsrc(W[id].img))}')${focusPos(W[id])}"><i>${(x.multi ? x.answers.includes(i) : i === x.answer) ? "✓" : ""}</i></span>`; }).join("")}</div><div class="mlabs">${x.images.map(id => `<span>${esc((TOPICS[x.topic] && TOPICS[x.topic].kind === "artist") ? W[id].artist : (eraOf(W[id]) || W[id].artist))}</span>`).join("")}</div>` : ""}
@@ -1203,7 +1203,7 @@ function billHTML(){
 }
 function finish(){
   dropRound(); inRound(false);
-  const tixOn = isAdmin() && ["round", "topic", "endless", "compare"].includes(S.mode), full = !tixOn || useTix(), val = n => full ? n : 1, after = full ? "" : "Today's tickets are used";
+  const tixOn = true && ["round", "topic", "endless", "compare"].includes(S.mode), full = !tixOn || useTix(), val = n => full ? n : 1, after = full ? "" : "Today's tickets are used";
   if (S.mode === "round"){ state.stats.rounds++; state.stats.lastRound = today(); markPlayed(topicOfDay().topic); billAdd("Coffee round", val(PTS.round), after); }
   if (S.mode === "topic") markPlayed(S.topic);
   /* preview (Luna's profile only): a topic round and a round of 10 quick fire questions each earn 5 */
@@ -1252,12 +1252,12 @@ function renderToday(){
   const first = W[(t.intro[0] || {}).art], others = ART.filter(x => inT(x, td.topic) && x !== first && !x.photo);
   const w = td.back && others.length ? pickBy(others, "pic:" + today()) || first : first, played = state.stats.lastRound === today(), items = newsItems();
   const ex = played ? extraPicks() : {};
-  const tag = n => isAdmin() ? `<span class="ptag">+${tixLeft() ? n : 1}</span>` : "";
+  const tag = n => true ? `<span class="ptag">+${tixLeft() ? n : 1}</span>` : "";
   const opt = (id, tid, label) => tid ? `<button class="trow pick" id="${id}">${tag(PTS.topic)}<span class="eyebrow">${label}</span><span class="tname">${esc(tName(tid))}</span><span class="lv">${dots(lvlOf(tid))} ${LEVELS[lvlOf(tid)-1]}</span></button>` : "";
   view.innerHTML = `
     <div class="stack"><span class="eyebrow">${new Date().toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long"})}</span>
       <h1>${played ? `Another <span class="serif">round?</span>` : `Your <span class="serif">coffee round</span>`}</h1>
-      ${played ? `<p class="muted">${isAdmin() && !tixLeft() ? "Keep playing: every round still counts. New tickets tomorrow." : `Today's round on ${esc(t.name)} is done. Pick one more, or play freely.`}</p>` : ""}<i id="wntoday" hidden></i></div>
+      ${played ? `<p class="muted">${true && !tixLeft() ? "Keep playing: every round still counts. New tickets tomorrow." : `Today's round on ${esc(t.name)} is done. Pick one more, or play freely.`}</p>` : ""}<i id="wntoday" hidden></i></div>
     ${played ? `<div class="profiles${NEWX ? " adm" : ""}">${opt("pnew", ex.fresh, "Something new")}${opt("pdeep", ex.deep, "Go deeper")}${opt("pnew2", ex.fresh2, "Something else")}</div>`
       : `<button class="todcard" id="tod">${figure(w)}<span class="eyebrow">${featured().includes(td.topic) ? "Today's topic · in the news" : "Today's topic"}</span><span class="todname">${esc(t.name)}</span>${td.back ? `<span class="small muted ahead">You already know a bit about this one, so today goes a step further.</span>` : ""}${NEW() ? "" : `<span class="lv">${dots(L)} ${LEVELS[L-1]}</span>`}</button>
     <button class="btn" id="go">Start</button>`}
@@ -1290,6 +1290,7 @@ const WN_ICONS = {
   art: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 17l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/>',
   time: '<path d="M2 14h20"/><rect x="7" y="11" width="8" height="6" rx="1" fill="currentColor" stroke="none" opacity=".25"/><circle cx="11" cy="14" r="2" fill="currentColor"/><circle cx="18" cy="14" r="2"/>',
   pin: '<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  ticket: '<path d="M4 6h16a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4V7a1 1 0 0 1 1-1z"/><path d="M15 8v8" stroke-dasharray="1.5 1.5"/>',
   star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'
 };
 /* never more than two things at once, so it stays worth reading */
@@ -1483,7 +1484,7 @@ async function leaderboard(attempt = 0){
   rows.sort((a, b) => b.n - a.n || (b.st.stats.rounds || 0) - (a.st.stats.rounds || 0));
   const lastTop = rows.filter(r => r.last > 0).sort((a, b) => b.last - a.last), champ = lastTop[0] && lastTop[0].id;
   /* ties share a place (Luna's profile first): equal points, equal rank, and everyone tied gets the reward */
-  const J = isAdmin(), rankIn = (list, k, r) => 1 + list.filter(x => x[k] > r[k]).length;
+  const J = true, rankIn = (list, k, r) => 1 + list.filter(x => x[k] > r[k]).length;
   const champs = new Set(J ? lastTop.filter(r => r.last === (lastTop[0] || {}).last).map(r => r.id) : [champ]), isChamp = id => champs.has(id);
   const el = $("#board"); if (!el) return;
   const me = rows.findIndex(r => r.id === pid), mine = rows[me], above = me > 0 ? rows.slice(0, me).reverse().find(r => r.n > mine.n) || null : null;
@@ -1501,8 +1502,8 @@ async function leaderboard(attempt = 0){
   el.insertAdjacentHTML("beforeend", `
     <h2 class="wplace">${mine && mine.n ? `You're ${tied ? "joint " : ""}<span class="serif">${PLACES[myRank - 1] || "#" + myRank}</span>` : `Play a round to get <span class="serif">on the wall</span>`}</h2>
     <div class="wme">${mypic ? picHTML(state, profiles[pid], "big" + frameOf({id: pid, st: state})) : `<button class="wpic empty big" id="firstpic" aria-label="Choose your picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`}
-      <div class="wmeinfo">${mypic ? `<span class="wrank">${mine && mine.n ? `${myRank}<sup>${["st", "nd", "rd"][myRank - 1] || "th"}</sup>` : "–"}<small>of ${rows.length} on the wall</small></span>` : `<span class="small"><b>Choose your picture.</b> <span class="muted">Swipe a free round and pick a work you love. It stands for you on the wall.</span></span>`}<span class="wpts">${mine ? mine.n : 0} <small>points this week</small></span>${isAdmin() && mypic && (canChange || isChamp(pid) || PRIZELINKS) ? `<span class="wmelinks">${canChange || PRIZELINKS ? `<button class="lnk" id="mepic">New picture</button>` : ""}${isChamp(pid) || PRIZELINKS === "won" ? `<button class="lnk" id="mefr">Frame</button>` : ""}</span>` : ""}</div></div>
-    ${PRIZEPREV || (isAdmin() && state.prizeWeek === weekKey() && (isChamp(pid) || canChange)) ? (() => {
+      <div class="wmeinfo">${mypic ? `<span class="wrank">${mine && mine.n ? `${myRank}<sup>${["st", "nd", "rd"][myRank - 1] || "th"}</sup>` : "–"}<small>of ${rows.length} on the wall</small></span>` : `<span class="small"><b>Choose your picture.</b> <span class="muted">Swipe a free round and pick a work you love. It stands for you on the wall.</span></span>`}<span class="wpts">${mine ? mine.n : 0} <small>points this week</small></span>${true && mypic && (canChange || isChamp(pid) || PRIZELINKS) ? `<span class="wmelinks">${canChange || PRIZELINKS ? `<button class="lnk" id="mepic">New picture</button>` : ""}${isChamp(pid) || PRIZELINKS === "won" ? `<button class="lnk" id="mefr">Frame</button>` : ""}</span>` : ""}</div></div>
+    ${PRIZEPREV || (true && state.prizeWeek === weekKey() && (isChamp(pid) || canChange)) ? (() => {
       const won = PRIZEPREV ? PRIZEPREV === "won" : isChamp(pid), meLast = lastTop.find(r => r.id === pid), place = PRIZEPREV ? (won ? 1 : 2) : meLast ? rankIn(lastTop, "last", meLast) : 1, pic = !!(PRIZEPREV || canChange);
       const ord = place + (["st", "nd", "rd"][place - 1] || "th");
       return `<div class="wprize"><span class="wpst p${place}">${ord}</span><span class="wptxt">${PRIZEPREV ? `<small class="muted">Preview</small>` : ""}<b>You ${won ? "won" : "came " + ord} last week.</b> ${won ? `<button class="lnk" id="pfr">Choose a frame</button>${pic ? ` or <button class="lnk" id="ppic">a new picture</button>` : ""}.` : `<button class="lnk" id="ppic">Choose a new picture</button>.`}</span><button class="wpx" id="pkeep" aria-label="${won ? "Keep it as it is" : "Keep my picture"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
@@ -1510,11 +1511,11 @@ async function leaderboard(attempt = 0){
     ${above && above.n > mine.n ? `<div class="wgap"><b>${above.n - mine.n + 1} points to pass ${esc(profiles[above.id].name)}.</b> A coffee round is 10, a fixed mistake 5.</div>`
       : mine && mine.n ? `<div class="wgap"><b>You're ${tied ? "joint " : ""}top of the wall.</b> Keep it up until Sunday.</div>`
       : `<div class="wgap"><b>Everyone's on 0 so far.</b> One coffee round (10 points) puts you at the top.</div>`}
-    <div class="wrows">${rows.map((r, i) => !isAdmin() || r.n > 0 || r.id === pid || WALLOPEN ? rowHTML(r, i) : "").join("")}${isAdmin() && !WALLOPEN && quiet.length ? `<button class="wquiet" id="wquiet"><span class="wqdots">${quiet.slice(0, 5).map(r => picHTML(r.st, profiles[r.id], "mini")).join("")}</span><span class="wqtext">${quiet.length} ${quiet.length === 1 ? "hasn't" : "haven't"} played yet this week</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}</div>
+    <div class="wrows">${rows.map((r, i) => false || r.n > 0 || r.id === pid || WALLOPEN ? rowHTML(r, i) : "").join("")}${true && !WALLOPEN && quiet.length ? `<button class="wquiet" id="wquiet"><span class="wqdots">${quiet.slice(0, 5).map(r => picHTML(r.st, profiles[r.id], "mini")).join("")}</span><span class="wqtext">${quiet.length} ${quiet.length === 1 ? "hasn't" : "haven't"} played yet this week</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}</div>
     <p class="small muted">The top 3 each week can choose a new picture. Last week's winner wears a frame until someone else wins it.${mypic && !canChange ? ` Get ${more} more points to change your picture.` : ""}</p>
-    ${!mypic ? `<button class="btn" id="choosepic">Choose your picture</button>` : (isAdmin() ? "" : `<div class="row two">${canChange ? `<button class="btn ghost" id="choosepic">New picture</button>` : ""}${isChamp(pid) ? `<button class="btn ghost" id="frame">Your frame</button>` : ""}</div>`)}
+    ${!mypic ? `<button class="btn" id="choosepic">Choose your picture</button>` : (true ? "" : `<div class="row two">${canChange ? `<button class="btn ghost" id="choosepic">New picture</button>` : ""}${isChamp(pid) ? `<button class="btn ghost" id="frame">Your frame</button>` : ""}</div>`)}
     ${isAdmin() ? `<button class="btn link center" id="monprev">Preview the Monday screens</button>` : ""}`);
-  const choose = () => mypic ? choosePicture(wonTop3) : startStarter();
+  const choose = () => mypic ? choosePicture(wonTop3) : (state.starterN || 0) >= 2 ? choosePicture(false) : startStarter();
   if ($("#choosepic")) $("#choosepic").onclick = choose;
   if ($("#firstpic")) $("#firstpic").onclick = choose;
   if ($("#frame")) $("#frame").onclick = chooseFrame;
@@ -1530,7 +1531,7 @@ async function leaderboard(attempt = 0){
 }
 /* ---------- Monday: the first visit of a new week says how last week ended and what that means for you ---------- */
 async function mondayScreen(preview){
-  if (!pid || !isAdmin()) return;
+  if (!pid || (preview && !isAdmin())) return;
   if (!preview && (state.weekSeen === weekKey())) return;
   await refreshWall(); await loadDisc();
   const all = wallIds().map(id => ({id, st: id === pid ? state : WALLC[id]})).filter(r => r.st).map(r => Object.assign(r, {last: lastPts(r.st)}));
@@ -1583,17 +1584,19 @@ async function mondayScreen(preview){
 async function startStarter(){ await loadDisc(); startSwipeNow({starter: true}); }
 function starterEnd(loved){
   delete document.body.dataset.screen; scrollTo(0, 0);
+  /* two free starter rounds in all (Eric: endless rerolls were a way to fish for a picture); after that you choose from what you loved */
+  state.starterN = (state.starterN || 0) + 1; save(); const more = state.starterN < 2;
   if (!loved.length){
     view.innerHTML = `<div class="qhead"><span class="eyebrow swey">Your picture</span><button class="btn link" id="x">Close</button></div>
-      <div class="stack"><h1>Nothing <span class="serif">clicked?</span></h1><p class="muted">Have another free round.</p></div>
-      <div class="stack"><button class="btn" id="again">Another round</button></div>`;
-    $("#again").onclick = () => startSwipeNow({starter: true}); $("#x").onclick = () => go("me"); return;
+      <div class="stack"><h1>Nothing <span class="serif">clicked?</span></h1><p class="muted">${more ? "Have another free round." : "No problem. Love a picture in any Swipe round on Topics, then choose it from the Wall."}</p></div>
+      ${more ? `<div class="stack"><button class="btn" id="again">Another round</button></div>` : ""}`;
+    if ($("#again")) $("#again").onclick = () => startSwipeNow({starter: true}); $("#x").onclick = () => go("me"); return;
   }
   const one = NEWX && loved.length === 1; let pick = one ? loved[0].id : null;
   view.innerHTML = `<div class="qhead"><span class="eyebrow swey">Your picture</span><button class="btn link" id="x">${NEWX ? "Choose later" : "Close"}</button></div>
     <div class="stack"><h1>${one ? `Your <span class="serif">picture</span>` : `Pick your <span class="serif">picture</span>`}</h1><p class="muted">${one ? "This is the one you liked. Use it as your picture, or look at a few more first." : "Choose carefully: you can change it after a week in the top 3, or 100 more points. We'll add the artist to your picks too."}</p></div>
     <div class="swpicks${loved.length <= 6 ? " big" : ""}">${loved.map(w => `<button class="swpick${pick === w.id ? " sel" : ""}" data-id="${w.id}" aria-pressed="${pick === w.id}"><span class="ph" style="background-image:url('${esc(tsrc(w.img))}')"></span><span class="cap">${esc(plainArtist(w.artist))}</span></button>`).join("")}</div>
-    <div class="swfoot"><button class="btn" id="ok" ${pick ? "" : "disabled"}>${one ? "Use as my picture" : "This one"}</button>${loved.length < 10 ? `<button class="btn link center" id="more">Show me more first</button>` : ""}${NEWX ? `<p class="small muted center">Your other likes are always saved in Everything you loved.</p>` : ""}</div>`;
+    <div class="swfoot"><button class="btn" id="ok" ${pick ? "" : "disabled"}>${one ? "Use as my picture" : "This one"}</button>${loved.length < 10 && more ? `<button class="btn link center" id="more">Show me more first</button>` : ""}${NEWX ? `<p class="small muted center">Your other likes are always saved in Everything you loved.</p>` : ""}</div>`;
   if ($("#more")) $("#more").onclick = () => startSwipeNow({starter: true, keep: loved});
   $$(".swpick").forEach(b => b.onclick = () => { pick = b.dataset.id; $$(".swpick").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); $("#ok").disabled = false; });
   $("#ok").onclick = () => {
@@ -1611,11 +1614,11 @@ function choosePicture(won){
   const cur = state.pic || null, ws = [...new Set([cur].concat((state.taste || []).map(x => x.id).reverse()).filter(Boolean))].map(WD).filter(Boolean);
   let pick = cur;
   view.innerHTML = `<div class="qhead"><span class="eyebrow swey">Your picture</span><button class="btn link" id="x">Close</button></div>
-    <div class="stack"><h1>A new <span class="serif">picture</span></h1><p class="muted">From everything you've loved in Swipe.</p></div>
+    <div class="stack"><h1>${cur ? `A new <span class="serif">picture</span>` : `Your <span class="serif">picture</span>`}</h1><p class="muted">${ws.length ? "From everything you've loved in Swipe." : "Love a picture in any Swipe round on Topics, and it will show up here."}</p></div>
     <div class="swpicks${ws.length <= 6 ? " big" : ""}">${ws.map(w => `<button class="swpick${w.id === pick ? " sel" : ""}" data-id="${w.id}" aria-pressed="${w.id === pick}"><span class="ph" style="background-image:url('${esc(tsrc(w.img))}')"></span><span class="cap">${w.id === cur ? "Your picture now" : esc(plainArtist(w.artist))}</span></button>`).join("")}</div>
-    <div class="swfoot"><button class="btn" id="ok">${pick === cur ? "Keep this one" : "This one"}</button></div>`;
-  $$(".swpick").forEach(b => b.onclick = () => { pick = b.dataset.id; $$(".swpick").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); $("#ok").textContent = pick === cur ? "Keep this one" : "This one"; });
-  $("#ok").onclick = () => { if (pick === cur) return go("me"); /* keeping it doesn't use up the change */ state.pic = pick; state.picAt = state.ptsAll || 0; if (won) state.picWeek = weekKey(); save(); setWho(); go("me"); };
+    <div class="swfoot"><button class="btn" id="ok">${cur && pick === cur ? "Keep this one" : "This one"}</button></div>`;
+  $$(".swpick").forEach(b => b.onclick = () => { pick = b.dataset.id; $$(".swpick").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); $("#ok").textContent = cur && pick === cur ? "Keep this one" : "This one"; });
+  $("#ok").onclick = () => { if (!pick) return; if (pick === cur) return go("me"); /* keeping it doesn't use up the change */ state.pic = pick; state.picAt = state.ptsAll || 0; if (won) state.picWeek = weekKey(); save(); setWho(); go("me"); };
   $("#x").onclick = () => go("me");
 }
 /* the winner's frame, chosen to suit their picture */
@@ -2157,8 +2160,9 @@ async function use(id){
   setWho(); warmWall(); if (state.pic && !DISC) loadDisc().then(() => { if (pid === id) setWho(); }); // a Swipe picture needs the deck before it can show
   $("#who").classList.remove("hidden"); $("#tabs").classList.remove("hidden");
   /* a new week: the Monday screen comes first, before Today, so nothing flashes up behind it */
+  if (!state.weekSeen){ state.weekSeen = weekKey(); save(); }
   if (!resumeRound()){
-    if (isAdmin() && state.weekSeen !== weekKey()){ view.innerHTML = `<p class="muted hang">Hanging the pictures…</p>`; mondayScreen(false).then(shown => { if (!shown) go("today"); }).catch(() => go("today")); }
+    if (state.weekSeen !== weekKey()){ view.innerHTML = `<p class="muted hang">Hanging the pictures…</p>`; mondayScreen(false).then(shown => { if (!shown) go("today"); }).catch(() => go("today")); }
     else go("today");
   }
 }
