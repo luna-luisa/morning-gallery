@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 20:23"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 20:24"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -391,13 +391,12 @@ function timeH(asked, rights, wrongs, o = {}){
 }
 /* a work that looks like the movement asked about but isn't part of it: say so kindly when you fall for it, and give credit when you don't */
 function confuseNote(x, ok, wrongIds){
-  const tn = TOPICS[x.topic] ? qName(TOPICS[x.topic]) : "";
   const trap = id => W[id] && (W[id].looksLike || []).includes(x.topic) && W[id].confuse;
   const fell = wrongIds.find(trap);
   const th = id => `<span class="pthumb" data-src="${esc(W[id].img)}" style="background-image:url('${esc(tsrc(W[id].img))}')"></span>`;
   if (fell) return `<div class="confuse">${th(fell)}<span><b>Easy to mix up.</b> ${esc(W[fell].confuse)}</span></div>`;
   const dodged = x.images.find((id, i) => trap(id) && !(x.mine || []).includes(i));
-  return ok && dodged ? `<div class="confuse good">${th(dodged)}<span><b>Well spotted.</b> ${esc(plainArtist(W[dodged].artist))} is easy to mistake for ${esc(tn)}. ${esc(W[dodged].confuse)}</span></div>` : "";
+  return ok && dodged ? `<div class="confuse good">${th(dodged)}<span><b>Well spotted, that one catches people out.</b> ${esc(W[dodged].confuse)}</span></div>` : "";
 }
 function reviewTiles(x, wrongIds, fact){
   const asked = TOPICS[x.topic], wrongs = wrongIds.map(id => W[id]), many = wrongs.length > 1;
