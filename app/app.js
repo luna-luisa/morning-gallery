@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 20:46"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 21:00"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -558,9 +558,11 @@ const PTS = {round: 10, fixed: 5, streak: 3, swipe: 2, level: 5, cmpFirst: 5, cm
 const TIX = 3;
 const tixLeft = () => { const t = state && state.tix; return t && t.d === today() ? Math.max(0, TIX - t.used) : TIX; };
 function useTix(){ if (!state.tix || state.tix.d !== today()) state.tix = {d: today(), used: 0}; if (state.tix.used >= TIX) return false; state.tix.used++; return true; }
-const tixDots = (n, cls = "") => `<span class="tixs ${cls}">${[0, 1, 2].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
+/* a ticket: outlined, with notches at the sides and a perforation; a used one fades to a dashed outline */
+const TIXSVG = `<svg viewBox="0 0 34 20" aria-hidden="true"><path class="tb" d="M3 1.5h28A1.5 1.5 0 0 1 32.5 3v4.1a2.9 2.9 0 0 0 0 5.8V17a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 17v-4.1a2.9 2.9 0 0 0 0-5.8V3A1.5 1.5 0 0 1 3 1.5z"/><path class="tp" d="M24 4.5v11"/></svg>`;
+const tixDots = (n, cls = "") => `<span class="tixs ${cls}">${[0, 1, 2].map(i => `<i class="${i < n ? "on" : ""}">${TIXSVG}</i>`).join("")}</span>`;
 /* a dot on the Wall tab while a prize from last week is waiting */
-function prizeDot(){ const b = document.querySelector('nav.tabs [data-tab="me"]'); if (!b || !state) return; const waiting = isAdmin() && state.prizeWeek === weekKey() && state.picWeek !== weekKey() && state.frameWeek !== weekKey(); b.classList.toggle("dot", waiting); }
+function prizeDot(){ const b = document.querySelector('nav.tabs [data-tab="me"]'); if (!b || !state) return; const waiting = !!PRIZEPREV || (isAdmin() && state.prizeWeek === weekKey() && state.picWeek !== weekKey() && state.frameWeek !== weekKey()); b.classList.toggle("dot", waiting); }
 function drawTix(){
   let b = $("#tix");
   if (!b){ b = document.createElement("button"); b.id = "tix"; b.className = "tix"; b.onclick = () => tixInfo(); $(".top").appendChild(b); }
@@ -1465,7 +1467,7 @@ let WALLT = null;
 /* load everyone's Wall picture in the background so it is already on the phone when the Wall opens */
 async function preloadWallPics(){ await loadDisc(); wallIds().forEach(id => { const st = id === pid ? state : WALLC[id], w = st && picOf(st); if (w) loadSm(w.img); }); }
 function warmWall(){ if (!pid || WALLT) return; refreshWall().then(preloadWallPics); WALLT = setInterval(async () => { if (document.hidden || !pid) return; const ch = await refreshWall(); if (ch) preloadWallPics(); if (ch && $("#board")) leaderboard(99); }, 20000); }
-let WALLOPEN = false;
+let WALLOPEN = false, PRIZEPREV = null;
 async function leaderboard(attempt = 0){
   const ids = wallIds();
   await loadDisc();
@@ -1480,37 +1482,42 @@ async function leaderboard(attempt = 0){
   const rows = ids.map((id, i) => ({id, st: sts[i]})).filter(r => r.st && r.st.stats).map(r => Object.assign(r, {n: weekPts(r.st), last: lastPts(r.st)}));
   rows.sort((a, b) => b.n - a.n || (b.st.stats.rounds || 0) - (a.st.stats.rounds || 0));
   const lastTop = rows.filter(r => r.last > 0).sort((a, b) => b.last - a.last), champ = lastTop[0] && lastTop[0].id;
+  /* ties share a place (Luna's profile first): equal points, equal rank, and everyone tied gets the reward */
+  const J = isAdmin(), rankIn = (list, k, r) => 1 + list.filter(x => x[k] > r[k]).length;
+  const champs = new Set(J ? lastTop.filter(r => r.last === (lastTop[0] || {}).last).map(r => r.id) : [champ]), isChamp = id => champs.has(id);
   const el = $("#board"); if (!el) return;
   const me = rows.findIndex(r => r.id === pid), mine = rows[me], above = me > 0 ? rows.slice(0, me).reverse().find(r => r.n > mine.n) || null : null;
   const PLACES = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
-  const wonTop3 = lastTop.slice(0, 3).some(r => r.id === pid) && state.picWeek !== weekKey();
+  const wonTop3 = (J ? lastTop.some(r => r.id === pid && rankIn(lastTop, "last", r) <= 3) : lastTop.slice(0, 3).some(r => r.id === pid)) && state.picWeek !== weekKey();
   const more = Math.max(0, 100 - ((state.ptsAll || 0) - (state.picAt || 0)));
   const canChange = picOf(state) && (wonTop3 || !more);
-  const frameOf = r => r.id === champ ? ` champ fr-${(r.st.frame || "ink")}` : "";
-  const rowHTML = (r, i) => `<div class="wrow${r.id === pid ? " me" : ""}"><span class="rk">${i + 1}</span>${picHTML(r.st, profiles[r.id], frameOf(r).trim())}<span class="nm">${esc(profiles[r.id].name)}${picOf(r.st) ? `<small><i>${esc(picOf(r.st).title)}</i>, ${esc(plainArtist(picOf(r.st).artist))}</small>` : ""}</span><span class="pt">${r.n}</span></div>`;
+  const frameOf = r => isChamp(r.id) ? ` champ fr-${(r.st.frame || "ink")}` : "";
+  const rowHTML = (r, i) => `<div class="wrow${r.id === pid ? " me" : ""}"><span class="rk">${J ? rankIn(rows, "n", r) : i + 1}</span>${picHTML(r.st, profiles[r.id], frameOf(r).trim())}<span class="nm">${esc(profiles[r.id].name)}${picOf(r.st) ? `<small><i>${esc(picOf(r.st).title)}</i>, ${esc(plainArtist(picOf(r.st).artist))}</small>` : ""}</span><span class="pt">${r.n}</span></div>`;
   /* players on 0 this week are folded into one line, so the wall shows who's actually playing; one tap shows everyone */
   const quiet = rows.filter(r => r.n === 0 && r.id !== pid);
-  const mypic = picOf(state);
+  const mypic = picOf(state), myRank = mine ? (J ? rankIn(rows, "n", mine) : me + 1) : 0, tied = J && mine && mine.n > 0 && rows.some(r => r !== mine && r.n === mine.n);
   /* everything after the eyebrow is redrawn, so a refresh replaces the wall instead of adding a second copy */
   [...el.children].slice(1).forEach(c => c.remove());
   el.insertAdjacentHTML("beforeend", `
-    <h2 class="wplace">${mine && mine.n ? `You're <span class="serif">${PLACES[me] || "#" + (me + 1)}</span>` : `Play a round to get <span class="serif">on the wall</span>`}</h2>
+    <h2 class="wplace">${mine && mine.n ? `You're ${tied ? "joint " : ""}<span class="serif">${PLACES[myRank - 1] || "#" + myRank}</span>` : `Play a round to get <span class="serif">on the wall</span>`}</h2>
     <div class="wme">${mypic ? picHTML(state, profiles[pid], "big" + frameOf({id: pid, st: state})) : `<button class="wpic empty big" id="firstpic" aria-label="Choose your picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`}
-      <div class="wmeinfo">${mypic ? `<span class="wrank">${mine && mine.n ? `${me + 1}<sup>${["st", "nd", "rd"][me] || "th"}</sup>` : "–"}<small>of ${rows.length} on the wall</small></span>` : `<span class="small"><b>Choose your picture.</b> <span class="muted">Swipe a free round and pick a work you love. It stands for you on the wall.</span></span>`}<span class="wpts">${mine ? mine.n : 0} <small>points this week</small></span></div></div>
-    ${isAdmin() && state.prizeWeek === weekKey() && (champ === pid || canChange) ? `<div class="wprize"><span class="eyebrow">${champ === pid ? "You won last week" : "You were in last week's top 3"}</span><div class="row two">${champ === pid ? `<button class="btn" id="pfr">Choose your frame</button>` : ""}${canChange ? `<button class="btn ${champ === pid ? "ghost" : ""}" id="ppic">Choose a new picture</button>` : ""}</div></div>` : ""}
+      <div class="wmeinfo">${mypic ? `<span class="wrank">${mine && mine.n ? `${myRank}<sup>${["st", "nd", "rd"][myRank - 1] || "th"}</sup>` : "–"}<small>of ${rows.length} on the wall</small></span>` : `<span class="small"><b>Choose your picture.</b> <span class="muted">Swipe a free round and pick a work you love. It stands for you on the wall.</span></span>`}<span class="wpts">${mine ? mine.n : 0} <small>points this week</small></span></div></div>
+    ${PRIZEPREV || (isAdmin() && state.prizeWeek === weekKey() && (isChamp(pid) || canChange)) ? `<div class="wprize">${PRIZEPREV ? `<span class="small muted">Preview: what you'd see after tapping "Later"</span>` : ""}<span class="eyebrow">${(PRIZEPREV || (isChamp(pid) ? "won" : "top3")) === "won" ? "You won last week" : "You were in last week's top 3"}</span>${(() => { const won = PRIZEPREV ? PRIZEPREV === "won" : isChamp(pid), pic = PRIZEPREV || canChange; return `<div class="stack">${won ? `<button class="btn" id="pfr">Choose your frame</button>` : ""}${pic ? `<button class="btn ${won ? "ghost" : ""}" id="ppic">Choose a new picture</button>` : ""}</div><button class="btn link" id="pkeep">${won ? "Keep it as it is" : "Keep my picture"}</button>`; })()}</div>` : ""}
     ${above && above.n > mine.n ? `<div class="wgap"><b>${above.n - mine.n + 1} points to pass ${esc(profiles[above.id].name)}.</b> A coffee round is 10, a fixed mistake 5.</div>`
-      : mine && mine.n ? `<div class="wgap"><b>You're top of the wall.</b> Keep it up until Sunday.</div>`
+      : mine && mine.n ? `<div class="wgap"><b>You're ${tied ? "joint " : ""}top of the wall.</b> Keep it up until Sunday.</div>`
       : `<div class="wgap"><b>Everyone's on 0 so far.</b> One coffee round (10 points) puts you at the top.</div>`}
     <div class="wrows">${rows.map((r, i) => !isAdmin() || r.n > 0 || r.id === pid || WALLOPEN ? rowHTML(r, i) : "").join("")}${isAdmin() && !WALLOPEN && quiet.length ? `<button class="wquiet" id="wquiet"><span class="wqdots">${quiet.slice(0, 5).map(r => picHTML(r.st, profiles[r.id], "mini")).join("")}</span><span class="wqtext">${quiet.length} ${quiet.length === 1 ? "hasn't" : "haven't"} played yet this week</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}</div>
     <p class="small muted">The top 3 each week can choose a new picture. Last week's winner wears a frame until someone else wins it.${mypic && !canChange ? ` Get ${more} more points to change your picture.` : ""}</p>
-    ${!mypic ? `<button class="btn" id="choosepic">Choose your picture</button>` : `<div class="row two">${canChange ? `<button class="btn ghost" id="choosepic">New picture</button>` : ""}${champ === pid ? `<button class="btn ghost" id="frame">Your frame</button>` : ""}</div>`}
+    ${!mypic ? `<button class="btn" id="choosepic">Choose your picture</button>` : `<div class="row two">${canChange ? `<button class="btn ghost" id="choosepic">New picture</button>` : ""}${isChamp(pid) ? `<button class="btn ghost" id="frame">Your frame</button>` : ""}</div>`}
     ${isAdmin() ? `<button class="btn link center" id="monprev">Preview the Monday screens</button>` : ""}`);
   const choose = () => mypic ? choosePicture(wonTop3) : startStarter();
   if ($("#choosepic")) $("#choosepic").onclick = choose;
   if ($("#firstpic")) $("#firstpic").onclick = choose;
   if ($("#frame")) $("#frame").onclick = chooseFrame;
-  if ($("#pfr")) $("#pfr").onclick = () => { state.frameWeek = weekKey(); save(); chooseFrame(); };
-  if ($("#ppic")) $("#ppic").onclick = () => choosePicture(true);
+  const endPrev = () => { PRIZEPREV = null; prizeDot(); leaderboard(99); };
+  if ($("#pfr")) $("#pfr").onclick = () => { if (PRIZEPREV) return endPrev(); state.frameWeek = weekKey(); save(); chooseFrame(); };
+  if ($("#ppic")) $("#ppic").onclick = () => PRIZEPREV ? endPrev() : choosePicture(true);
+  if ($("#pkeep")) $("#pkeep").onclick = () => { if (PRIZEPREV) return endPrev(); state.prizeWeek = null; save(); prizeDot(); leaderboard(99); };
   if ($("#wquiet")) $("#wquiet").onclick = () => { WALLOPEN = true; leaderboard(99); };
   if ($("#monprev")) $("#monprev").onclick = () => mondayScreen(true);
   wireHold(el);
@@ -1521,28 +1528,30 @@ async function mondayScreen(preview){
   if (!preview && (state.weekSeen === weekKey())) return;
   await refreshWall(); await loadDisc();
   const all = wallIds().map(id => ({id, st: id === pid ? state : WALLC[id]})).filter(r => r.st).map(r => Object.assign(r, {last: lastPts(r.st)}));
-  const top = all.filter(r => r.last > 0).sort((a, b) => b.last - a.last);
+  const top = all.filter(r => r.last > 0).sort((a, b) => b.last - a.last), rk = r => 1 + top.filter(x => x.last > r.last).length;
   if (!top.length){ if (!preview){ state.weekSeen = weekKey(); save(); } return false; } // nobody played last week: nothing to tell
   if (!preview){ state.weekSeen = weekKey(); save(); }
   const mineAt = top.findIndex(r => r.id === pid), mine = all.find(r => r.id === pid);
-  const kinds = preview ? ["won", "top3", "rest"] : [mineAt === 0 ? "won" : mineAt > 0 && mineAt < 3 ? "top3" : "rest"];
+  const myRk = mineAt >= 0 ? rk(top[mineAt]) : 99, jointMe = mineAt >= 0 && top.some(r => r.id !== pid && r.last === top[mineAt].last);
+  const kinds = preview ? ["won", "top3", "rest"] : [myRk === 1 ? "won" : myRk <= 3 ? "top3" : "rest"];
   let k = 0;
   const PL = ["first", "second", "third"], ORD = n => n + (["st", "nd", "rd"][n - 1] || "th");
   const draw = () => {
-    const kind = kinds[k], at = preview ? {won: 0, top3: 1, rest: Math.max(3, mineAt)}[kind] : mineAt;
+    const kind = kinds[k], at = preview ? {won: 0, top3: 1, rest: Math.max(3, mineAt)}[kind] : myRk - 1;
     /* in the preview you're put into the place you'd have, so you can see how it looks for you */
     const tp = preview && kind !== "rest" ? (() => { const c = top.filter(r => r.id !== pid); c.splice(at, 0, {id: pid, st: state, last: (c[at] ? c[at].last : 0) + 7}); return c; })() : top;
     const pic = r => picHTML(r.st, profiles[r.id], r.id === tp[0].id ? "champ fr-" + (r.st.frame || "ink") : "");
     /* the top 3 hung on a lit wall: each drops in on its hook, 3rd then 2nd then the winner, with a rosette and a museum label */
-    const podium = `<div class="mpod">${[tp[1], tp[0], tp[2]].filter(Boolean).map(r => { const n = tp.indexOf(r) + 1; return `<div class="mpodc p${n}${r.id === pid ? " me" : ""}" style="--d:${[0, .55, .3, .05][n]}s"><span class="mhang">${pic(r)}<i class="mros r${n}">${ORD(n)}</i>${r.id === pid ? `<i class="myou">You</i>` : ""}</span><span class="mlab"><span>${r.id === pid ? "You" : esc(profiles[r.id].name)}</span><small>${r.last} points</small></span></div>`; }).join("")}</div>`;
+    const pr = r => 1 + tp.filter(x => x.last > r.last).length; // shared place for ties
+    const podium = `<div class="mpod">${[tp[1], tp[0], tp[2]].filter(Boolean).map(r => { const n = tp.indexOf(r) + 1; return `<div class="mpodc p${n}${r.id === pid ? " me" : ""}" style="--d:${[0, .55, .3, .05][n]}s"><span class="mhang">${pic(r)}<i class="mros r${pr(r)}">${ORD(pr(r))}</i>${r.id === pid ? `<i class="myou">You</i>` : ""}</span><span class="mlab"><span>${r.id === pid ? "You" : esc(profiles[r.id].name)}</span><small>${r.last} points</small></span></div>`; }).join("")}</div>`;
     const head = (t, x) => `<div class="mhead"><span class="eyebrow">${x}</span><h1>${t}</h1></div>`;
     let body;
-    if (kind === "won") body = `${head(`You <span class="serif">won</span> the week`, "Last week's wall")}${podium}
+    if (kind === "won") body = `${head(`You <span class="serif">won</span> the week`, "Last week's wall")}${podium}${!preview && jointMe ? `<p class="center"><b>Joint winners.</b> You both wear a frame this week.</p>` : ""}
       <p class="muted center">First of ${all.length}. Your picture wears a frame on the wall until someone else wins a week.</p>
       <div class="dock stack"><button class="btn" id="m1">Choose your frame</button><button class="btn ghost" id="m2">Choose a new picture</button><button class="btn link center" id="mx">Later</button></div>`;
-    else if (kind === "top3") body = `${head(`You came <span class="serif">${PL[at]}</span>`, "Last week's wall")}${podium}
+    else if (kind === "top3") body = `${head(`You came ${!preview && jointMe ? "joint " : ""}<span class="serif">${PL[at]}</span>`, "Last week's wall")}${podium}
       <p class="muted center">The top 3 can put up a new picture. Yours to change this week.</p>
-      <div class="dock stack"><button class="btn" id="m2">Choose a new picture</button><button class="btn link center" id="mx">Keep my picture</button></div>`;
+      <div class="dock stack"><button class="btn" id="m2">Choose a new picture</button><button class="btn link center" id="mx">Later</button></div>`;
     else body = `${head(`A new <span class="serif">week</span>`, "This week's wall")}
       <p class="muted">Everyone's back to 0. Play today's round to get on the wall.</p><span class="eyebrow mlast">Last week's top 3</span>${podium}
       <div class="mme">${picHTML(state, profiles[pid], "")}<span><b>You</b><span class="small muted">${mine && mine.last ? `${ORD(at + 1)} last week · ${mine.last} points` : "Not on last week's wall"}</span></span><span class="mmego">A fresh start</span></div>
@@ -1552,7 +1561,12 @@ async function mondayScreen(preview){
     const done = () => { if (preview && ++k < kinds.length) return draw(); inRound(false); go(preview ? "me" : "today"); };
     if (!preview && kind !== "rest"){ state.prizeWeek = weekKey(); save(); }
     if ($("#mclose")) $("#mclose").onclick = () => { inRound(false); go("me"); };
-    if ($("#mx")) $("#mx").onclick = () => { if (!preview && kind === "rest") { inRound(false); return go("me"); } done(); };
+    if ($("#mx")) $("#mx").onclick = () => {
+      if (kind === "rest"){ if (preview) return done(); inRound(false); return go("me"); }
+      /* Later: the prize waits on the Wall; in the preview, show that card */
+      if (preview){ PRIZEPREV = kind; inRound(false); go("me"); setTimeout(prizeDot, 50); return; }
+      done();
+    };
     if ($("#m1")) $("#m1").onclick = () => preview ? done() : chooseFrame();
     if ($("#m2")) $("#m2").onclick = () => preview ? done() : choosePicture(true);
     if ($("#m3")) $("#m3").onclick = () => { if (preview) return done(); inRound(false); go("today"); };
