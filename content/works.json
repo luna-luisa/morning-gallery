@@ -546,7 +546,11 @@
    "hook": "Look closely: a tiny hare runs ahead of the train.",
    "hw": 0.746,
    "note": "A steam train, probably a Great Western Firefly-class engine, charges across Maidenhead bridge into rain and mist: Turner made the industrial age sublime.",
-   "why": "A dark locomotive bursts through blurred rain and golden haze: the overwhelming, sublime atmosphere Romantic painters sought."
+   "why": "A dark locomotive bursts through blurred rain and golden haze: the overwhelming, sublime atmosphere Romantic painters sought.",
+   "looksLike": [
+    "impressionism"
+   ],
+   "confuse": "His blurred light and weather look Impressionist, but he died in 1851, more than 20 years before the first Impressionist exhibition. He's a Romantic, though Monet saw his paintings in London and admired them."
   },
   {
    "id": "slave-ship",
@@ -624,7 +628,11 @@
    "hook": "Shown at the Royal Academy in 1782, it caused a sensation.",
    "hw": 0.802,
    "note": "An ape-like demon crouches on a sleeping woman's chest as a half-hidden horse looks on: Fuseli painted irrational dread, not polite Georgian society.",
-   "why": "A demon squats on a sleeping woman as a wild-eyed horse peers in: Romantic fascination with dread and the irrational."
+   "why": "A demon squats on a sleeping woman as a wild-eyed horse peers in: Romantic fascination with dread and the irrational.",
+   "looksLike": [
+    "surrealism"
+   ],
+   "confuse": "A demon squatting on a dreamer looks Surrealist, and the Surrealists admired it, but it was painted in 1781, about 140 years before their movement began. It's Romantic."
   },
   {
    "id": "gleaners",
@@ -1451,7 +1459,11 @@
    "img": "https://media.tate.org.uk/art/images/work/N/N01/N01981_10.jpg",
    "hw": 0.745,
    "note": "One of Turner's unfinished colour reworkings of his own print series, the Liber Studiorum, showing the castle above the River Tweed melting into light.",
-   "why": "The castle all but dissolves into soft washes of dawn light: nature felt as pure atmosphere and emotion."
+   "why": "The castle all but dissolves into soft washes of dawn light: nature felt as pure atmosphere and emotion.",
+   "looksLike": [
+    "impressionism"
+   ],
+   "confuse": "His blurred light and weather look Impressionist, but he died in 1851, more than 20 years before the first Impressionist exhibition. He's a Romantic, though Monet saw his paintings in London and admired them."
   },
   {
    "id": "snow-storm",
@@ -1467,7 +1479,11 @@
    "img": "https://media.tate.org.uk/art/images/work/N/N00/N00530_10.jpg",
    "hw": 0.75,
    "note": "Black steam merges into a whirling vortex of snow and sea, painted so loosely that critics mocked it as 'soapsuds and whitewash'.",
-   "why": "A tiny steamboat swallowed by a whirling vortex of snow and sea: the Romantic sublime of nature's overwhelming power."
+   "why": "A tiny steamboat swallowed by a whirling vortex of snow and sea: the Romantic sublime of nature's overwhelming power.",
+   "looksLike": [
+    "impressionism"
+   ],
+   "confuse": "His blurred light and weather look Impressionist, but he died in 1851, more than 20 years before the first Impressionist exhibition. He's a Romantic, though Monet saw his paintings in London and admired them."
   },
   {
    "id": "peace-burial",

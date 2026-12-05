@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 20:03"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 20:14"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -206,7 +206,7 @@ function revealFor(tid, x){
   return byRight.length ? byRight[hash(x.id || x.q) % byRight.length].id : null;
 }
 function mc(o){ const opts = shuffle(o.options); return Object.assign({}, o, {type:"mc", options:opts, answer:opts.indexOf(o.options[0])}); }
-const CONFUSE = [["romanticism","british18c"],["rococo","british18c"],["rococo","baroque"],["realism","impressionism"],["popart","modern-british"],["yba","modern-british"],["bloomsbury","modern-british"],["abstraction","cubism"],["abstraction","expressionism"],["expressionism","vienna-1900"],["surrealism","dada"],["renaissance","van-eyck"],["van-gogh","postimpressionism"],["van-gogh","expressionism"],["alfred-wallis","modern-british"],["impressionism","postimpressionism"],["impressionism","van-gogh"],["expressionism","postimpressionism"],["modern-british","expressionism"],["modern-british","abstraction"]];
+const CONFUSE = [["romanticism","british18c"],["rococo","british18c"],["rococo","baroque"],["realism","impressionism"],["popart","modern-british"],["yba","modern-british"],["bloomsbury","modern-british"],["abstraction","cubism"],["abstraction","expressionism"],["expressionism","vienna-1900"],["surrealism","dada"],["renaissance","van-eyck"],["van-gogh","postimpressionism"],["van-gogh","expressionism"],["alfred-wallis","modern-british"],["impressionism","postimpressionism"],["impressionism","van-gogh"],["expressionism","postimpressionism"],["modern-british","expressionism"],["modern-british","abstraction"],["abstraction","abexp"]]; // Abstract Expressionism is abstract art too, so it is never a wrong answer for "abstract" (the comparison still sets them side by side)
 // a work counts for its own topic and for the movement its artist topic belongs to
 const inT = (w, tid) => w.topic === tid || (!w.solo && !!(TOPICS[w.topic] && TOPICS[w.topic].movement === tid));
 /* works that look like another movement without belonging to it (Bacon looks Surrealist) are never used as a wrong answer for that movement: set "looksLike" on the work */
@@ -392,9 +392,10 @@ function confuseNote(x, ok, wrongIds){
   const tn = TOPICS[x.topic] ? qName(TOPICS[x.topic]) : "";
   const trap = id => W[id] && (W[id].looksLike || []).includes(x.topic) && W[id].confuse;
   const fell = wrongIds.find(trap);
-  if (fell) return `<div class="confuse"><b>Easy to mix up.</b> ${esc(W[fell].confuse)}</div>`;
+  const th = id => `<span class="pthumb" data-src="${esc(W[id].img)}" style="background-image:url('${esc(tsrc(W[id].img))}')"></span>`;
+  if (fell) return `<div class="confuse">${th(fell)}<span><b>Easy to mix up.</b> ${esc(W[fell].confuse)}</span></div>`;
   const dodged = x.images.find((id, i) => trap(id) && !(x.mine || []).includes(i));
-  return ok && dodged ? `<div class="confuse good"><b>Well spotted.</b> ${esc(plainArtist(W[dodged].artist))} is easy to mistake for ${esc(tn)}. ${esc(W[dodged].confuse)}</div>` : "";
+  return ok && dodged ? `<div class="confuse good">${th(dodged)}<span><b>Well spotted.</b> ${esc(plainArtist(W[dodged].artist))} is easy to mistake for ${esc(tn)}. ${esc(W[dodged].confuse)}</span></div>` : "";
 }
 function reviewTiles(x, wrongIds, fact){
   const asked = TOPICS[x.topic], wrongs = wrongIds.map(id => W[id]), many = wrongs.length > 1;
