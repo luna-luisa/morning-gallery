@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 21:34"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 21:39"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -799,7 +799,7 @@ function label(w){
 /* in mixed rounds a plain question has to say what it is about: "Pre-Raphaelites: which was NOT a founding member?" (only when the question doesn't already name the topic) */
 function askPrompt(x, hasPic){
   const base = String(x.prompt || "");
-  if (!S || S.mode === "topic" || S.mode === "compare" || hasPic || x.news || x.type === "pick" || x.type === "order" || x.venues || !x.topic || !TOPICS[x.topic]) return base;
+  if (!S || !(S.mode === "endless" || (S.mode === "round" && x.topic !== topicOfDay().topic)) || hasPic || x.news || x.type === "pick" || x.type === "order" || x.venues || !x.topic || !TOPICS[x.topic]) return base;
   const name = tName(x.topic), low = base.toLowerCase();
   if (name.split(/[^A-Za-zÀ-ÿ]+/).some(w => w.length >= 4 && low.includes(w.slice(0, 5).toLowerCase()))) return base;
   const first = base.match(/^(Which|What|Who|Whose|Where|When|How|Why|In|Name|The|A|An)\b/) ? base.charAt(0).toLowerCase() + base.slice(1) : base;
