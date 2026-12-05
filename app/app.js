@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 20:14"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 20:21"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -1400,7 +1400,7 @@ function openProfile(focus){
    Your first picture comes at 100 points; the top 3 each week may choose a new one; pictures are kept.
    Last week's winner's picture wears the frame until someone else wins it. Admin profile only for now. */
 const picOf = st => st && st.pic && WD(st.pic);
-const FRAMES = [["ink", "Black"], ["gilt", "Gold"], ["white", "White"], ["klein", "Blue"], ["pink", "Pink"]];
+const FRAMES = [["ink", "Black"], ["gilt", "Gold"], ["white", "White"], ["klein", "Blue"], ["pink", "Pink"], ["baroque", "Baroque gold"], ["museum", "Museum green"], ["neon", "Neon"], ["pop", "Pop"], ["mondrian", "Mondrian"]];
 /* place the art's own box (found by the nightly picture check) in the middle of a 4:5 picture box,
    so paper margins, mounts and pencil notes fall outside it */
 const cropPos = w => {
@@ -1498,12 +1498,12 @@ async function mondayScreen(preview){
   const draw = () => {
     const kind = kinds[k], at = preview ? {won: 0, top3: 1, rest: Math.max(3, mineAt)}[kind] : mineAt;
     const pic = r => picHTML(r.st, profiles[r.id], r.id === top[0].id ? "champ fr-" + (r.st.frame || "ink") : "");
-    const podium = `<div class="mpod">${[top[1], top[0], top[2]].filter(Boolean).map(r => `<div class="mpodc${r.id === top[0].id ? " first" : ""}${r.id === pid ? " me" : ""}">${pic(r)}<b>${r.id === pid ? "You" : esc(profiles[r.id].name)}</b><span class="small muted">${ORD(top.indexOf(r) + 1)} · ${r.last}</span></div>`).join("")}</div>`;
+    /* the top 3 hung on a lit wall: each drops in on its hook, 3rd then 2nd then the winner, with a rosette and a museum label */
+    const podium = `<div class="mpod">${[top[1], top[0], top[2]].filter(Boolean).map(r => { const n = top.indexOf(r) + 1; return `<div class="mpodc p${n}${r.id === pid ? " me" : ""}" style="--d:${[0, .55, .3, .05][n]}s"><span class="mhang">${pic(r)}<i class="mros r${n}">${n}</i></span><span class="mlab"><b class="serif">${ORD(n)}</b><span>${r.id === pid ? "You" : esc(profiles[r.id].name)}</span><small>${r.last} points</small></span></div>`; }).join("")}</div>`;
     const head = (t, x) => `<div class="mhead"><span class="eyebrow">${x}</span><h1>${t}</h1></div>`;
     let body;
-    if (kind === "won") body = `${head(`You <span class="serif">won</span> the week`, "Last week's wall")}
-      <div class="mbig">${picHTML(state, profiles[pid], "big champ fr-" + (state.frame || "ink"))}</div>
-      <p class="muted center">${preview ? top[0].last : mine.last} points, first of ${all.length}. Your picture wears a frame on the wall until someone else wins a week.</p>
+    if (kind === "won") body = `${head(`You <span class="serif">won</span> the week`, "Last week's wall")}${podium}
+      <p class="muted center">First of ${all.length}. Your picture wears a frame on the wall until someone else wins a week.</p>
       <div class="dock stack"><button class="btn" id="m1">Choose your frame</button><button class="btn ghost" id="m2">Choose a new picture</button><button class="btn link center" id="mx">Later</button></div>`;
     else if (kind === "top3") body = `${head(`You came <span class="serif">${PL[at]}</span>`, "Last week's wall")}${podium}
       <p class="muted center">The top 3 can put up a new picture. Yours to change this week.</p>
@@ -1513,7 +1513,7 @@ async function mondayScreen(preview){
       ${mine && mine.last ? `<p class="small muted center">Last week you were ${ORD(at + 1)} with ${mine.last} points.</p>` : ""}
       <div class="dock stack"><button class="btn" id="m3">Play today's round</button><button class="btn link center" id="mx">See the wall</button></div>`;
     inRound(true); scrollTo(0, 0);
-    view.innerHTML = `<div class="monday">${preview ? `<div class="qhead"><span class="eyebrow">Preview ${k + 1} of ${kinds.length}</span><button class="btn link" id="mclose">Close</button></div>` : ""}${body}</div>`;
+    view.innerHTML = `<div class="monday ${kind}">${preview ? `<div class="qhead"><span class="eyebrow">Preview ${k + 1} of ${kinds.length}</span><button class="btn link" id="mclose">Close</button></div>` : ""}${body}</div>`;
     const done = () => { if (preview && ++k < kinds.length) return draw(); inRound(false); go(preview ? "me" : "today"); };
     if ($("#mclose")) $("#mclose").onclick = () => { inRound(false); go("me"); };
     if ($("#mx")) $("#mx").onclick = () => { if (!preview && kind === "rest") { inRound(false); return go("me"); } done(); };
