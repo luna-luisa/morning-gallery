@@ -69,7 +69,7 @@
   "card-players": 0.82,
   "sainte-victoire": 0.66,
   "grande-jatte": 0.666,
-  "asnieres": 0.664,
+  "asnieres": 0.663,
   "gauguin-where": 0.368,
   "moulin-rouge": 0.875,
   "great-wave": 0.672,
@@ -304,6 +304,8 @@
   "onchi-still-life": 0.926,
   "onchi-lyric-12": 1.467,
   "onchi-lyric-23": 1.485,
-  "onchi-mother-child": 1.16
+  "onchi-mother-child": 1.16,
+  "gallagher-bird-in-hand": 0.773,
+  "achiampong-relic-traveller": 1.333
  }
 }

@@ -4496,7 +4496,13 @@
    "page": "https://collection.sciencemuseumgroup.org.uk/objects/co8864041/relic-travellers-alliance-assembly-standing-downward-stare-mk-001",
    "hw": 1.4,
    "hook": "A flight suit and high-altitude helmet for the Relic Traveller, a Pan-African explorer from a science-fiction future.",
-   "why": "A space-age suit with a Pan-African flag patch: a future imagined after colonialism, worn by a traveller who collects lost stories."
+   "why": "A space-age suit with a Pan-African flag patch: a future imagined after colonialism, worn by a traveller who collects lost stories.",
+   "crop": [
+    0.071,
+    0.051,
+    0.895,
+    0.991
+   ]
   }
  ]
 }
