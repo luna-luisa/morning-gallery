@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 20:21"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 20:23"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -10,6 +10,8 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const view = $("#view");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* the Wall's week runs on one clock for everyone, London's (players are all over the world); days (coffee round, streaks) stay on each phone's own clock */
+const londonDay = () => { try { const p = new Intl.DateTimeFormat("en-GB", {timeZone: "Europe/London", year: "numeric", month: "numeric", day: "numeric"}).formatToParts(new Date()), g = t => +p.find(x => x.type === t).value; return new Date(g("year"), g("month") - 1, g("day")); } catch(e){ return new Date(); } };
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 const DAY = 86400000;
 const COLORS = ["#1f3fd1","#f19cb8","#e8452c","#f2b53a","#1e7a5a","#7a4fd6","#0f8a8a","#1a1a1a"];
@@ -562,7 +564,7 @@ function addPts(n){
   if (p.k !== k){ if (p.k){ state.ptsPrev = {k: p.k, n: p.n || 0}; (state.ptsHist = state.ptsHist || []).push({k: p.k, n: p.n || 0}); } /* ptsHist: every finished week, kept for a future all-time table or past winners */ state.pts = {k, n: 0}; }
   state.pts.n += n; state.ptsAll = (state.ptsAll || 0) + n;
 }
-const lastWeekKey = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 7); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const lastWeekKey = () => { const d = londonDay(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 7); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 const weekPts = st => st && st.ptsS === SEASON && st.pts && st.pts.k === weekKey() ? st.pts.n : 0;
 const lastPts = st => !st || st.ptsS !== SEASON ? 0 : st.pts && st.pts.k === lastWeekKey() ? st.pts.n : st.ptsPrev && st.ptsPrev.k === lastWeekKey() ? st.ptsPrev.n : 0;
 function playTopic(tid){ if (T(tid).intro) startTopic(tid); else showIntro(tid, () => startTopic(tid), "Start the questions"); }
@@ -1305,7 +1307,7 @@ const fold = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ
 /* the Wall tab (Luna's profile first): this week's wall only; everything about you is in the sheet behind your picture, top right */
 function renderMeNew(focus){
   const p = profiles[pid];
-  view.innerHTML = `<div class="mesec wall" id="board"><span class="eyebrow">This week's wall · ${["last day", "6 days left", "5 days left", "4 days left", "3 days left", "2 days left", "1 day left"][new Date().getDay()]}</span><div class="small muted">Hanging the pictures…</div></div>`;
+  view.innerHTML = `<div class="mesec wall" id="board"><span class="eyebrow">This week's wall · ${["last day", "6 days left", "5 days left", "4 days left", "3 days left", "2 days left", "1 day left"][londonDay().getDay()]}</span><div class="small muted">Hanging the pictures…</div></div>`;
   leaderboard();
   if (focus === "feedback") openProfile("feedback");
 }
@@ -1744,7 +1746,7 @@ function swipeIntro(done){
 }
 /* three rounds of 15 a week, so it stays a treat; the week starts on Monday */
 const SW_ROUND = 15, SW_WEEKLY = 3;
-const weekKey = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const weekKey = () => { const d = londonDay(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 const swRoundsLeft = () => { const w = state.swWeek || {}; return Math.max(0, SW_WEEKLY - (w.k === weekKey() ? w.n : 0)); };
 const swUseRound = () => { const k = weekKey(), w = state.swWeek && state.swWeek.k === k ? state.swWeek : {k, n: 0}; w.n++; state.swWeek = w; addPts(PTS.swipe); };
 /* picks: artists you chose to learn more about. One already in the app is ready at once; a new one waits for the Sunday task */
