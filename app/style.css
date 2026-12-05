@@ -1135,3 +1135,15 @@ nav.tabs button.dot{position:relative}nav.tabs button.dot::after{content:"";posi
 .tixs i.on .tp{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:1.6 1.6}
 .tix{margin-top:-7px;padding-top:0}
 .tixs.big .tb,.tixs.big i.on .tb{stroke-width:1}.tixs.big i.on .tp{stroke-width:.9}
+/* taller tickets, same width */
+.tixs svg{width:30px;height:23px}.tixs.big svg{width:72px;height:55px}.tix{margin-top:-9px}
+/* tab dot without moving the tab */
+nav.tabs button.haswait{position:relative}nav.tabs button.haswait::after{content:"";position:absolute;top:10px;right:calc(50% - 32px);width:8px;height:8px;border-radius:50%;background:var(--pink)}
+nav.tabs button.dot::after{display:none}
+/* the waiting prize: one quiet line */
+.wprize{flex-direction:row;align-items:center;gap:14px;background:var(--paper,#fbfaf7);border-radius:12px;padding:14px 12px 14px 16px;box-shadow:0 4px 14px rgba(40,30,15,.07)}
+.wpst{flex:none;background:var(--klein);color:#fff;font-weight:800;font-size:13px;letter-spacing:.04em;padding:5px 9px;border-radius:6px;transform:rotate(-4deg)}
+.wpst.p2{background:var(--pink);color:#1a1a1a}.wpst.p3{background:var(--ink)}
+.wptxt{flex:1;font-size:15px;line-height:1.45}.wptxt small{display:block;font-size:12px;margin-bottom:2px}
+.lnk{border:0;background:none;padding:0;font:inherit;color:var(--klein);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wpx{flex:none;align-self:flex-start;border:0;background:none;padding:4px;cursor:pointer;color:var(--muted)}.wpx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}

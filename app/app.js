@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 21:00"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 21:06"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -559,10 +559,10 @@ const TIX = 3;
 const tixLeft = () => { const t = state && state.tix; return t && t.d === today() ? Math.max(0, TIX - t.used) : TIX; };
 function useTix(){ if (!state.tix || state.tix.d !== today()) state.tix = {d: today(), used: 0}; if (state.tix.used >= TIX) return false; state.tix.used++; return true; }
 /* a ticket: outlined, with notches at the sides and a perforation; a used one fades to a dashed outline */
-const TIXSVG = `<svg viewBox="0 0 34 20" aria-hidden="true"><path class="tb" d="M3 1.5h28A1.5 1.5 0 0 1 32.5 3v4.1a2.9 2.9 0 0 0 0 5.8V17a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 17v-4.1a2.9 2.9 0 0 0 0-5.8V3A1.5 1.5 0 0 1 3 1.5z"/><path class="tp" d="M24 4.5v11"/></svg>`;
+const TIXSVG = `<svg viewBox="0 0 34 26" aria-hidden="true"><path class="tb" d="M3 1.5h28A1.5 1.5 0 0 1 32.5 3v7a3 3 0 0 0 0 6v7a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 23v-7a3 3 0 0 0 0-6V3A1.5 1.5 0 0 1 3 1.5z"/><path class="tp" d="M24 5v16"/></svg>`;
 const tixDots = (n, cls = "") => `<span class="tixs ${cls}">${[0, 1, 2].map(i => `<i class="${i < n ? "on" : ""}">${TIXSVG}</i>`).join("")}</span>`;
 /* a dot on the Wall tab while a prize from last week is waiting */
-function prizeDot(){ const b = document.querySelector('nav.tabs [data-tab="me"]'); if (!b || !state) return; const waiting = !!PRIZEPREV || (isAdmin() && state.prizeWeek === weekKey() && state.picWeek !== weekKey() && state.frameWeek !== weekKey()); b.classList.toggle("dot", waiting); }
+function prizeDot(){ const b = document.querySelector('nav.tabs [data-tab="me"]'); if (!b || !state) return; const waiting = !!PRIZEPREV || (isAdmin() && state.prizeWeek === weekKey() && state.picWeek !== weekKey() && state.frameWeek !== weekKey()); b.classList.toggle("haswait", waiting); }
 function drawTix(){
   let b = $("#tix");
   if (!b){ b = document.createElement("button"); b.id = "tix"; b.className = "tix"; b.onclick = () => tixInfo(); $(".top").appendChild(b); }
@@ -1502,7 +1502,11 @@ async function leaderboard(attempt = 0){
     <h2 class="wplace">${mine && mine.n ? `You're ${tied ? "joint " : ""}<span class="serif">${PLACES[myRank - 1] || "#" + myRank}</span>` : `Play a round to get <span class="serif">on the wall</span>`}</h2>
     <div class="wme">${mypic ? picHTML(state, profiles[pid], "big" + frameOf({id: pid, st: state})) : `<button class="wpic empty big" id="firstpic" aria-label="Choose your picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`}
       <div class="wmeinfo">${mypic ? `<span class="wrank">${mine && mine.n ? `${myRank}<sup>${["st", "nd", "rd"][myRank - 1] || "th"}</sup>` : "–"}<small>of ${rows.length} on the wall</small></span>` : `<span class="small"><b>Choose your picture.</b> <span class="muted">Swipe a free round and pick a work you love. It stands for you on the wall.</span></span>`}<span class="wpts">${mine ? mine.n : 0} <small>points this week</small></span></div></div>
-    ${PRIZEPREV || (isAdmin() && state.prizeWeek === weekKey() && (isChamp(pid) || canChange)) ? `<div class="wprize">${PRIZEPREV ? `<span class="small muted">Preview: what you'd see after tapping "Later"</span>` : ""}<span class="eyebrow">${(PRIZEPREV || (isChamp(pid) ? "won" : "top3")) === "won" ? "You won last week" : "You were in last week's top 3"}</span>${(() => { const won = PRIZEPREV ? PRIZEPREV === "won" : isChamp(pid), pic = PRIZEPREV || canChange; return `<div class="stack">${won ? `<button class="btn" id="pfr">Choose your frame</button>` : ""}${pic ? `<button class="btn ${won ? "ghost" : ""}" id="ppic">Choose a new picture</button>` : ""}</div><button class="btn link" id="pkeep">${won ? "Keep it as it is" : "Keep my picture"}</button>`; })()}</div>` : ""}
+    ${PRIZEPREV || (isAdmin() && state.prizeWeek === weekKey() && (isChamp(pid) || canChange)) ? (() => {
+      const won = PRIZEPREV ? PRIZEPREV === "won" : isChamp(pid), meLast = lastTop.find(r => r.id === pid), place = PRIZEPREV ? (won ? 1 : 2) : meLast ? rankIn(lastTop, "last", meLast) : 1, pic = !!(PRIZEPREV || canChange);
+      const ord = place + (["st", "nd", "rd"][place - 1] || "th");
+      return `<div class="wprize"><span class="wpst p${place}">${ord}</span><span class="wptxt">${PRIZEPREV ? `<small class="muted">Preview</small>` : ""}<b>You ${won ? "won" : "came " + ord} last week.</b> ${won ? `<button class="lnk" id="pfr">Choose a frame</button>${pic ? ` or <button class="lnk" id="ppic">a new picture</button>` : ""}.` : `<button class="lnk" id="ppic">Choose a new picture</button>.`}</span><button class="wpx" id="pkeep" aria-label="${won ? "Keep it as it is" : "Keep my picture"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+    })() : ""}
     ${above && above.n > mine.n ? `<div class="wgap"><b>${above.n - mine.n + 1} points to pass ${esc(profiles[above.id].name)}.</b> A coffee round is 10, a fixed mistake 5.</div>`
       : mine && mine.n ? `<div class="wgap"><b>You're ${tied ? "joint " : ""}top of the wall.</b> Keep it up until Sunday.</div>`
       : `<div class="wgap"><b>Everyone's on 0 so far.</b> One coffee round (10 points) puts you at the top.</div>`}
