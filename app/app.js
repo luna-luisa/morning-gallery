@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 21:15"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 21:30"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -787,7 +787,7 @@ async function next(delta){
 /* ---------------- rendering ---------------- */
 /* the tidier look (Nov 2026): Luna's profile first */
 const NEW = () => !!pid; // the new look, Swipe and the Wall: everyone since 24 Nov 2026
-function setTab(t){ $$("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t)); document.body.dataset.tab = t; document.body.classList.toggle("newlook", !!NEW()); }
+function setTab(t){ setTimeout(() => { try { drawTix(); } catch(e){} }, 0); $$("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t)); document.body.dataset.tab = t; document.body.classList.toggle("newlook", !!NEW()); }
 $$("nav.tabs button").forEach(b => b.onclick = () => { S = null; go(b.dataset.tab); });
 function go(t, a){ inRound(false); setTab(t === "topic" ? "topics" : t); scrollTo(0, 0); view.ontouchstart = view.ontouchend = null; ({today:renderToday, topics:renderTopics, me:renderMe, topic:renderTopic})[t](a); }
 function figure(w, cls = ""){ const u = /thumb/.test(cls) ? tsrc(w && w.img) : w && w.img; return w ? `<figure class="spot ${cls}" data-src="${esc(w.img)}"><img src="${esc(u)}" decoding="async" alt="${w.photo ? esc(w.title) : "The artwork for this question"}" referrerpolicy="no-referrer" onerror="const f=this.closest('figure');if(this.src!==f.dataset.src){this.src=f.dataset.src}else{f.classList.add('gone')}"></figure>` : ""; }
@@ -2157,7 +2157,7 @@ async function use(id){
   if (profiles[id] && profiles[id].admin && state.swRefill !== "2026-11-24"){ delete state.swWeek; state.swRefill = "2026-11-24"; save(); }
   if (profiles[id] && profiles[id].admin && state.launch !== "2026-11-24"){ ["pic", "frame", "picAt", "picWeek", "pts", "ptsPrev", "ptsAll", "ptsS"].forEach(k => delete state[k]); state.launch = "2026-11-24"; save(); }
   const p = profiles[id];
-  setWho(); warmWall(); if (state.pic && !DISC) loadDisc().then(() => { if (pid === id) setWho(); }); // a Swipe picture needs the deck before it can show
+  setWho(); warmWall(); try { drawTix(); } catch(e){} if (state.pic && !DISC) loadDisc().then(() => { if (pid === id) setWho(); }); // a Swipe picture needs the deck before it can show
   $("#who").classList.remove("hidden"); $("#tabs").classList.remove("hidden");
   /* a new week: the Monday screen comes first, before Today, so nothing flashes up behind it */
   if (!state.weekSeen){ state.weekSeen = weekKey(); save(); }
