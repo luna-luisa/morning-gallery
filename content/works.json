@@ -4469,6 +4469,34 @@
     0.925,
     0.962
    ]
+  },
+  {
+   "id": "gallagher-bird-in-hand",
+   "topic": "afrofuturism",
+   "artist": "Ellen Gallagher",
+   "title": "Bird in Hand",
+   "year": 2006,
+   "place": "Tate, London",
+   "img": "https://media.tate.org.uk/art/images/work/T/T12/T12450_7.jpg",
+   "credit": "Tate",
+   "page": "https://www.tate.org.uk/art/artworks/gallagher-bird-in-hand-t12450",
+   "hw": 1.29,
+   "hook": "A one-legged sea captain built from paper, salt and gold leaf: Gallagher imagines a Black Atlantis on the ocean floor.",
+   "why": "A figure from an imagined underwater world, made of layered paper and gold: myth and the history of the Atlantic turned into a new future."
+  },
+  {
+   "id": "achiampong-relic-traveller",
+   "topic": "afrofuturism",
+   "artist": "Larry Achiampong",
+   "title": "Relic Travellers' Alliance: Assembly (Standing, Downward Stare) MK 001",
+   "year": 2022,
+   "place": "Science Museum Group, UK",
+   "img": "https://coimages.sciencemuseumgroup.org.uk/759/269/large_2026_0036__0001_.jpg",
+   "credit": "Science Museum Group (CC BY-NC-SA 4.0)",
+   "page": "https://collection.sciencemuseumgroup.org.uk/objects/co8864041/relic-travellers-alliance-assembly-standing-downward-stare-mk-001",
+   "hw": 1.4,
+   "hook": "A flight suit and high-altitude helmet for the Relic Traveller, a Pan-African explorer from a science-fiction future.",
+   "why": "A space-age suit with a Pan-African flag patch: a future imagined after colonialism, worn by a traveller who collects lost stories."
   }
  ]
 }

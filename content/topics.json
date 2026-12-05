@@ -5174,6 +5174,45 @@
      ],
      "explain": "Mutu's four bronzes filled the empty niches in 2019.",
      "art": "mutu-seated-iii"
+    },
+    {
+     "id": "afrofuturism-5",
+     "level": 1,
+     "q": "Ellen Gallagher's Bird in Hand imagines a mythical Black Atlantis. Where is it?",
+     "options": [
+      "At the bottom of the ocean",
+      "On the moon",
+      "In a desert city",
+      "In a rainforest"
+     ],
+     "explain": "Human and sea life meet on the ocean floor, in layers of paper, salt and gold leaf.",
+     "reveal": "gallagher-bird-in-hand"
+    },
+    {
+     "id": "afrofuturism-6",
+     "level": 2,
+     "q": "What does Larry Achiampong's Relic Traveller wear?",
+     "options": [
+      "A flight suit and high-altitude helmet",
+      "A medieval suit of armour",
+      "A pinstripe business suit",
+      "A deep-sea diving suit"
+     ],
+     "explain": "A space-age outfit for a Pan-African explorer from a science-fiction future.",
+     "reveal": "achiampong-relic-traveller"
+    },
+    {
+     "id": "afrofuturism-7",
+     "level": 2,
+     "q": "Larry Achiampong's Pan African flags have 54 stars. What do they stand for?",
+     "options": [
+      "The countries of Africa",
+      "Years since independence",
+      "Members of his family",
+      "Stars he can see from London"
+     ],
+     "explain": "One star for each African country, for the imagined Relic Travellers' Alliance.",
+     "reveal": "none"
     }
    ]
   },

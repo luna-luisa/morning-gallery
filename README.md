@@ -106,4 +106,4 @@ The nightly picture check (tools/trim_deck.py) finds paper margins, mounts and p
 - Wrong answers must be clearly wrong. A work that looks like another movement without belonging to it gets `"looksLike": ["<topic id>"]` in works.json (Bacon's Three Studies: Surrealism), and is then never used as a wrong answer for that topic.
 - Order questions only use movements that started at least 20 years apart (`orderFair` in app.js).
 - Quick fire: no two questions of the same kind on one topic in a round, never the same topic twice running, and about a third from today's topic.
-- To do (Sunday weekly task, when there is room): Afrofuturism leans almost entirely on Wangechi Mutu, so its quiz feels the same as hers. Add works by other Afrofuturist artists (for example Kerry James Marshall, Ellen Gallagher, Jean-Michel Basquiat) and one or two questions that aren't about Mutu.
+- Afrofuturism (5 Dec 2026): now has its own works by Ellen Gallagher and Larry Achiampong, plus three questions about them. When adding more, prefer artists other than Wangechi Mutu.
