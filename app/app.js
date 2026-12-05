@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 21:06"; // shown as a small footnote on the Me page
+const BUILD_AT = "5 Dec, 21:08"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -1467,7 +1467,7 @@ let WALLT = null;
 /* load everyone's Wall picture in the background so it is already on the phone when the Wall opens */
 async function preloadWallPics(){ await loadDisc(); wallIds().forEach(id => { const st = id === pid ? state : WALLC[id], w = st && picOf(st); if (w) loadSm(w.img); }); }
 function warmWall(){ if (!pid || WALLT) return; refreshWall().then(preloadWallPics); WALLT = setInterval(async () => { if (document.hidden || !pid) return; const ch = await refreshWall(); if (ch) preloadWallPics(); if (ch && $("#board")) leaderboard(99); }, 20000); }
-let WALLOPEN = false, PRIZEPREV = null;
+let WALLOPEN = false, PRIZEPREV = null, PRIZELINKS = null;
 async function leaderboard(attempt = 0){
   const ids = wallIds();
   await loadDisc();
@@ -1501,7 +1501,7 @@ async function leaderboard(attempt = 0){
   el.insertAdjacentHTML("beforeend", `
     <h2 class="wplace">${mine && mine.n ? `You're ${tied ? "joint " : ""}<span class="serif">${PLACES[myRank - 1] || "#" + myRank}</span>` : `Play a round to get <span class="serif">on the wall</span>`}</h2>
     <div class="wme">${mypic ? picHTML(state, profiles[pid], "big" + frameOf({id: pid, st: state})) : `<button class="wpic empty big" id="firstpic" aria-label="Choose your picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`}
-      <div class="wmeinfo">${mypic ? `<span class="wrank">${mine && mine.n ? `${myRank}<sup>${["st", "nd", "rd"][myRank - 1] || "th"}</sup>` : "–"}<small>of ${rows.length} on the wall</small></span>` : `<span class="small"><b>Choose your picture.</b> <span class="muted">Swipe a free round and pick a work you love. It stands for you on the wall.</span></span>`}<span class="wpts">${mine ? mine.n : 0} <small>points this week</small></span></div></div>
+      <div class="wmeinfo">${mypic ? `<span class="wrank">${mine && mine.n ? `${myRank}<sup>${["st", "nd", "rd"][myRank - 1] || "th"}</sup>` : "–"}<small>of ${rows.length} on the wall</small></span>` : `<span class="small"><b>Choose your picture.</b> <span class="muted">Swipe a free round and pick a work you love. It stands for you on the wall.</span></span>`}<span class="wpts">${mine ? mine.n : 0} <small>points this week</small></span>${isAdmin() && mypic && (canChange || isChamp(pid) || PRIZELINKS) ? `<span class="wmelinks">${canChange || PRIZELINKS ? `<button class="lnk" id="mepic">New picture</button>` : ""}${isChamp(pid) || PRIZELINKS === "won" ? `<button class="lnk" id="mefr">Frame</button>` : ""}</span>` : ""}</div></div>
     ${PRIZEPREV || (isAdmin() && state.prizeWeek === weekKey() && (isChamp(pid) || canChange)) ? (() => {
       const won = PRIZEPREV ? PRIZEPREV === "won" : isChamp(pid), meLast = lastTop.find(r => r.id === pid), place = PRIZEPREV ? (won ? 1 : 2) : meLast ? rankIn(lastTop, "last", meLast) : 1, pic = !!(PRIZEPREV || canChange);
       const ord = place + (["st", "nd", "rd"][place - 1] || "th");
@@ -1512,16 +1512,18 @@ async function leaderboard(attempt = 0){
       : `<div class="wgap"><b>Everyone's on 0 so far.</b> One coffee round (10 points) puts you at the top.</div>`}
     <div class="wrows">${rows.map((r, i) => !isAdmin() || r.n > 0 || r.id === pid || WALLOPEN ? rowHTML(r, i) : "").join("")}${isAdmin() && !WALLOPEN && quiet.length ? `<button class="wquiet" id="wquiet"><span class="wqdots">${quiet.slice(0, 5).map(r => picHTML(r.st, profiles[r.id], "mini")).join("")}</span><span class="wqtext">${quiet.length} ${quiet.length === 1 ? "hasn't" : "haven't"} played yet this week</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}</div>
     <p class="small muted">The top 3 each week can choose a new picture. Last week's winner wears a frame until someone else wins it.${mypic && !canChange ? ` Get ${more} more points to change your picture.` : ""}</p>
-    ${!mypic ? `<button class="btn" id="choosepic">Choose your picture</button>` : `<div class="row two">${canChange ? `<button class="btn ghost" id="choosepic">New picture</button>` : ""}${isChamp(pid) ? `<button class="btn ghost" id="frame">Your frame</button>` : ""}</div>`}
+    ${!mypic ? `<button class="btn" id="choosepic">Choose your picture</button>` : (isAdmin() ? "" : `<div class="row two">${canChange ? `<button class="btn ghost" id="choosepic">New picture</button>` : ""}${isChamp(pid) ? `<button class="btn ghost" id="frame">Your frame</button>` : ""}</div>`)}
     ${isAdmin() ? `<button class="btn link center" id="monprev">Preview the Monday screens</button>` : ""}`);
   const choose = () => mypic ? choosePicture(wonTop3) : startStarter();
   if ($("#choosepic")) $("#choosepic").onclick = choose;
   if ($("#firstpic")) $("#firstpic").onclick = choose;
   if ($("#frame")) $("#frame").onclick = chooseFrame;
-  const endPrev = () => { PRIZEPREV = null; prizeDot(); leaderboard(99); };
+  const endPrev = () => { PRIZELINKS = PRIZEPREV; PRIZEPREV = null; prizeDot(); leaderboard(99); setTimeout(() => { const l = $(".wmelinks"); if (l){ l.classList.add("flash"); l.scrollIntoView({block: "center", behavior: "smooth"}); } }, 120); };
   if ($("#pfr")) $("#pfr").onclick = () => { if (PRIZEPREV) return endPrev(); state.frameWeek = weekKey(); save(); chooseFrame(); };
   if ($("#ppic")) $("#ppic").onclick = () => PRIZEPREV ? endPrev() : choosePicture(true);
-  if ($("#pkeep")) $("#pkeep").onclick = () => { if (PRIZEPREV) return endPrev(); state.prizeWeek = null; save(); prizeDot(); leaderboard(99); };
+  if ($("#pkeep")) $("#pkeep").onclick = () => { if (PRIZEPREV) return endPrev(); state.prizeWeek = null; save(); prizeDot(); leaderboard(99); setTimeout(() => { const l = $(".wmelinks"); if (l) l.classList.add("flash"); }, 120); };
+  if ($("#mepic")) $("#mepic").onclick = () => { if (PRIZELINKS){ PRIZELINKS = null; return leaderboard(99); } choosePicture(wonTop3); };
+  if ($("#mefr")) $("#mefr").onclick = () => { if (PRIZELINKS){ PRIZELINKS = null; return leaderboard(99); } chooseFrame(); };
   if ($("#wquiet")) $("#wquiet").onclick = () => { WALLOPEN = true; leaderboard(99); };
   if ($("#monprev")) $("#monprev").onclick = () => mondayScreen(true);
   wireHold(el);
