@@ -1,6 +1,6 @@
 {
  "week": "w/c 30 Nov 2026",
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "featuredTopics": [
   "guggenheim",
   "art-fairs",
@@ -9,6 +9,78 @@
   "marina-abramovic"
  ],
  "items": [
+  {
+   "id": "2026-12-suzuki-mca-chicago",
+   "date": "2026-12-03",
+   "topic": "abexp",
+   "level": 2,
+   "headline": "Sarah Suzuki to run Chicago’s contemporary art museum",
+   "summary": "Sarah Suzuki, at the Museum of Modern Art in New York since 1998, will lead the Museum of Contemporary Art Chicago from 16 February 2027.",
+   "question": "Sarah Suzuki is leaving which New York museum to run one in Chicago?",
+   "options": [
+    "Museum of Modern Art, New York",
+    "Guggenheim Museum, New York",
+    "Whitney Museum of American Art, New York",
+    "Metropolitan Museum of Art, New York"
+   ],
+   "answer": 0,
+   "explain": "Suzuki joined the Museum of Modern Art as a research assistant in 1998 and has been its associate director since 2021.",
+   "notes": {
+    "Guggenheim Museum, New York": "The Guggenheim is Frank Lloyd Wright’s spiral building on Fifth Avenue.",
+    "Whitney Museum of American Art, New York": "The Whitney focuses on American art.",
+    "Metropolitan Museum of Art, New York": "The Met is New York’s vast museum of art from every era, on Fifth Avenue."
+   },
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/MCA_Chicago_060930.jpg/960px-MCA_Chicago_060930.jpg",
+    "photo": true,
+    "title": "Museum of Contemporary Art Chicago"
+   }
+  },
+  {
+   "id": "2026-12-brackett-nmaahc",
+   "date": "2026-12-03",
+   "topic": "black-figuration",
+   "level": 2,
+   "headline": "Shanita Brackett to lead the African American museum",
+   "summary": "Shanita Brackett, acting director since 2025, becomes director of the Smithsonian’s National Museum of African American History and Culture on 14 December.",
+   "question": "The Smithsonian’s African American history museum is in which city?",
+   "options": [
+    "Washington, DC",
+    "New York",
+    "Philadelphia",
+    "Atlanta"
+   ],
+   "answer": 0,
+   "explain": "The museum opened on the National Mall in Washington, DC, in 2016.",
+   "source": "https://hyperallergic.com/smithsonian-names-shanita-brackett-as-director-of-african-american-museum/",
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/National_Museum_of_African_American_History_and_Culture_in_February_2020.jpg/960px-National_Museum_of_African_American_History_and_Culture_in_February_2020.jpg",
+    "photo": true,
+    "title": "National Museum of African American History and Culture, Washington, DC"
+   }
+  },
+  {
+   "id": "2026-12-ron-nagle",
+   "date": "2026-12-03",
+   "topic": "popart",
+   "level": 2,
+   "headline": "Ron Nagle, maker of tiny bright sculptures, dies at 87",
+   "summary": "The death of the San Francisco sculptor Ron Nagle, known for palm-sized pieces in surreal colours, was announced on 3 December.",
+   "question": "Ron Nagle’s small, brightly coloured sculptures were mostly made of what?",
+   "options": [
+    "Glazed clay",
+    "Bronze",
+    "Marble",
+    "Glass"
+   ],
+   "answer": 0,
+   "explain": "Nagle made palm-sized ceramics, shaping clay and glazing it in bold, surreal colours.",
+   "notes": {
+    "Bronze": "Bronze is cast metal, used by sculptors such as Rodin.",
+    "Marble": "Marble is carved stone, used by Michelangelo for his David.",
+    "Glass": "Glass is the material of artists such as Dale Chihuly."
+   }
+  },
   {
    "id": "2026-12-turner-prize-date",
    "date": "2026-12-03",
@@ -217,83 +289,6 @@
     "Gothic": "Gothic art flourished in medieval Europe, centuries before this tureen.",
     "Art Deco": "Art Deco is the sleek, geometric style of the 1920s and 1930s.",
     "Art Nouveau": "Art Nouveau, with its flowing plant-like lines, dates from around 1900."
-   }
-  },
-  {
-   "id": "2026-11-heard-museum-gift",
-   "date": "2026-11-30",
-   "topic": "national-gallery",
-   "level": 2,
-   "headline": "MacKenzie Scott gives $20m to Phoenix’s Heard Museum",
-   "summary": "The unrestricted gift is the largest in the history of the Heard Museum in Phoenix, Arizona, which was founded in 1929.",
-   "question": "The Heard Museum in Phoenix is best known for which art?",
-   "options": [
-    "Native American art",
-    "Ancient Egyptian art",
-    "Japanese woodblock prints",
-    "French Impressionism"
-   ],
-   "answer": 0,
-   "explain": "The Heard is devoted to the art and cultures of American Indian peoples, especially those of the Southwest.",
-   "source": "https://hyperallergic.com/mackenzie-scott-gifts-20m-to-heard-museum-in-phoenix/",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/HeardMuseum_May2013.jpg/960px-HeardMuseum_May2013.jpg",
-    "photo": true,
-    "title": "The Heard Museum in Phoenix"
-   }
-  },
-  {
-   "id": "2026-11-oursler-space",
-   "date": "2026-11-30",
-   "topic": "video-art",
-   "level": 3,
-   "headline": "Tony Oursler artwork flies to the space station",
-   "summary": "A small embroidered patch by the American artist Tony Oursler launched on 29 November on a cargo spacecraft bound for the International Space Station.",
-   "question": "Tony Oursler, whose patch just flew to space, is best known for what?",
-   "options": [
-    "Videos projected onto sculptures",
-    "Giant spider sculptures",
-    "Polka-dot rooms",
-    "Wrapping buildings in fabric"
-   ],
-   "answer": 0,
-   "explain": "Since the 1990s Oursler has projected filmed faces onto dolls, so the figures seem to talk.",
-   "notes": {
-    "Giant spider sculptures": "Louise Bourgeois made the giant spider sculptures, such as Maman.",
-    "Polka-dot rooms": "Yayoi Kusama is the artist famous for polka-dot rooms.",
-    "Wrapping buildings in fabric": "Christo and Jeanne-Claude wrapped buildings, including the Reichstag in Berlin in 1995."
-   }
-  },
-  {
-   "id": "2026-11-vermeer-doubts",
-   "date": "2026-11-28",
-   "topic": "baroque",
-   "level": 3,
-   "headline": "Expert doubts two paintings long credited to Vermeer",
-   "summary": "A former head of collections at the National Gallery of Ireland in Dublin says The Love Letter in Amsterdam and The Glass of Wine in Berlin are not Vermeer’s.",
-   "question": "An expert doubts two paintings in Amsterdam and Berlin are by which Dutch painter?",
-   "options": [
-    "Johannes Vermeer",
-    "Rembrandt",
-    "Frans Hals",
-    "Jan Steen"
-   ],
-   "answer": 0,
-   "explain": "Johannes Vermeer of Delft left very few paintings: the Rijksmuseum’s 2023 show counted 37 as his.",
-   "notes": {
-    "Rembrandt": "Rembrandt worked in Amsterdam and is best known for his portraits and The Night Watch.",
-    "Frans Hals": "Frans Hals of Haarlem painted lively portraits with loose, quick brushwork.",
-    "Jan Steen": "Jan Steen is known for rowdy, comic scenes of family life."
-   },
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/The_Love_Letter_-_Johannes_Vermeer.png/1280px-The_Love_Letter_-_Johannes_Vermeer.png",
-    "artist": "Johannes Vermeer",
-    "title": "The Love Letter",
-    "year": 1669,
-    "approx": true,
-    "place": "Rijksmuseum, Amsterdam",
-    "credit": "Wikimedia Commons",
-    "page": "https://www.rijksmuseum.nl/en/collection/SK-A-1595"
    }
   }
  ]
