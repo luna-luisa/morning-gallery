@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "6 Dec, 09:31"; // shown as a small footnote on the Me page
+const BUILD_AT = "6 Dec, 10:20"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -44,8 +44,8 @@ async function getJSON(name){
   const r = await fetch("content/" + name + "?d=" + today()); return r.json();
 }
 async function loadContent(){
-  const [w, t, n, c, pl, wn, cm, ic] = await Promise.all([getJSON("works.json"), getJSON("topics.json"), getJSON("news.json").catch(() => null), getJSON("cleared.json").catch(() => null), getJSON("places.json").catch(() => null), getJSON("whatsnew.json").catch(() => null), getJSON("compare.json").catch(() => null), getJSON("imagecheck.json").catch(() => null)]);
-  WN = wn; CMP_ALL = (cm && cm.items) || []; PICS = ic || {broken: {}, hw: {}};
+  const [w, t, n, c, pl, wn, cm, ic, th] = await Promise.all([getJSON("works.json"), getJSON("topics.json"), getJSON("news.json").catch(() => null), getJSON("cleared.json").catch(() => null), getJSON("places.json").catch(() => null), getJSON("whatsnew.json").catch(() => null), getJSON("compare.json").catch(() => null), getJSON("imagecheck.json").catch(() => null), getJSON("thumbs.json").catch(() => null)]);
+  if (th && th.base && th.map) THUMBS = th; WN = wn; CMP_ALL = (cm && cm.items) || []; PICS = ic || {broken: {}, hw: {}};
   WORKS = w.works; TOPICS = t.topics; NEWS = n; CLEARED = (c && c.cleared) || {};
   VENUES = {}; Object.entries((pl && pl.places) || {}).forEach(([k, v]) => [k, ...(v.aliases || [])].forEach(a => VENUES[a.toLowerCase()] = Object.assign({name: k}, v)));
   ALL = {works: WORKS, topics: TOPICS};
@@ -608,8 +608,11 @@ function sm(u){
   if (/iiif\.micr\.io/.test(u)) return u.replace(/\/full\/\d+,\//, "/full/600,/");
   return u;
 }
-const tsrc = u => imgOK[sm(u)] === false ? u : sm(u); // small copy unless it failed to load
-const loadSm = async u => (await loadImg(sm(u))) || (sm(u) !== u && loadImg(u));
+/* our own small copies (Supabase "thumbs", made by the daily picture check) for pictures that must load fast; the museum's picture is the fallback */
+let THUMBS = {base: "", map: {}};
+const own = u => THUMBS.map[u] ? THUMBS.base + THUMBS.map[u] : "";
+const tsrc = u => { const o = own(u); if (o && imgOK[o] !== false) return o; return imgOK[sm(u)] === false ? u : sm(u); }; // small copy unless it failed to load
+const loadSm = async u => (own(u) && await loadImg(own(u))) || (await loadImg(sm(u))) || (sm(u) !== u && loadImg(u));
 /* every picture goes through one queue: a few at a time per museum (Wikimedia refuses bursts), up to three tries, and a picture that failed once is tried again later instead of being written off for the session */
 const PQ = {act: {}, q: []}, PCACHE = {}, LOADED = new Set();
 const hostOf = u => { try { return new URL(u, location.href).host; } catch(e){ return ""; } };
@@ -652,6 +655,7 @@ function hydrate(el){
   el.style.backgroundImage = ""; el.classList.add("pl");
   const holder = el.closest("[data-src]"), full = holder && holder.dataset.src;
   const tries = [u]; if (full && full !== u) tries.push(full);
+  if (u.startsWith(THUMBS.base || "-")){ const orig = Object.keys(THUMBS.map).find(k => THUMBS.base + THUMBS.map[k] === u); if (orig) tries.push(sm(orig), orig); } // our copy failed: the museum's own
   (el.dataset.alts || "").split("|").filter(Boolean).forEach(a => tries.push(sm(a)));
   const next = k => k >= tries.length ? Promise.resolve(null) : getPic(tries[k], {front: true}).then(ok => ok ? tries[k] : next(k + 1));
   next(0).then(src => { if (!el.isConnected) return; el.classList.remove("pl");

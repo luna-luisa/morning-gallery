@@ -29,6 +29,10 @@ jobs:
         run: if [ "$(date -u +%u)" = "1" ]; then python tools/build_discover.py; fi
       - name: Crop paper margins and mounts off new pictures (deck and app)
         run: python tools/trim_deck.py
+      - name: Small copies of the pictures that must load fast (Supabase storage)
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python tools/make_thumbs.py
       - name: Keep only the latest contact sheets, in the private sheets project
         if: ${{ env.SHEETS_TOKEN != '' }}
         env:
@@ -45,5 +49,5 @@ jobs:
         run: |
           git config user.name "Morning Gallery checks"
           git config user.email "checks@users.noreply.github.com"
-          git add content/imagecheck.json content/discover.json content/discover-archive.json content/trim.json content/works.json 2>/dev/null || git add content/imagecheck.json
+          git add content/imagecheck.json content/discover.json content/discover-archive.json content/trim.json content/works.json content/thumbs.json 2>/dev/null || git add content/imagecheck.json
           git diff --cached --quiet || (git commit -m "Picture check $(date -u +%F)" && git pull --rebase -q && git push -q)
