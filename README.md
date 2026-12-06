@@ -133,3 +133,6 @@ The nightly picture check (tools/trim_deck.py) finds paper margins, mounts and p
 - The Swipe deck is rebuilt every Monday, and players' chosen pictures and loved works pointed at deck works, so they vanished when a work left the deck (lu lost her Bronzino). Works that leave the deck now go into content/discover-archive.json (tools/build_discover.py does it each rebuild, and the archive was backfilled from the deck's git history). The app looks there too, and keeps a copy of the chosen picture in the player's own data (`picW`).
 - Changing your picture: only after a top-3 week (the "100 more points" rule is gone, Luna's call).
 - Tickets: coffee, topic, quick fire and Spot the difference rounds use one; Swipe rounds never do.
+
+## Showing an artist's range (6 Dec 2026)
+- The app remembers which works each player has seen in the last 14 days (`state.seenArt`). Picture questions, wrong options, answer pictures and question choice all prefer works not seen recently, so one famous work (Fountain) doesn't come back every time. This only helps where a topic has enough works: aim for at least 8 per movement (4+ artists) and 6 per artist topic.

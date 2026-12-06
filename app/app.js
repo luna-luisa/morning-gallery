@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "5 Dec, 21:40"; // shown as a small footnote on the Me page
+const BUILD_AT = "6 Dec, 09:31"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -201,11 +201,18 @@ function givesAway(x, w){
   return title.some(t => rw.has(t)) || artist.some(t => rw.has(t)) || x.options.some(o => o.toLowerCase().includes(w.title.toLowerCase()));
 }
 /* a question without its own picture: after answering, show a work that fits, labelled, never one tied to a wrong option */
+/* pictures you've seen in the last two weeks go to the back of the queue, so a topic shows its range (not Fountain every time) */
+const SEENDAYS = 14, dayNo = () => Math.floor(Date.now() / 864e5);
+const artSeen = id => { const d = state && state.seenArt && state.seenArt[id]; return d && dayNo() - d < SEENDAYS ? 1 : 0; };
+function markArt(ids){ if (!state) return; const m = state.seenArt = state.seenArt || {}, d = dayNo(); ids.filter(id => id && W[id]).forEach(id => m[id] = d); for (const k in m) if (d - m[k] >= SEENDAYS) delete m[k]; }
+const freshFirst = list => list.map((w, i) => [w, i]).sort((a, b) => artSeen(a[0].id) - artSeen(b[0].id) || a[1] - b[1]).map(x => x[0]);
+const qArts = q => [q.art, q.reveal].concat(q.images || [], (q.key || "").split(":")).filter(id => id && W[id]);
 function revealFor(tid, x){
   const right = words(x.options.slice(0, x.correct || 1).join(" ")), wrong = new Set(words(x.options.slice(x.correct || 1).join(" ")));
   const pool = ART.filter(w => w.topic === tid && w.img && !words(w.artist + " " + w.title).some(t => wrong.has(t)));
   const byRight = pool.filter(w => words(w.artist + " " + w.title).some(t => right.includes(t) && !STOP.has(t)));
-  return byRight.length ? byRight[hash(x.id || x.q) % byRight.length].id : null;
+  const fresh = byRight.filter(w => !artSeen(w.id)), pick = fresh.length ? fresh : byRight;
+  return pick.length ? pick[hash(x.id || x.q) % pick.length].id : null;
 }
 function mc(o){ const opts = shuffle(o.options); return Object.assign({}, o, {type:"mc", options:opts, answer:opts.indexOf(o.options[0])}); }
 const CONFUSE = [["romanticism","british18c"],["rococo","british18c"],["rococo","baroque"],["realism","impressionism"],["popart","modern-british"],["yba","modern-british"],["bloomsbury","modern-british"],["abstraction","cubism"],["abstraction","expressionism"],["expressionism","vienna-1900"],["surrealism","dada"],["renaissance","van-eyck"],["van-gogh","postimpressionism"],["van-gogh","expressionism"],["alfred-wallis","modern-british"],["impressionism","postimpressionism"],["impressionism","van-gogh"],["expressionism","postimpressionism"],["modern-british","expressionism"],["modern-british","abstraction"],["abstraction","abexp"]]; // Abstract Expressionism is abstract art too, so it is never a wrong answer for "abstract" (the comparison still sets them side by side)
@@ -226,7 +233,7 @@ const BUILD = {
     const [, tid, wid] = key.split(":"), t = TOPICS[tid], right = W[wid]; if (!t || !right) return null;
     const r = rng(key);
     const others = ART.filter(w => !clash(w.topic, tid) && !inT(w, tid) && !unfair(w, tid) && !(t.kind === "artist" && w.artist === right.artist)).sort((a, b) => Math.abs(a.year - right.year) - Math.abs(b.year - right.year)).slice(0, 16);
-    const chosen = shuffle(others, r).slice(0, 3), set = shuffle([right, ...chosen]);
+    const chosen = freshFirst(shuffle(others, r)).slice(0, 3), set = shuffle([right, ...chosen]);
     return {key, topic:tid, level:1, type:"pick", prompt:`Which of these is ${t.kind === "artist" ? "by *" + byWho(t) + "*" : "*" + qName(t) + "*"}?`, images:set.map(w => w.id), answer:set.indexOf(right), art:right.id, explain:right.hook, spare:others.filter(o => !chosen.includes(o)).map(w => w.id)};
   },
   I(key){ // which one isn't
@@ -249,10 +256,10 @@ const BUILD = {
   M(){ return null; }, // retired: "which movement is this?" gave itself away, because the topic name is always on screen
   A(key){ // which of these are <topic>: four pictures, two or three right
     const [, tid, n] = key.split(":"), t = TOPICS[tid]; if (!t) return null;
-    const r = rng(key), mine = shuffle(ART.filter(w => inT(w, tid)), r), k = r() < .5 ? 2 : 3; if (mine.length < k + 1) return null;
+    const r = rng(key), mine = freshFirst(shuffle(ART.filter(w => inT(w, tid)), r)), k = r() < .5 ? 2 : 3; if (mine.length < k + 1) return null;
     const right = mine.slice(0, k), yr = right.reduce((s, w) => s + w.year, 0) / k;
     const others = ART.filter(w => !clash(w.topic, tid) && !inT(w, tid) && !unfair(w, tid) && !(t.kind === "artist" && right.some(x => x.artist === w.artist))).sort((a, b) => Math.abs(a.year - yr) - Math.abs(b.year - yr)).slice(0, 16);
-    const wrong = shuffle(others, r).slice(0, 4 - k), set = shuffle([...right, ...wrong], r);
+    const wrong = freshFirst(shuffle(others, r)).slice(0, 4 - k), set = shuffle([...right, ...wrong], r);
     const what = t.kind === "artist" ? "by *" + byWho(t) + "*" : "*" + qName(t) + "*";
     const names = set.filter(w => right.includes(w)).map(w => `${w.artist}'s ${w.title}`); // in the order they appear on screen
     return {key, topic:tid, level:2, type:"pick", multi:true, prompt:`Which of these are ${what}?`, images:set.map(w => w.id), answers:right.map(w => set.indexOf(w)), answer:set.indexOf(right[0]), art:right[0].id,
@@ -468,7 +475,7 @@ function topicSet(tid, n = 6, exclude = new Set()){
   const fresh = avail.filter(q => !seenToday(q.key) && !restingRight(q.key) && !oldOne(q.key)).concat(olds.slice(0, 1));
   const notToday = fresh.concat(olds.slice(1), avail.filter(q => !seenToday(q.key) && restingRight(q.key)));
   const all = fresh.length >= n ? fresh : notToday.length >= n ? notToday : avail; // fresh first; never today's again unless nothing else
-  const score = q => (t.hits[q.key] ? 2 : state.seen[q.key] === "wrong" ? 0 : 1) + Math.random() * 0.9;
+  const score = q => (t.hits[q.key] ? 2 : state.seen[q.key] === "wrong" ? 0 : 1) + Math.random() * 0.9 + (qArts(q).some(artSeen) ? 0.8 : 0);
   const out = [];
   let cap = 2; // at most 2 of the same kind of question, so a round feels varied
   const take = (lv, k) => all.filter(q => q.level === lv && !out.some(o => o.key === q.key) && out.filter(o => o.key[0] === q.key[0]).length < cap).sort((a, b) => score(a) - score(b))
@@ -1017,6 +1024,7 @@ function renderOrder(x){
   };
 }
 function answered(x, ok){
+  try { markArt(qArts(x)); } catch(e){}
   state.seen[x.key] = ok ? "right" : "wrong"; (state.lastSeen = state.lastSeen || {})[x.key] = today();
   let up = null;
   if (x.topic && TOPICS[x.topic] && !x.news){
