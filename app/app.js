@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "6 Dec, 20:05"; // shown as a small footnote on the Me page
+const BUILD_AT = "6 Dec, 20:07"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -400,7 +400,7 @@ function timeH(asked, rights, wrongs, o = {}){
 function confuseNote(x, ok, wrongIds){
   const trap = id => W[id] && (W[id].looksLike || []).includes(x.topic) && W[id].confuse;
   const fell = wrongIds.find(trap);
-  const th = id => `<span class="pthumb" data-src="${esc(W[id].img)}" style="background-image:url('${esc(tsrc(W[id].img))}')"></span>`;
+  const th = id => `<span class="pthumb" data-src="${esc(W[id].img)}" style="background-image:url('${esc(fastSrc(W[id].img))}')"></span>`;
   if (fell) return `<div class="confuse">${th(fell)}<span><b>Easy to mix up.</b> ${esc(W[fell].confuse)}</span></div>`;
   const dodged = x.images.find((id, i) => trap(id) && !(x.mine || []).includes(i));
   return ok && dodged ? `<div class="confuse good">${th(dodged)}<span><b>Well spotted, that one catches people out.</b> ${esc(W[dodged].confuse)}</span></div>` : "";
@@ -409,7 +409,7 @@ function reviewTiles(x, wrongIds, fact){
   const asked = TOPICS[x.topic], wrongs = wrongIds.map(id => W[id]), many = wrongs.length > 1;
   const rightIdx = x.multi ? x.answers : [x.answer], mine = x.mine || [];
   const rights = rightIdx.map(i => Object.assign({}, W[x.images[i]], {missed: x.multi && !mine.includes(i)})).filter(w => w.id);
-  const row = (w, inner, n) => `<div class="rrow">${n ? `<span class="n">${n}</span>` : ""}<span class="pthumb" data-src="${esc(w.img)}" style="background-image:url('${esc(tsrc(w.img))}')"></span><div class="rvtext"><b><i>${esc(w.title)}</i></b><span class="small">${esc(w.artist)}, ${esc(yearText(w))}</span>${inner}</div></div>`;
+  const row = (w, inner, n) => `<div class="rrow">${n ? `<span class="n">${n}</span>` : ""}<span class="pthumb" data-src="${esc(w.img)}" style="background-image:url('${esc(fastSrc(w.img))}')"></span><div class="rvtext"><b><i>${esc(w.title)}</i></b><span class="small">${esc(w.artist)}, ${esc(yearText(w))}</span>${inner}</div></div>`;
   const g = groupedWhy(x, wrongs);
   return `<div class="rtile bad"><span class="eyebrow bad">${many ? "Your mix-ups" : "Your pick"}</span>${wrongs.map((w, i) => row(w, g.rows[i] ? `<span class="why">${g.rows[i]}</span>` : "", many ? i + 1 : 0)).join("")}${g.shared.map(t => `<p class="why shared">${t}</p>`).join("")}</div>
     ${asked && (asked.kind !== "artist" || (asked.movement && asked.from)) && !x.odd && [...rights, ...wrongs].some(w => w.year) ? `<div class="rtile time"><span class="eyebrow muted">In time</span>${timeH(asked, rights, wrongs)}</div>` : ""}
@@ -729,7 +729,7 @@ function startRound(){
           <div class="rtext"><b>${esc(t.name)}</b><span class="muted">${fresh ? `A short introduction, then ${nq} questions.` : remind ? `A quick reminder, then ${nq} questions.` : `${nq} questions, a little deeper each time.`}</span></div></div></div>
       ${dv ? `<div class="room r2"><div class="sign"><span class="n">2</span></div>
         <div class="rtext"><b>Quick <span class="serif">fire</span></b><span class="muted">${dv.count} on art news and other topics</span>
-          <div class="thumbs">${thumbs.map(u => `<span style="background-image:url('${esc(tsrc(u))}')"></span>`).join("")}<span class="news">News</span></div></div></div>` : ""}
+          <div class="thumbs">${thumbs.map(u => `<span style="background-image:url('${esc(fastSrc(u))}')"></span>`).join("")}<span class="news">News</span></div></div></div>` : ""}
     </div><div class="dock row"><button class="btn ghost" id="back">Back</button><button class="btn" id="go">Let's go</button></div>`;
   $("#back").onclick = () => go("today");
   $("#go").onclick = () => fresh ? showIntro(td.topic, () => { T(td.topic).intro = true; save(); begin(); }, "Start the questions") : remind ? showIntro(td.topic, () => withLesson(td.topic, begin), "Start the questions", 0, true) : withLesson(td.topic, begin);
@@ -856,7 +856,7 @@ const cmpPics = c => { const a = c.cards.filter(k => k.art).map(k => k.art); ret
 /* other pictures from the same side of the comparison, in case one won't load */
 function cmpAlts(c, k){ const a = c.cards.filter(x => x.art && W[x.art]).map(x => x.art), shown = cmpPics(c), half = Math.ceil(a.length / 2), side = k === 0 ? a.slice(0, half) : a.slice(half); return side.filter(id => !shown.includes(id)).map(id => W[id].img); }
 function cmpCardHTML(c){
-  return `<button class="cmpcard" data-cmp="${esc(c.id)}"><span class="cmppics">${cmpPics(c).map((id, k) => `<span style="background-image:url('${esc(tsrc(W[id].img))}')" data-alts="${esc(cmpAlts(c, k).join("|"))}"></span>`).join("")}<b class="cmpvs" aria-hidden="true">or</b></span><span class="cmptitle">${esc(c.title)}</span>${cmpNew(c) ? `<span class="tag new">New</span>` : ""}</button>`;
+  return `<button class="cmpcard" data-cmp="${esc(c.id)}"><span class="cmppics">${cmpPics(c).map((id, k) => `<span style="background-image:url('${esc(fastSrc(W[id].img))}')" data-alts="${esc(cmpAlts(c, k).join("|"))}"></span>`).join("")}<b class="cmpvs" aria-hidden="true">or</b></span><span class="cmptitle">${esc(c.title)}</span>${cmpNew(c) ? `<span class="tag new">New</span>` : ""}</button>`;
 }
 function startCompare(cid){
   const c = cmpById(cid); if (!c) return go("topics");
@@ -954,12 +954,12 @@ function render(){
 const tileText = o => `<span class="tt${o.length > 22 ? " long" : ""}">${esc(o)}</span>`;
 function renderMC(x){
   $("#ans").innerHTML = `<div class="tiles${x.venues ? "" : " text"}">${x.options.map((o, i) => x.venues
-    ? `<button class="tile venue" data-i="${i}" data-src="${esc(venue(o).img)}"><span class="ph" style="background-image:url('${esc(tsrc(venue(o).img))}')"></span>${tileText(o)}</button>`
+    ? `<button class="tile venue" data-i="${i}" data-src="${esc(venue(o).img)}"><span class="ph" style="background-image:url('${esc(fastSrc(venue(o).img))}')"></span>${tileText(o)}</button>`
     : `<button class="tile" data-i="${i}">${tileText(o)}</button>`).join("")}</div>`;
   choose(x, i => x.multi ? x.answers.includes(i) : i === x.answer);
 }
 function renderPick(x){
-  $("#ans").innerHTML = `<div class="tiles">${x.images.map((id, i) => `<button class="tile pic" data-i="${i}" data-src="${esc(W[id].img)}" aria-label="Picture ${i + 1}"><span class="ph" style="background-image:url('${esc(tsrc(W[id].img))}')${focusPos(W[id], true)}"></span></button>`).join("")}</div>`;
+  $("#ans").innerHTML = `<div class="tiles">${x.images.map((id, i) => `<button class="tile pic" data-i="${i}" data-src="${esc(W[id].img)}" aria-label="Picture ${i + 1}"><span class="ph" style="background-image:url('${esc(fastSrc(W[id].img))}')${focusPos(W[id], true)}"></span></button>`).join("")}</div>`;
   choose(x, i => x.multi ? x.answers.includes(i) : i === x.answer, true);
 }
 /* tap to select (tap again or another to change), then Check; with nothing picked the same button reads "Not sure" and shows the answer (counts as a miss) */
@@ -1061,7 +1061,7 @@ function answered(x, ok){
       ${true && x.type === "pick" ? confuseNote(x, ok, wrongIds) : ""}
       <div class="flagbox hidden" id="flagbox"></div>
       ${!ok && x.type === "mc" && !x.multi ? `<p class="answerline">${x.mine && x.mine.length ? `You said <s>${esc(x.options[x.mine[0]])}</s>. ` : ""}The answer: <b>${esc(x.options[x.answer])}</b></p>${x.mine && x.mine.length && wrongNote(x, x.mine[0]) ? `<p class="wrongnote">${wrongNote(x, x.mine[0])}</p>` : ""}` : ""}
-      ${x.type === "pick" && (x.multi || !ok) ? `<div class="minis">${x.images.map((id, i) => { const t = $$(".tile")[i], c = t ? ["right","wrong","missed","dim"].find(k => t.classList.contains(k)) || "" : ""; return `<span class="mini ${c}" data-tip="${esc(W[id].title + " · " + W[id].artist + ", " + yearText(W[id]) + (eraOf(W[id]) ? " · " + eraOf(W[id]) : ""))}" data-src="${esc(W[id].img)}" style="background-image:url('${esc(tsrc(W[id].img))}')${focusPos(W[id])}"><i>${(x.multi ? x.answers.includes(i) : i === x.answer) ? "✓" : ""}</i></span>`; }).join("")}</div><div class="mlabs">${x.images.map(id => `<span>${esc((TOPICS[x.topic] && TOPICS[x.topic].kind === "artist") ? W[id].artist : (eraOf(W[id]) || W[id].artist))}</span>`).join("")}</div>` : ""}
+      ${x.type === "pick" && (x.multi || !ok) ? `<div class="minis">${x.images.map((id, i) => { const t = $$(".tile")[i], c = t ? ["right","wrong","missed","dim"].find(k => t.classList.contains(k)) || "" : ""; return `<span class="mini ${c}" data-tip="${esc(W[id].title + " · " + W[id].artist + ", " + yearText(W[id]) + (eraOf(W[id]) ? " · " + eraOf(W[id]) : ""))}" data-src="${esc(W[id].img)}" style="background-image:url('${esc(fastSrc(W[id].img))}')${focusPos(W[id])}"><i>${(x.multi ? x.answers.includes(i) : i === x.answer) ? "✓" : ""}</i></span>`; }).join("")}</div><div class="mlabs">${x.images.map(id => `<span>${esc((TOPICS[x.topic] && TOPICS[x.topic].kind === "artist") ? W[id].artist : (eraOf(W[id]) || W[id].artist))}</span>`).join("")}</div>` : ""}
       ${review ? reviewTiles(x, wrongIds, fact) : ""}
       ${!review && rw && rw.img ? `<div class="reveal"><span class="rimg" data-src="${esc(rw.img)}"><img src="${esc(rw.img)}" alt="" referrerpolicy="no-referrer"></span>${label(rw)}${x.type === "pick" && rw.topic && !(TOPICS[x.topic] && TOPICS[x.topic].kind === "movement" && rw.topic === x.topic) ? `<p class="small">${eraTag(rw).trim()}</p>` : ""}</div>` : ""}${w && w !== rw ? label(w) : ""}
       ${!review && (fact || x.source) ? `<p>${esc(fact)}${x.source ? ` <a class="story" href="${esc(x.source)}" target="_blank" rel="noopener">Read the story</a>` : ""}</p>` : ""}
@@ -1246,7 +1246,7 @@ function finish(){
     ${(cmpWas ? cmpWas.topics.filter(t => TOPICS[t]) : [tid]).map(t => `<button class="trow tcard" data-t="${t}"><span class="tname">${esc(tName(t))}</span><span class="lv">${dots(lvlOf(t))} ${LEVELS[lvlOf(t)-1]}</span>${lvBar(t)}${nextLine(t)}</button>`).join("")}
     <div class="stack">${S.mode === "topic" ? `<button class="btn" id="again">Another round of ${esc(tName(tid))}</button>` : cmpWas ? `<button class="btn" id="again">Another round</button>` : S.mode === "endless" && NEWX ? `<button class="btn" id="again">Another quick fire round</button>` : ""}${S.mode === "endless" ? "" : `<button class="btn ${S.mode === "topic" || cmpWas ? "ghost" : ""}" id="keep">Quick fire: a mix of everything</button>`}</div>
     <button class="btn link center" id="fbk">Something to say? Send feedback</button>`;
-  $$("[data-tl]").forEach(b => b.onclick = () => { const p = TLP[+b.dataset.tl]; $$("[data-tl]").forEach(o => o.classList.toggle("on", o === b)); $("#tlcap").innerHTML = `<span class="pthumb" style="background-image:url('${esc(tsrc(p.w.img))}')"></span><span><b><i>${esc(p.w.title)}</i></b><br><span class="small">${esc(p.w.artist)}, ${esc(yearText(p.w))}</span> ${eraTag(p.w)}</span>`; });
+  $$("[data-tl]").forEach(b => b.onclick = () => { const p = TLP[+b.dataset.tl]; $$("[data-tl]").forEach(o => o.classList.toggle("on", o === b)); $("#tlcap").innerHTML = `<span class="pthumb" style="background-image:url('${esc(fastSrc(p.w.img))}')"></span><span><b><i>${esc(p.w.title)}</i></b><br><span class="small">${esc(p.w.artist)}, ${esc(yearText(p.w))}</span> ${eraTag(p.w)}</span>`; });
   $$(".tcard").forEach(b => b.onclick = () => go("topic", b.dataset.t));
   if ($("#keep")) $("#keep").onclick = quickFireIntro;
   if ($("#again")) $("#again").onclick = () => cmpWas ? cmpRound(cmpWas) : wasEndless ? startEndless() : startTopic(tid);
@@ -1323,9 +1323,9 @@ const wnCount = () => { const n = wnItems().length; return n === 1 ? "Something 
 /* small pictures for big announcements: a fan of cards for Swipe, a mini wall for the Wall */
 const WN_VIS = {
   swipe: () => { const ws = ART.filter(w => !w.photo && w.hw >= 1.2).slice(0, 40), pick = [0, 1, 2].map(k => ws[(hash(today()) + k * 7) % ws.length]).filter(Boolean);
-    return `<span class="wnvis fan">${pick.map(w => `<i style="background-image:url('${esc(tsrc(w.img))}')"></i>`).join("")}</span>`; },
+    return `<span class="wnvis fan">${pick.map(w => `<i style="background-image:url('${esc(fastSrc(w.img))}')"></i>`).join("")}</span>`; },
   wall: () => { const ws = ART.filter(w => !w.photo).slice(5, 60), pick = [0, 1, 2].map(k => ws[(hash(today()) + k * 11) % ws.length]).filter(Boolean);
-    return `<span class="wnvis wall">${pick.map((w, k) => `<b><i style="background-image:url('${esc(tsrc(w.img))}')"></i><em style="width:${[80, 58, 40][k]}%"></em></b>`).join("")}</span>`; }
+    return `<span class="wnvis wall">${pick.map((w, k) => `<b><i style="background-image:url('${esc(fastSrc(w.img))}')"></i><em style="width:${[80, 58, 40][k]}%"></em></b>`).join("")}</span>`; }
 };
 const wnRow = i => `<div class="wnitem">${i.visual && WN_VIS[i.visual] ? WN_VIS[i.visual]() : `<span class="wnicon"><svg viewBox="0 0 24 24" aria-hidden="true">${WN_ICONS[i.icon] || WN_ICONS.star}</svg></span>`}<div><b>${esc(i.title)}</b><span class="small muted">${esc(i.text)}</span></div></div>`;
 function openWhatsNew(reopen){
@@ -1461,7 +1461,7 @@ const cropPos = w => {
   const L = cl(0.5 - (c[0] + cw / 2) * k, 1 - k), T = cl(0.5 - (c[1] + ch / 2) * H, 1 - H);
   return `;width:${(k * 100).toFixed(2)}%;height:${(H * 100).toFixed(2)}%;left:${(L * 100).toFixed(2)}%;top:${(T * 100).toFixed(2)}%;right:auto;bottom:auto;background-size:100% 100%`;
 };
-const picHTML = (st, prof, cls = "") => { const w = picOf(st); return w ? `<span class="wpic ${cls}" data-src="${esc(w.img)}" role="img" aria-label="${esc(plainArtist(w.artist) + ", " + w.title)}" ><i style="background-image:url('${esc(tsrc(w.img))}')${cropPos(w)}"></i></span>` : `<span class="wpic none ${cls}" style="${dotStyle(prof)}">${esc(prof.name[0])}</span>`; };
+const picHTML = (st, prof, cls = "") => { const w = picOf(st); return w ? `<span class="wpic ${cls}" data-src="${esc(w.img)}" role="img" aria-label="${esc(plainArtist(w.artist) + ", " + w.title)}" ><i style="background-image:url('${esc(fastSrc(w.img))}')${cropPos(w)}"></i></span>` : `<span class="wpic none ${cls}" style="${dotStyle(prof)}">${esc(prof.name[0])}</span>`; };
 /* this week's wall: everyone shown by a picture they love (their initial until they choose one).
    Points: a coffee round 10, a mistake fixed for good 5, another day in a row 3, a Swipe round 2.
    Your first picture comes from a free starter Swipe. You can change it after finishing in the top 3,
@@ -1611,7 +1611,7 @@ function starterEnd(loved){
   const one = NEWX && loved.length === 1; let pick = one ? loved[0].id : null;
   view.innerHTML = `<div class="qhead"><span class="eyebrow swey">Your picture</span><button class="btn link" id="x">${NEWX ? "Choose later" : "Close"}</button></div>
     <div class="stack"><h1>${one ? `Your <span class="serif">picture</span>` : `Pick your <span class="serif">picture</span>`}</h1><p class="muted">${one ? "This is the one you liked. Use it as your picture, or look at a few more first." : "Choose carefully: you can only change it after a week in the top 3."}</p></div>
-    <div class="swpicks${loved.length <= 6 ? " big" : ""}">${loved.map(w => `<button class="swpick${pick === w.id ? " sel" : ""}" data-id="${w.id}" aria-pressed="${pick === w.id}"><span class="ph" style="background-image:url('${esc(tsrc(w.img))}')"></span><span class="cap">${esc(plainArtist(w.artist))}</span></button>`).join("")}</div>
+    <div class="swpicks${loved.length <= 6 ? " big" : ""}">${loved.map(w => `<button class="swpick${pick === w.id ? " sel" : ""}" data-id="${w.id}" aria-pressed="${pick === w.id}"><span class="ph" style="background-image:url('${esc(fastSrc(w.img))}')"></span><span class="cap">${esc(plainArtist(w.artist))}</span></button>`).join("")}</div>
     <div class="swfoot"><button class="btn" id="ok" ${pick ? "" : "disabled"}>${one ? "Use as my picture" : "This one"}</button>${loved.length < 10 && more ? `<button class="btn link center" id="more">Show me more first</button>` : ""}${NEWX ? `<p class="small muted center">Your other likes are always saved in Everything you loved.</p>` : ""}</div>`;
   if ($("#more")) $("#more").onclick = () => startSwipeNow({starter: true, keep: loved});
   $$(".swpick").forEach(b => b.onclick = () => { pick = b.dataset.id; $$(".swpick").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); $("#ok").disabled = false; });
@@ -1631,7 +1631,7 @@ function choosePicture(won){
   let pick = cur;
   view.innerHTML = `<div class="qhead"><span class="eyebrow swey">Your picture</span><button class="btn link" id="x">Close</button></div>
     <div class="stack"><h1>${cur ? `A new <span class="serif">picture</span>` : `Your <span class="serif">picture</span>`}</h1><p class="muted">${ws.length ? "From everything you've loved in Swipe." : "Love a picture in any Swipe round on Topics, and it will show up here."}</p></div>
-    <div class="swpicks${ws.length <= 6 ? " big" : ""}">${ws.map(w => `<button class="swpick${w.id === pick ? " sel" : ""}" data-id="${w.id}" aria-pressed="${w.id === pick}"><span class="ph" style="background-image:url('${esc(tsrc(w.img))}')"></span><span class="cap">${w.id === cur ? "Your picture now" : esc(plainArtist(w.artist))}</span></button>`).join("")}</div>
+    <div class="swpicks${ws.length <= 6 ? " big" : ""}">${ws.map(w => `<button class="swpick${w.id === pick ? " sel" : ""}" data-id="${w.id}" aria-pressed="${w.id === pick}"><span class="ph" style="background-image:url('${esc(fastSrc(w.img))}')"></span><span class="cap">${w.id === cur ? "Your picture now" : esc(plainArtist(w.artist))}</span></button>`).join("")}</div>
     <div class="swfoot"><button class="btn" id="ok">${cur && pick === cur ? "Keep this one" : "This one"}</button></div>`;
   $$(".swpick").forEach(b => b.onclick = () => { pick = b.dataset.id; $$(".swpick").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); $("#ok").textContent = cur && pick === cur ? "Keep this one" : "This one"; });
   $("#ok").onclick = () => { if (!pick) return; if (pick === cur) return go("me"); /* keeping it doesn't use up the change */ state.pic = pick; { const pw = WD(pick); if (pw) state.picW = {id: pw.id, artist: pw.artist, title: pw.title, year: pw.year, img: pw.img, hw: pw.hw}; } state.picAt = state.ptsAll || 0; if (won) state.picWeek = weekKey(); save(); setWho(); go("me"); };
@@ -1708,7 +1708,7 @@ function openSearch(){ const r = $(".tqrow"); if (!r) return; r.classList.remove
 /* artists A to Z by surname ("Jan van Eyck" under E); other sections stay in time order */
 const surname = n => { const w = String(n || "").replace(/[:(].*$/, "").trim().split(/\s+/); const i = w.findIndex((x, k) => k && /^(van|von|de|da|di|af|le|la|del|della|der)$/i.test(x)); return (i > 0 ? w.slice(i + 1) : w.slice(-1)).join(" ") || n; };
 function renderTopicsNew(){
-  if (!DISC) loadDisc().then(() => { if (document.body.dataset.tab === "topics" || $("#swipe")) { const b = $("#swipe .swthumbs"); if (b) b.innerHTML = swipeDeck(3, true).map(w => `<span style="background-image:url('${esc(tsrc(w.img))}')"></span>`).join(""); } });
+  if (!DISC) loadDisc().then(() => { if (document.body.dataset.tab === "topics" || $("#swipe")) { const b = $("#swipe .swthumbs"); if (b) b.innerHTML = swipeDeck(3, true).map(w => `<span style="background-image:url('${esc(fastSrc(w.img))}')"></span>`).join(""); } });
   const pics = swipeDeck(3, true), played = Object.keys(TOPICS).filter(t => T(t).n > 0);
   const recent = [...played].sort((a, b) => String((state.played || {})[b] || "").localeCompare(String((state.played || {})[a] || ""))).slice(0, 4);
   view.innerHTML = `<div class="stack"><h1>Your <span class="serif">collection</span></h1></div>
@@ -1913,7 +1913,7 @@ function swipeEnd(deck, loved){
   const picked = new Set();
   view.innerHTML = `<div class="qhead"><span class="eyebrow swey">${label}</span><button class="btn link" id="x">Close</button></div>
     <div class="stack"><h1>You loved <span class="serif">these</span></h1><p class="muted">Pick up to 3 to learn more about.</p></div>
-    <div class="swpicks${loved.length <= 6 ? " big" : ""}">${loved.map(w => `<button class="swpick" data-id="${w.id}" aria-pressed="false"><span class="ph" style="background-image:url('${esc(tsrc(w.img))}')"></span><span class="cap">${esc(plainArtist(w.artist))}</span></button>`).join("")}</div>
+    <div class="swpicks${loved.length <= 6 ? " big" : ""}">${loved.map(w => `<button class="swpick" data-id="${w.id}" aria-pressed="false"><span class="ph" style="background-image:url('${esc(fastSrc(w.img))}')"></span><span class="cap">${esc(plainArtist(w.artist))}</span></button>`).join("")}</div>
     <div class="swfoot"><button class="btn ghost" id="done">Skip</button></div>`;
   const done = $("#done");
   const sync = () => { done.textContent = picked.size ? `Done · ${picked.size} picked` : "Skip"; done.classList.toggle("ghost", !picked.size); };
@@ -1958,7 +1958,7 @@ function renderPicks(){
 /* one card per artist you loved: what you picked, and where to learn more */
 function artistCard(name, works, removable){
   const a = plainArtist(name), at = artistTopic(a), tops = artistTopics(a), asked = state.asked["artist:" + a];
-  return `<div class="acard"><div class="athumbs">${works.map(w => `<span class="pimg" data-src="${esc(w.img)}" style="background-image:url('${esc(tsrc(w.img))}')">${removable ? `<button class="rm" data-rm="${w.id}" aria-label="Remove ${esc(w.title)} from your taste">×</button>` : ""}</span>`).join("")}</div>
+  return `<div class="acard"><div class="athumbs">${works.map(w => `<span class="pimg" data-src="${esc(w.img)}" style="background-image:url('${esc(fastSrc(w.img))}')">${removable ? `<button class="rm" data-rm="${w.id}" aria-label="Remove ${esc(w.title)} from your taste">×</button>` : ""}</span>`).join("")}</div>
     <div class="pinfo"><b>${esc(a)}</b><span class="small">${works.map(w => `<i>${esc(w.title)}</i>, ${esc(yearText(w))}`).join("; ")}</span>
       <div class="chips">${at ? `<button class="chipbtn on" data-play="${at}">Play ${esc(tName(at))}</button>` : ""}${tops.filter(t => t !== at).map(t => `<button class="chipbtn" data-topic="${t}">${esc(tName(t))}</button>`).join("")}</div>
       ${!at && store.online ? `<button class="btn link small" data-want="${esc(a)}" ${asked ? "disabled" : ""}>${asked ? "Asked for a topic on " + esc(a) : "I'd like a topic on " + esc(a)}</button>` : ""}</div></div>`;
@@ -1986,7 +1986,7 @@ function renderTaste(){
   view.innerHTML = `
     <div class="qhead"><span class="eyebrow swey">Discover</span><button class="btn link" id="x">Close</button></div>
     <div class="stack"><h1>Everything you <span class="serif">loved</span></h1>${ws.length ? "" : `<p class="muted">Nothing here yet. Swipe right on what speaks to you.</p>`}</div>
-    <div class="plist">${ws.map(w => { const t = artistTopic(plainArtist(w.artist)); return `<div class="pkrow" data-id="${w.id}"><button class="prm">Remove</button><div class="trow tpicrow" ${t ? `data-play="${t}"` : ""}><span class="tthumb" data-src="${esc(w.img)}" style="background-image:url('${esc(tsrc(w.img))}')"></span><span class="tbody"><span class="tname">${esc(plainArtist(w.artist))}</span><span class="tsub">${esc(w.title)}</span></span>${status(w)}</div></div>`; }).join("")}</div>`;
+    <div class="plist">${ws.map(w => { const t = artistTopic(plainArtist(w.artist)); return `<div class="pkrow" data-id="${w.id}"><button class="prm">Remove</button><div class="trow tpicrow" ${t ? `data-play="${t}"` : ""}><span class="tthumb" data-src="${esc(w.img)}" style="background-image:url('${esc(fastSrc(w.img))}')"></span><span class="tbody"><span class="tname">${esc(plainArtist(w.artist))}</span><span class="tsub">${esc(w.title)}</span></span>${status(w)}</div></div>`; }).join("")}</div>`;
   wireHold(view);
   $$("[data-play]").forEach(b => b.onclick = e => { if (!e.target.closest("[data-src]")) playTopic(b.dataset.play); });
   $$("[data-learn]").forEach(b => b.onclick = e => { e.stopPropagation(); const w = WD(b.dataset.learn), a = plainArtist(w.artist);
@@ -2024,7 +2024,7 @@ function renderTopic(tid){
       <span class="lv big">${dots(L)} ${LEVELS[L-1]}</span>${nextLine(tid)}</div>
     <div class="row"><button class="btn" id="quiz">Play this topic now</button><button class="btn ghost" id="learn">Introduction</button></div>
     ${[2, 3, 4, 5].filter(l => l <= L && lessonFor(tid, l).length).length ? `<div class="chips">${[2, 3, 4, 5].filter(l => l <= L && lessonFor(tid, l).length).map(l => `<button class="chipbtn" data-lesson="${l}">${LEVELS[l-1]} lesson</button>`).join("")}</div>` : ""}
-    ${cmpFor(tid).map(c => `<button class="cmpline" data-cmp="${esc(c.id)}"><span class="cmppics sm">${cmpPics(c).map(id => `<span style="background-image:url('${esc(tsrc(W[id].img))}')"></span>`).join("")}</span><span><span class="small muted">Often mixed up</span><b>${esc(c.title)}</b></span></button>`).join("")}
+    ${cmpFor(tid).map(c => `<button class="cmpline" data-cmp="${esc(c.id)}"><span class="cmppics sm">${cmpPics(c).map(id => `<span style="background-image:url('${esc(fastSrc(W[id].img))}')"></span>`).join("")}</span><span><span class="small muted">Often mixed up</span><b>${esc(c.title)}</b></span></button>`).join("")}
     ${works.length ? `<div class="stack"><span class="eyebrow">In this room</span><div class="strip">${works.map(w => `<div class="sw">${figure(w, "thumb")}<span class="small">${esc(w.artist)}, <i>${esc(w.title)}</i></span></div>`).join("")}</div></div>` : ""}
     <div class="stack"><span class="eyebrow">Related</span><div class="chips">${t.related.filter(r => TOPICS[r]).map(r => `<button class="chipbtn" data-t="${r}">${esc(tName(r))}</button>`).join("")}</div></div>`;
   $("#back").onclick = () => go("topics");

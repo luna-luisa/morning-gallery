@@ -1,6 +1,6 @@
 """Small copies of the pictures that have to load fast, kept in Supabase storage (bucket "thumbs").
 
-Only these, not all ~2,000: everyone's Wall picture, the comparison cards, topic thumbnails, and a
+Only these, not all ~2,000: everyone's Wall picture, everything anyone loved in Swipe, the comparison cards, topic thumbnails, and a
 weekly rotation of 24 Swipe deck pictures for the stack on Topics. Each is shrunk to 480px on its
 longest side. Writes content/thumbs.json (original address -> small copy), which the app uses
 first, falling back to the museum's own picture if ours fails.
@@ -35,7 +35,7 @@ anyw = {**arch, **{w["id"]: w for w in deck}, **works}
 topics = json.load(open("content/topics.json"))["topics"]
 cmp = json.load(open("content/compare.json")).get("items", [])
 
-want = []
+want, loved = [], []
 # everyone's Wall picture
 rows = requests.get(f"{URL}/rest/v1/kv", params={"select": "id,data", "id": "like.progress:*"}, headers=H, timeout=60).json()
 for r in rows if isinstance(rows, list) else []:
@@ -45,6 +45,11 @@ for r in rows if isinstance(rows, list) else []:
         except Exception: d = {}
     w = anyw.get(d.get("pic")) or d.get("picW")
     if w and w.get("img"): want.append(w["img"])
+    # everything they loved (the Loved list shows them as small squares)
+    for x in (d.get("taste") or [])[-150:]:
+        lw = anyw.get(x.get("id") if isinstance(x, dict) else x)
+        if lw and lw.get("img", "").startswith("https:"): loved.append(lw["img"])
+want += loved
 # comparison cards
 for c in cmp:
     for card in c.get("cards", []):
