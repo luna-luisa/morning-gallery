@@ -1,0 +1,28 @@
+name: Find works for artists
+on:
+  workflow_dispatch:
+    inputs:
+      artists:
+        description: "Artist names separated by |"
+        required: true
+permissions:
+  contents: write
+concurrency: find-works
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow
+      - run: python tools/find_works.py
+        env:
+          ARTISTS: ${{ github.event.inputs.artists }}
+      - name: Save the candidates
+        run: |
+          git config user.name "Morning Gallery checks"
+          git config user.email "checks@users.noreply.github.com"
+          git add tools/candidates.json
+          git diff --cached --quiet || (git commit -m "Candidate works $(date -u +%F)" && git pull --rebase -q && git push -q)
