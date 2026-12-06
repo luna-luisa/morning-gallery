@@ -1,6 +1,8 @@
 {
  "checked": "2026-12-06",
- "broken": {},
+ "broken": {
+  "starry-night": "HTTP 422"
+ },
  "hw": {
   "mona-lisa": 1.491,
   "last-supper": 0.5,
@@ -60,14 +62,13 @@
   "cradle": 1.287,
   "childs-bath": 1.526,
   "folies": 0.734,
-  "starry-night": 0.798,
   "sunflowers": 1.262,
   "potato-eaters": 0.707,
   "cafe-terrace": 1.247,
   "card-players": 0.82,
   "sainte-victoire": 0.66,
   "grande-jatte": 0.666,
-  "asnieres": 0.664,
+  "asnieres": 0.663,
   "gauguin-where": 0.368,
   "moulin-rouge": 0.875,
   "great-wave": 0.672,
