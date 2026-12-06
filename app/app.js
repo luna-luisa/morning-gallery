@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "6 Dec, 19:59"; // shown as a small footnote on the Me page
+const BUILD_AT = "6 Dec, 20:05"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -614,6 +614,8 @@ function sm(u){
 let THUMBS = {base: "", map: {}};
 const own = u => THUMBS.map[u] ? THUMBS.base + THUMBS.map[u] : "";
 const tsrc = u => { const o = own(u); if (o && imgOK[o] !== false) return o; return imgOK[sm(u)] === false ? u : sm(u); }; // small copy unless it failed to load
+/* whichever copy this phone already has, so it shows at once; otherwise the fastest one */
+const fastSrc = u => [own(u), sm(u), u].find(x => x && (LOADED.has(x) || GOODS.has(x))) || tsrc(u);
 const loadSm = async u => (own(u) && await loadImg(own(u))) || (await loadImg(sm(u))) || (sm(u) !== u && loadImg(u));
 /* every picture goes through one queue: a few at a time per museum (Wikimedia refuses bursts), up to three tries, and a picture that failed once is tried again later instead of being written off for the session */
 const PQ = {act: {}, q: []}, PCACHE = {}, LOADED = new Set();
@@ -1691,7 +1693,7 @@ function whatsOnHTML(){
 
 /* the Swipe card on Topics: the little game, and one line for your picks */
 function swBoxOut(pics, left, line){
-  return `<div class="swbox"><button class="swcta" id="swipe"><span class="swthumbs">${pics.map(w => `<span style="background-image:url('${esc(tsrc(w.img))}')"></span>`).join("")}</span><span class="swtext"><b>Swipe to <span class="serif">discover</span></b><span class="small muted">${left ? `${left === SW_WEEKLY ? "3 fresh rounds" : left === 1 ? "1 round left" : left + " rounds left"} this week` : "New rounds on Monday"}</span></span></button>${line ? `<button class="swline" id="picks"><span>${line}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}</div>`;
+  return `<div class="swbox"><button class="swcta" id="swipe"><span class="swthumbs">${pics.map(w => `<span style="background-image:url('${esc(fastSrc(w.img))}')"></span>`).join("")}</span><span class="swtext"><b>Swipe to <span class="serif">discover</span></b><span class="small muted">${left ? `${left === SW_WEEKLY ? "3 fresh rounds" : left === 1 ? "1 round left" : left + " rounds left"} this week` : "New rounds on Monday"}</span></span></button>${line ? `<button class="swline" id="picks"><span>${line}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}</div>`;
 }
 function swBoxHTML(pics){
   const left = swRoundsLeft(), ps = livePicks(), ready = readyPicks().length, loves = (state.taste || []).length;
@@ -1700,7 +1702,7 @@ function swBoxHTML(pics){
   if (NEWX){ const ln = loves ? `${fresh ? `<span class="pdot" aria-hidden="true"></span>` : ""}Everything you loved${fresh ? `<span class="muted"> · new to play</span>` : ""}` : ""; return swBoxOut(pics, left, ln); }
   const line = ready ? `<span class="pdot" aria-hidden="true"></span>${ready === 1 ? "1 of your picks is" : `${ready} of your picks are`} ready to play`
     : ps.length ? `${ps.length === 1 ? "Your pick is" : `Your ${ps.length} picks are`} coming soon` : loves ? "Everything you loved" : "";
-  return `<div class="swbox"><button class="swcta" id="swipe"><span class="swthumbs">${pics.map(w => `<span style="background-image:url('${esc(tsrc(w.img))}')"></span>`).join("")}</span><span class="swtext"><b>Swipe to <span class="serif">discover</span></b><span class="small muted">${left ? `${left === SW_WEEKLY ? "3 fresh rounds" : left === 1 ? "1 round left" : left + " rounds left"} this week` : "New rounds on Monday"}</span></span></button>${line ? `<button class="swline" id="picks"><span>${line}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}</div>`;
+  return `<div class="swbox"><button class="swcta" id="swipe"><span class="swthumbs">${pics.map(w => `<span style="background-image:url('${esc(fastSrc(w.img))}')"></span>`).join("")}</span><span class="swtext"><b>Swipe to <span class="serif">discover</span></b><span class="small muted">${left ? `${left === SW_WEEKLY ? "3 fresh rounds" : left === 1 ? "1 round left" : left + " rounds left"} this week` : "New rounds on Monday"}</span></span></button>${line ? `<button class="swline" id="picks"><span>${line}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}</div>`;
 }
 function openSearch(){ const r = $(".tqrow"); if (!r) return; r.classList.remove("hidden"); const q = $("#tq"); q.focus(); scrollTo(0, 0); }
 /* artists A to Z by surname ("Jan van Eyck" under E); other sections stay in time order */
@@ -1812,7 +1814,7 @@ function swipeIntro(done){
       <div class="wtip"><span class="ico">${ic('<path d="M5 12h14"/>')}</span>Swipe left to move on.</div>
       <div class="wtip"><span class="ico">${ic('<path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.7M6.3 7.6C3.6 9.4 2 12 2 12s4 6 10 6a9.6 9.6 0 0 0 4.4-1.1"/>')}</span>No names, just the art.</div>
       <div class="wtip"><span class="ico">${ic('<path d="M12 3l2.6 5.6L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.7z"/>')}</span>Pick favourites at the end to learn more.</div></div>
-    <div class="swfan" aria-hidden="true">${swipeDeck(3, true).map(w => `<span style="background-image:url('${esc(tsrc(w.img))}')"></span>`).join("")}</div>
+    <div class="swfan" aria-hidden="true">${swipeDeck(3, true).map(w => `<span style="background-image:url('${esc(fastSrc(w.img))}')"></span>`).join("")}</div>
     <div class="wfoot"><button class="btn" data-go="go">Let's swipe</button></div></div>`;
   document.body.appendChild(el); document.body.classList.add("welcoming");
   const close = () => { el.remove(); document.body.classList.remove("welcoming"); };
@@ -1838,7 +1840,7 @@ function swipeWeekDone(){
   inRound(true); scrollTo(0, 0);
   const fan = (state.taste || []).slice(-3).map(x => WD(x.id)).filter(Boolean);
   view.innerHTML = `<div class="qhead"><span class="eyebrow swey">Discover</span><button class="btn link" id="x">Close</button></div>
-    ${fan.length ? `<div class="swfan" aria-hidden="true">${fan.map(w => `<span style="background-image:url('${esc(tsrc(w.img))}')"></span>`).join("")}</div>` : ""}
+    ${fan.length ? `<div class="swfan" aria-hidden="true">${fan.map(w => `<span style="background-image:url('${esc(fastSrc(w.img))}')"></span>`).join("")}</div>` : ""}
     <div class="stack" style="text-align:center"><h1>That's this <span class="serif">week's</span> swiping</h1><p class="muted">Three fresh rounds arrive on Monday.</p></div>
     <div class="stack"><button class="btn" id="x2">Back to Topics</button></div>`;
   $("#x").onclick = $("#x2").onclick = () => go("topics");
