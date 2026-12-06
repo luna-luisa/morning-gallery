@@ -23,7 +23,7 @@ def check(w):
         try:
             r = requests.get(u, headers=UA, timeout=30)
             if r.status_code == 429:
-                time.sleep(5 * (attempt + 1)); continue
+                err = "busy"; time.sleep(5 * (attempt + 1)); continue
             if r.status_code != 200:
                 return w["id"], f"HTTP {r.status_code}", None, None
             ct = r.headers.get("content-type", "")
@@ -39,6 +39,8 @@ def check(w):
 broken, hw, thumbs = {}, {}, []
 with cf.ThreadPoolExecutor(6) as ex:
     for wid, err, ratio, im in ex.map(check, works):
+        if err and err.startswith("failed (busy"):
+            continue  # the museum asked us to slow down: that says nothing about the picture, so it isn't marked broken
         if err:
             broken[wid] = err
         else:

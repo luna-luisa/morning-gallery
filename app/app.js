@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "6 Dec, 20:07"; // shown as a small footnote on the Me page
+const BUILD_AT = "6 Dec, 20:19"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -1718,7 +1718,7 @@ function renderTopicsNew(){
   const wire = () => {
     $$("#tlist [data-t]").forEach(b => b.onclick = () => go("topic", b.dataset.t));
     if ($("#swipe")) $("#swipe").onclick = startSwipe;
-    if ($("#picks")) $("#picks").onclick = () => (!NEWX && livePicks().length ? renderPicks() : renderTaste());
+    if ($("#picks")) $("#picks").onclick = async () => { await withArchive(); (!NEWX && livePicks().length ? renderPicks() : renderTaste()); };
     $$("#tlist [data-cmp]").forEach(b => b.onclick = () => startCompare(b.dataset.cmp));
     $$("#tlist details.tsec").forEach(d => d.addEventListener("toggle", () => { (state.open = state.open || {})[d.dataset.k] = d.open; save(); }));
   };
@@ -1771,11 +1771,16 @@ async function loadDisc(){
   if (DISC) return DISC;
   /* the Art Institute of Chicago's pictures won't show inside other apps, so they're left out */
   /* the archive holds works that have left the weekly deck, so chosen pictures and loved works never disappear */
-  const [d, a] = await Promise.all([getJSON("discover.json").catch(() => null), getJSON("discover-archive.json").catch(() => null)]);
+  /* the archive is big, so it comes in quietly afterwards and never holds up the Wall or the stack */
+  const d = await getJSON("discover.json").catch(() => null);
   DISC = ((d && d.items) || []).filter(w => /^https:/.test(w.img) && !/artic\.edu/.test(w.img));
   DISC.filter(w => own(w.img)).slice(0, 8).forEach(w => getPic(own(w.img))); // warm the Swipe stack's small copies
-  DISCMAP = Object.assign(Object.fromEntries(((a && a.items) || []).map(w => [w.id, w])), Object.fromEntries(DISC.map(w => [w.id, w]))); return DISC;
+  DISCMAP = Object.assign(DISCMAP, Object.fromEntries(DISC.map(w => [w.id, w])));
+  ARCHP = ARCHP || new Promise(r => setTimeout(r, 2500)).then(() => getJSON("discover-archive.json")).then(a => { DISCMAP = Object.assign(Object.fromEntries(((a && a.items) || []).map(w => [w.id, w])), DISCMAP); }).catch(() => {});
+  return DISC;
 }
+let ARCHP = null;
+const withArchive = async () => { await loadDisc(); await ARCHP; };
 const WD = id => W[id] || DISCMAP[id];
 /* everyone gets the same three rounds each week, so the picks gather around the same artists:
    the week's date chooses them from the deck. Thumbnails elsewhere (peek) can be any works */
