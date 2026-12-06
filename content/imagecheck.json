@@ -1,7 +1,8 @@
 {
  "checked": "2026-12-06",
  "broken": {
-  "starry-night": "HTTP 422"
+  "starry-night": "HTTP 422",
+  "lawrence-angerstein": "failed (unknown)"
  },
  "hw": {
   "mona-lisa": 1.491,
@@ -174,7 +175,6 @@
   "gordon-square-plaques": 1.333,
   "fry-plaque-fitzroy-square": 0.75,
   "henry-tate-plaque": 1.333,
-  "lawrence-angerstein": 1.27,
   "frith-private-view": 0.525,
   "sothebys-new-bond-street": 0.562,
   "christies-microcosm": 0.751,
@@ -332,6 +332,22 @@
   "bell-abstract": 1.123,
   "bell-tub": 1.082,
   "grant-queen-sheba": 1.012,
-  "grant-lemon-gatherers": 0.699
+  "grant-lemon-gatherers": 0.699,
+  "seg-midday": 1.085,
+  "seg-ploughing": 0.559,
+  "seg-evil-mothers": 0.519,
+  "seg-self": 1.297,
+  "seg-pine": 1.958,
+  "bronzino-eleonora": 1.214,
+  "bronzino-panciatichi": 1.251,
+  "bronzino-young-man": 1.269,
+  "bronzino-bia": 1.308,
+  "bronzino-martelli": 1.198,
+  "bronzino-cleveland": 1.284,
+  "feke-apthorp": 1.249,
+  "feke-self": 1.151,
+  "feke-waldo": 1.609,
+  "feke-woman": 1.261,
+  "feke-hopkinson": 1.252
  }
 }

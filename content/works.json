@@ -4941,7 +4941,13 @@
    "hook": "A dreamlike vision of women caught in bare trees in a snowy valley.",
    "why": "A woman caught in a bare tree in an empty, icy valley: Segantini's later dreamlike symbols.",
    "solo": true,
-   "era": "Divisionism"
+   "era": "Divisionism",
+   "crop": [
+    0,
+    0,
+    1,
+    0.876
+   ]
   },
   {
    "id": "seg-self",
@@ -4956,7 +4962,13 @@
    "hw": 1.297,
    "hook": "The painter in his early twenties.",
    "solo": true,
-   "era": "Divisionism"
+   "era": "Divisionism",
+   "crop": [
+    0,
+    0.346,
+    1,
+    1
+   ]
   },
   {
    "id": "seg-pine",
@@ -4988,7 +5000,13 @@
    "page": "https://commons.wikimedia.org/wiki/File:Bronzino_-_Eleonora_di_Toledo_col_figlio_Giovanni_-_Google_Art_Project.jpg",
    "hw": 1.213,
    "hook": "The Duchess of Florence with her son, in a dress that takes up more of the picture than either sitter.",
-   "why": "Every thread of a patterned silk dress shown in cool, glassy detail: Bronzino's court portraits."
+   "why": "Every thread of a patterned silk dress shown in cool, glassy detail: Bronzino's court portraits.",
+   "crop": [
+    0,
+    0,
+    0.81,
+    1
+   ]
   },
   {
    "id": "bronzino-panciatichi",
@@ -5003,7 +5021,13 @@
    "page": "https://commons.wikimedia.org/wiki/File:Agnolo_di_Cosimo_Tori_detto_Bronzino_(Firenze,_1503-1572)_-_Ritratto_di_Lucrezia_Panciatichi_-_736_-_Uffizi_Gallery.jpg",
    "hw": 1.251,
    "hook": "A lady of the Medici court, with her husband's portrait as its companion.",
-   "why": "Porcelain-smooth skin and a cool, distant gaze: the polished elegance of Bronzino's late Renaissance portraits."
+   "why": "Porcelain-smooth skin and a cool, distant gaze: the polished elegance of Bronzino's late Renaissance portraits.",
+   "crop": [
+    0,
+    0.08,
+    0.798,
+    1
+   ]
   },
   {
    "id": "bronzino-young-man",
@@ -5074,7 +5098,13 @@
    "hook": "A wealthy colonial merchant, painted at the height of Feke's career.",
    "why": "A calm, upright merchant in a fine coat against a soft, dark landscape: Feke's colonial portraits.",
    "solo": true,
-   "era": "Colonial American portraits"
+   "era": "Colonial American portraits",
+   "crop": [
+    0,
+    0.059,
+    0.835,
+    1
+   ]
   },
   {
    "id": "feke-self",
