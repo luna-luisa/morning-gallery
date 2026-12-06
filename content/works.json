@@ -4580,7 +4580,7 @@
    "year": 1922,
    "place": "Tate, London",
    "img": "https://media.tate.org.uk/art/images/work/T/T03/T03845_10.jpg",
-   "hook": "Picabia mocked serious painting: a figure borrowed from an old master, with a fig leaf as the joke.",
+   "hook": "A black figure hiding behind a fig leaf, labelled 'French drawing': Picabia poking fun at respectable art.",
    "hw": 1.242,
    "page": "https://www.tate.org.uk/art/artworks/picabia-the-fig-leaf-t03845",
    "credit": "Tate"
@@ -4741,19 +4741,6 @@
    "credit": "Cleveland Museum of Art (CC0)"
   },
   {
-   "id": "boucher-music-dance",
-   "topic": "rococo",
-   "artist": "François Boucher",
-   "title": "Music and Dance and Cupids in Conspiracy ",
-   "year": 1740,
-   "place": "Cleveland Museum of Art",
-   "img": "https://openaccess-cdn.clevelandart.org/1948.181/1948.181_web.jpg",
-   "hook": "Light, decorative and made for an elegant room: Rococo painting was meant to delight, not to preach.",
-   "hw": 1.126,
-   "page": "https://clevelandart.org/art/1948.181",
-   "credit": "Cleveland Museum of Art (CC0)"
-  },
-  {
    "id": "tiepolo-ceiling-sketch",
    "topic": "rococo",
    "artist": "Giovanni Battista Tiepolo",
@@ -4764,19 +4751,6 @@
    "hook": "Figures floating in an airy, bright sky: Tiepolo's sketch for a painted ceiling.",
    "hw": 1.241,
    "page": "https://clevelandart.org/art/1916.780",
-   "credit": "Cleveland Museum of Art (CC0)"
-  },
-  {
-   "id": "klimt-hermine-gallia",
-   "topic": "vienna-1900",
-   "artist": "Gustav Klimt",
-   "title": "Hermine Gallia",
-   "year": 1899,
-   "place": "Cleveland Museum of Art",
-   "img": "https://openaccess-cdn.clevelandart.org/1972.312/1972.312_web.jpg",
-   "hook": "A chalk study for Klimt's portrait of Hermine Gallia: long, elegant lines in black chalk.",
-   "hw": 1.424,
-   "page": "https://clevelandart.org/art/1972.312",
    "credit": "Cleveland Museum of Art (CC0)"
   },
   {
