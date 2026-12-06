@@ -49,6 +49,7 @@ for r in rows if isinstance(rows, list) else []:
     for x in (d.get("taste") or [])[-150:]:
         lw = anyw.get(x.get("id") if isinstance(x, dict) else x)
         if lw and lw.get("img", "").startswith("https:"): loved.append(lw["img"])
+print(f"{len(rows) if isinstance(rows, list) else rows} progress rows, {len(want)} Wall pictures, {len(loved)} loved ({len(set(loved))} different)")
 want += loved
 # comparison cards
 for c in cmp:
