@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "6 Dec, 20:19"; // shown as a small footnote on the Me page
+const BUILD_AT = "6 Dec, 20:56"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -616,6 +616,9 @@ const own = u => THUMBS.map[u] ? THUMBS.base + THUMBS.map[u] : "";
 const tsrc = u => { const o = own(u); if (o && imgOK[o] !== false) return o; return imgOK[sm(u)] === false ? u : sm(u); }; // small copy unless it failed to load
 /* whichever copy this phone already has, so it shows at once; otherwise the fastest one */
 const fastSrc = u => [own(u), sm(u), u].find(x => x && (LOADED.has(x) || GOODS.has(x))) || tsrc(u);
+const bigc = u => THUMBS.big && THUMBS.big[u] ? THUMBS.base + THUMBS.big[u] : "";
+const bigSrc = u => { const b = bigc(u); return b && imgOK[b] !== false ? b : u; }; // our 1000px copy of a question picture, else the museum's
+const loadBig = async u => (bigc(u) && await loadImg(bigc(u))) || loadImg(u);
 const loadSm = async u => (own(u) && await loadImg(own(u))) || (await loadImg(sm(u))) || (sm(u) !== u && loadImg(u));
 /* every picture goes through one queue: a few at a time per museum (Wikimedia refuses bursts), up to three tries, and a picture that failed once is tried again later instead of being written off for the session */
 const PQ = {act: {}, q: []}, PCACHE = {}, LOADED = new Set();
@@ -687,14 +690,14 @@ async function prepare(q){
     return Object.assign({}, q, {images: imgs});
   }
   if (q.type === "order"){ await Promise.all(q.items.map(it => it.art && W[it.art] ? loadSm(W[it.art].img) : true)); return q; }
-  if (q.art && W[q.art] && !(await loadImg(W[q.art].img))) return q.needsArt ? null : Object.assign({}, q, {art:null});
+  if (q.art && W[q.art] && !(await loadBig(W[q.art].img))) return q.needsArt ? null : Object.assign({}, q, {art:null});
   if (q.type === "mc" && q.options.every(venue)){
     const ok = await Promise.all(q.options.map(o => loadSm(venue(o).img)));
     if (ok.every(Boolean)) return Object.assign({}, q, {venues:true});
   }
   return q;
 }
-function prefetch(q){ if (!q) return; if (q.type === "pick") q.images.forEach(id => loadSm(W[id].img)); else if (q.art && W[q.art]) loadImg(W[q.art].img); }
+function prefetch(q){ if (!q) return; if (q.type === "pick") q.images.forEach(id => loadSm(W[id].img)); else if (q.art && W[q.art]) loadBig(W[q.art].img); }
 
 /* ---------------- sessions ---------------- */
 let S = null;
@@ -805,7 +808,7 @@ const NEW = () => !!pid; // the new look, Swipe and the Wall: everyone since 24 
 function setTab(t){ setTimeout(() => { try { drawTix(); } catch(e){} }, 0); $$("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t)); document.body.dataset.tab = t; document.body.classList.toggle("newlook", !!NEW()); }
 $$("nav.tabs button").forEach(b => b.onclick = () => { S = null; go(b.dataset.tab); });
 function go(t, a){ inRound(false); setTab(t === "topic" ? "topics" : t); scrollTo(0, 0); view.ontouchstart = view.ontouchend = null; ({today:renderToday, topics:renderTopics, me:renderMe, topic:renderTopic})[t](a); }
-function figure(w, cls = ""){ const u = /thumb/.test(cls) ? tsrc(w && w.img) : w && w.img; return w ? `<figure class="spot ${cls}" data-src="${esc(w.img)}"><img src="${esc(u)}" decoding="async" alt="${w.photo ? esc(w.title) : "The artwork for this question"}" referrerpolicy="no-referrer" onerror="const f=this.closest('figure');if(this.src!==f.dataset.src){this.src=f.dataset.src}else{f.classList.add('gone')}"></figure>` : ""; }
+function figure(w, cls = ""){ const u = /thumb/.test(cls) ? tsrc(w && w.img) : w && bigSrc(w.img); return w ? `<figure class="spot ${cls}" data-src="${esc(w.img)}"><img src="${esc(u)}" decoding="async" alt="${w.photo ? esc(w.title) : "The artwork for this question"}" referrerpolicy="no-referrer" onerror="const f=this.closest('figure');if(this.src!==f.dataset.src){this.src=f.dataset.src}else{f.classList.add('gone')}"></figure>` : ""; }
 function label(w){
   if (!w) return "";
   if (w.photo) return `<div class="label"><span>${esc(w.title)}</span></div>`;

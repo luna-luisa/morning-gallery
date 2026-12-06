@@ -141,6 +141,7 @@ The nightly picture check (tools/trim_deck.py) finds paper margins, mounts and p
 ## Our own small copies (6 Dec 2026)
 - Only pictures that must load fast get a copy: everyone's Wall picture, everything anyone loved in Swipe (last 150 each), comparison cards, topic thumbnails, and 24 Swipe deck pictures that change each Monday. 480px, JPEG.
 - Made by tools/make_thumbs.py in the daily picture check. Stored in the Supabase storage bucket "thumbs" (public; the script creates it if missing). Needs the SUPABASE_SERVICE_KEY secret; the project address is read from the live config.js.
+- Question pictures: every work in content/works.json also gets a 1000px copy ("big" in thumbs.json), so a busy museum can't slow a round. The app falls back to the museum's picture.
 - content/thumbs.json maps each original address to its copy. The app uses the copy first and falls back to the museum's picture if the copy fails.
 - The picture check only confirms pictures load and measures them. It does not judge what they show: Claude looks at new works on the contact sheets in the private sheets repo before calling them done.
 

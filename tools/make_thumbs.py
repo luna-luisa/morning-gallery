@@ -7,7 +7,7 @@ first, falling back to the museum's own picture if ours fails.
 
 Needs SUPABASE_SERVICE_KEY (GitHub secret). The project address is read from the live config.js.
 """
-import datetime, hashlib, io, json, os, re, sys
+import datetime, hashlib, io, json, os, re, sys, time
 import requests
 from PIL import Image
 
@@ -84,6 +84,31 @@ for u in dict.fromkeys(want):
         else: failed += 1; print("upload", up.status_code, up.text[:120])
     except Exception as e:
         failed += 1; print("skip", u[:80], e)
-json.dump({"base": f"{URL}/storage/v1/object/public/thumbs/", "map": mp, "peek": [w["id"] for w in peek]},
+# question pictures: every work in the quiz gets a 1000px copy, so a busy museum (Wikimedia above all) can't slow a round down
+try: oldb = json.load(open("content/thumbs.json")).get("big", {})
+except Exception: oldb = {}
+big, bmade, bfail = {}, 0, 0
+for w in works.values():
+    u = w.get("img", "")
+    if not u.startswith("https:"): continue
+    name = hashlib.sha1(u.encode()).hexdigest()[:20] + "-b.jpg"
+    if oldb.get(u) == name: big[u] = name; continue
+    for attempt in range(3):
+        try:
+            r = S.get(u, timeout=40)
+            if r.status_code == 429: time.sleep(10 * (attempt + 1)); continue
+            r.raise_for_status()
+            im = Image.open(io.BytesIO(r.content)).convert("RGB"); im.thumbnail((1000, 1000))
+            b = io.BytesIO(); im.save(b, "JPEG", quality=82, optimize=True)
+            up = requests.post(f"{URL}/storage/v1/object/thumbs/{name}", headers={**H, "Content-Type": "image/jpeg", "x-upsert": "true", "Cache-Control": "max-age=31536000"}, data=b.getvalue(), timeout=60)
+            if up.status_code in (200, 201): big[u] = name; bmade += 1
+            else: bfail += 1
+            break
+        except Exception as e:
+            if attempt == 2: bfail += 1; print("big skip", w["id"], str(e)[:80])
+            time.sleep(2)
+    time.sleep(0.3)
+print(f"{len(big)} question copies ({bmade} new, {bfail} failed)")
+json.dump({"base": f"{URL}/storage/v1/object/public/thumbs/", "map": mp, "peek": [w["id"] for w in peek], "big": big},
           open("content/thumbs.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(f"{len(mp)} copies ({made} new, {failed} failed)")
