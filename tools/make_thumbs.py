@@ -37,7 +37,10 @@ cmp = json.load(open("content/compare.json")).get("items", [])
 
 want, loved = [], []
 # everyone's Wall picture
-rows = requests.get(f"{URL}/rest/v1/kv", params={"select": "id,data", "id": "like.progress:*"}, headers=H, timeout=60).json()
+# read the way the app does, with the public key from config.js (the service key isn't allowed to read the table)
+ak = re.search(r"SUPABASE_ANON_KEY\W+([A-Za-z0-9._-]{20,})", cfg)
+RH = {"apikey": ak.group(1), "Authorization": f"Bearer {ak.group(1)}"} if ak else H
+rows = requests.get(f"{URL}/rest/v1/kv", params={"select": "id,data", "id": "like.progress:*"}, headers=RH, timeout=60).json()
 for r in rows if isinstance(rows, list) else []:
     d = r.get("data") or {}
     if isinstance(d, str):
