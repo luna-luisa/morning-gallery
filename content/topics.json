@@ -11,7 +11,8 @@
    "related": [
     "van-eyck",
     "baroque",
-    "national-gallery"
+    "national-gallery",
+    "agnolo-bronzino"
    ],
    "intro": [
     {
@@ -704,7 +705,8 @@
    "related": [
     "royal-academy",
     "romanticism",
-    "rococo"
+    "rococo",
+    "robert-feke"
    ],
    "intro": [
     {
@@ -1181,7 +1183,8 @@
    "related": [
     "romanticism",
     "impressionism",
-    "preraphaelites"
+    "preraphaelites",
+    "giovanni-segantini"
    ],
    "intro": [
     {
@@ -1527,7 +1530,8 @@
     "fauvism",
     "expressionism",
     "edo-japan",
-    "van-gogh"
+    "van-gogh",
+    "giovanni-segantini"
    ],
    "intro": [
     {
@@ -3730,7 +3734,8 @@
     "van-eyck",
     "renaissance",
     "romanticism",
-    "rembrandt"
+    "rembrandt",
+    "agnolo-bronzino"
    ],
    "intro": [
     {
@@ -3899,6 +3904,32 @@
      ],
      "explain": "Sensation showed Charles Saatchi's collection of Young British Artists (YBAs).",
      "reveal": "burlington"
+    },
+    {
+     "id": "royal-academy-5",
+     "level": 3,
+     "q": "Whose art collection filled the Sensation show at the Royal Academy in London in 1997?",
+     "options": [
+      "Charles Saatchi",
+      "Peggy Guggenheim",
+      "Henry Tate",
+      "Nicholas Serota"
+     ],
+     "explain": "An advertising mogul and leading collector, he owned all the works in the show.",
+     "reveal": "none"
+    },
+    {
+     "id": "royal-academy-6",
+     "level": 4,
+     "q": "After London and Berlin, Sensation went to which New York museum, where the mayor attacked it?",
+     "options": [
+      "Brooklyn Museum, New York",
+      "Museum of Modern Art, New York",
+      "Guggenheim Museum, New York",
+      "Whitney Museum of American Art, New York"
+     ],
+     "explain": "In 1999 Mayor Rudolph Giuliani tried to cut the museum's funding, above all over Chris Ofili's The Holy Virgin Mary.",
+     "reveal": "none"
     }
    ]
   },
@@ -7869,7 +7900,8 @@
    "timeline": false,
    "related": [
     "impressionism",
-    "edo-japan"
+    "edo-japan",
+    "robert-feke"
    ],
    "intro": [
     {
@@ -8867,6 +8899,585 @@
    "to": 1955,
    "fade": false,
    "look": "woodblock prints of soft, floating abstract shapes and textures"
+  },
+  "giovanni-segantini": {
+   "name": "Giovanni Segantini",
+   "kind": "artist",
+   "group": "next",
+   "movement": "postimpressionism",
+   "era": "Divisionism",
+   "year": 1890,
+   "span": "1858–1899",
+   "timeline": false,
+   "related": [
+    "postimpressionism",
+    "realism"
+   ],
+   "intro": [
+    {
+     "title": "Who was he?",
+     "text": "An Italian painter (1858–1899), born in Arco, then part of Austria, who grew up poor in Milan. He became famous across Europe for big, light-filled pictures of the Alps and the people and animals who lived there.",
+     "art": "seg-midday"
+    },
+    {
+     "title": "Threads of colour",
+     "text": "From 1886 he laid strokes of pure colour side by side instead of mixing them, a technique called Divisionism, to make the clear mountain light sparkle.",
+     "art": "seg-ploughing"
+    },
+    {
+     "title": "Look for",
+     "text": "Long, thread-like brushstrokes, bright Alpine light and, in his later years, dreamlike scenes about life, love, motherhood and death.",
+     "art": "seg-evil-mothers"
+    }
+   ],
+   "questions": [
+    {
+     "id": "giovanni-segantini-1",
+     "level": 1,
+     "q": "What did Giovanni Segantini paint above all?",
+     "options": [
+      "The Alps and mountain life",
+      "Busy city streets",
+      "Storms at sea",
+      "Kings and queens"
+     ],
+     "explain": "He lived in the Swiss mountains from 1886 and painted their pastures, farmers and animals.",
+     "reveal": "seg-midday"
+    },
+    {
+     "id": "giovanni-segantini-2",
+     "level": 1,
+     "q": "Which country did Segantini move to in 1886, for its mountains?",
+     "options": [
+      "Switzerland",
+      "Spain",
+      "Norway",
+      "Greece"
+     ],
+     "explain": "He moved his family to Savognin, in the Swiss Alps, and later higher still, to the Engadine valley."
+    },
+    {
+     "id": "giovanni-segantini-3",
+     "level": 1,
+     "q": "In which century did Segantini live?",
+     "options": [
+      "The 1800s",
+      "The 1600s",
+      "The 1700s",
+      "The 1900s"
+     ],
+     "explain": "He was born in 1858 and died in 1899, aged 41."
+    },
+    {
+     "id": "giovanni-segantini-4",
+     "level": 1,
+     "q": "Segantini thought of which country as his true homeland?",
+     "options": [
+      "Italy",
+      "France",
+      "Germany",
+      "Spain"
+     ],
+     "explain": "He turned down Swiss citizenship more than once, saying Italy was his true home."
+    },
+    {
+     "id": "giovanni-segantini-5",
+     "level": 1,
+     "q": "What do Segantini's later paintings add to the mountain landscape?",
+     "options": [
+      "Dreamlike symbols of life and death",
+      "Comic-strip speech bubbles",
+      "Scraps of newspaper",
+      "Drips of house paint"
+     ],
+     "explain": "He called his approach \"naturalist Symbolism\".",
+     "reveal": "seg-evil-mothers"
+    },
+    {
+     "id": "giovanni-segantini-6",
+     "level": 2,
+     "q": "What is Segantini's way of painting in separate strokes of pure colour called?",
+     "options": [
+      "Divisionism",
+      "Cubism",
+      "Fauvism",
+      "Surrealism"
+     ],
+     "explain": "His dealer Vittore Grubicy urged him to separate his colours to make them brighter.",
+     "reveal": "seg-ploughing"
+    },
+    {
+     "id": "giovanni-segantini-7",
+     "level": 2,
+     "q": "In which city did Segantini grow up, after his mother died?",
+     "options": [
+      "Milan",
+      "Paris",
+      "Vienna",
+      "London"
+     ],
+     "explain": "He ran away there aged seven, and later studied at its Brera Academy."
+    },
+    {
+     "id": "giovanni-segantini-8",
+     "level": 3,
+     "q": "Why could Segantini never get a passport?",
+     "options": [
+      "He had no nationality",
+      "He had been banned from travel",
+      "He refused to have his photograph taken",
+      "He was too young"
+     ],
+     "explain": "His Austrian citizenship was given up when he was a boy and no Italian one was applied for, so he stayed stateless all his life."
+    },
+    {
+     "id": "giovanni-segantini-9",
+     "level": 3,
+     "q": "Who was Segantini's dealer and lifelong backer?",
+     "options": [
+      "Vittore Grubicy",
+      "Theo van Gogh",
+      "Paul Durand-Ruel",
+      "Ambroise Vollard"
+     ],
+     "explain": "Grubicy introduced him to new ideas, from Millet's peasant scenes to Symbolism."
+    },
+    {
+     "id": "giovanni-segantini-10",
+     "level": 4,
+     "q": "In 1890 which Brussels exhibition gave Segantini a whole room?",
+     "options": [
+      "Les XX",
+      "The Vienna Secession",
+      "The Blue Rider",
+      "The Salon des Refusés"
+     ],
+     "explain": "It was an honour also given to Cézanne, Gauguin and Van Gogh."
+    },
+    {
+     "id": "giovanni-segantini-11",
+     "level": 4,
+     "q": "Which museum owns Segantini's The Evil Mothers (1894)?",
+     "options": [
+      "Belvedere, Vienna",
+      "Kunsthistorisches Museum, Vienna",
+      "Leopold Museum, Vienna",
+      "Tate Britain"
+     ],
+     "explain": "It was bought by the artists of the Vienna Secession.",
+     "reveal": "seg-evil-mothers"
+    },
+    {
+     "id": "giovanni-segantini-12",
+     "level": 5,
+     "q": "What are the three parts of Segantini's great Alpine triptych called?",
+     "options": [
+      "Life, Nature and Death",
+      "Spring, Summer and Winter",
+      "Morning, Noon and Night",
+      "Faith, Hope and Love"
+     ],
+     "explain": "It is now the heart of the Segantini Museum in St. Moritz."
+    },
+    {
+     "id": "giovanni-segantini-13",
+     "level": 5,
+     "q": "His Alpine triptych grew out of a plan for what?",
+     "options": [
+      "A huge panorama for the 1900 Paris world's fair",
+      "A ceiling for a Milan church",
+      "Posters for Swiss railways",
+      "A set for an opera"
+     ],
+     "explain": "The panorama of the Engadine was scaled down for lack of money."
+    }
+   ],
+   "from": 1879,
+   "to": 1899,
+   "fade": false,
+   "look": "glittering Alpine scenes painted in thread-like strokes of pure colour"
+  },
+  "agnolo-bronzino": {
+   "name": "Agnolo Bronzino",
+   "kind": "artist",
+   "group": "next",
+   "movement": "renaissance",
+   "era": "The Renaissance",
+   "year": 1545,
+   "span": "1503–1572",
+   "timeline": false,
+   "related": [
+    "renaissance",
+    "national-gallery"
+   ],
+   "intro": [
+    {
+     "title": "Who was he?",
+     "text": "A painter from Florence (1503–1572) who became court painter to Cosimo I de' Medici, the city's ruler. He is best known for cool, polished portraits of the Medici court.",
+     "art": "bronzino-young-man"
+    },
+    {
+     "title": "Part of the Renaissance",
+     "text": "He trained with Pontormo and belongs to Mannerism, the late Renaissance style that swapped calm balance for elegance: long, graceful figures in artful poses.",
+     "art": "bronzino-panciatichi"
+    },
+    {
+     "title": "Look for",
+     "text": "Smooth, porcelain-like skin, calm and distant faces, and silks, jewels and lace painted in minute detail.",
+     "art": "bronzino-eleonora"
+    }
+   ],
+   "questions": [
+    {
+     "id": "agnolo-bronzino-1",
+     "level": 1,
+     "q": "In which city did Bronzino live and work?",
+     "options": [
+      "Florence",
+      "Venice",
+      "Rome",
+      "Paris"
+     ],
+     "explain": "He spent his whole life there."
+    },
+    {
+     "id": "agnolo-bronzino-2",
+     "level": 1,
+     "q": "What kind of painting is Bronzino best known for?",
+     "options": [
+      "Portraits",
+      "Landscapes",
+      "Still lifes",
+      "Battle scenes"
+     ],
+     "explain": "His court portraits shaped how European rulers were painted for a century.",
+     "reveal": "bronzino-young-man"
+    },
+    {
+     "id": "agnolo-bronzino-3",
+     "level": 1,
+     "q": "Which ruling family did Bronzino work for as court painter?",
+     "options": [
+      "The Medici",
+      "The Tudors",
+      "The Borgias",
+      "The Romanovs"
+     ],
+     "explain": "He painted Duke Cosimo I de' Medici, his wife Eleonora and their court."
+    },
+    {
+     "id": "agnolo-bronzino-4",
+     "level": 1,
+     "q": "In Bronzino's famous portrait, who is Eleonora di Toledo shown with?",
+     "options": [
+      "Her son",
+      "Her dog",
+      "Her husband",
+      "Her maid"
+     ],
+     "explain": "Her son Giovanni stands beside her, but her dress takes up more space than either of them.",
+     "reveal": "bronzino-eleonora"
+    },
+    {
+     "id": "agnolo-bronzino-5",
+     "level": 1,
+     "q": "In which century did Bronzino paint?",
+     "options": [
+      "The 1500s",
+      "The 1400s",
+      "The 1600s",
+      "The 1700s"
+     ],
+     "explain": "He was born in 1503 and died in 1572."
+    },
+    {
+     "id": "agnolo-bronzino-6",
+     "level": 2,
+     "q": "Who was Bronzino's teacher?",
+     "options": [
+      "Pontormo",
+      "Titian",
+      "Caravaggio",
+      "Rembrandt"
+     ],
+     "explain": "He was apprenticed to Pontormo at 14, and they worked together for years."
+    },
+    {
+     "id": "agnolo-bronzino-7",
+     "level": 2,
+     "q": "Bronzino belongs to which late Renaissance style, known for elegant, elongated figures?",
+     "options": [
+      "Mannerism",
+      "Baroque",
+      "Rococo",
+      "Gothic"
+     ],
+     "explain": "Mannerism followed the calm balance of the High Renaissance."
+    },
+    {
+     "id": "agnolo-bronzino-8",
+     "level": 3,
+     "q": "Bronzino's best-known painting, Venus, Cupid, Folly and Time, hangs in…",
+     "options": [
+      "National Gallery, London",
+      "Uffizi, Florence",
+      "Louvre, Paris",
+      "Prado, Madrid"
+     ],
+     "explain": "It dates from about 1544–45.",
+     "reveal": "none"
+    },
+    {
+     "id": "agnolo-bronzino-9",
+     "level": 3,
+     "q": "Besides painting, what else did Bronzino write?",
+     "options": [
+      "Poetry",
+      "Operas",
+      "Cookbooks",
+      "Newspaper columns"
+     ],
+     "explain": "His most personal portraits are of writers, such as his friend the poet Laura Battiferri."
+    },
+    {
+     "id": "agnolo-bronzino-10",
+     "level": 4,
+     "q": "In 1563 Bronzino was a founding member of which art academy?",
+     "options": [
+      "The Accademia delle Arti del Disegno in Florence",
+      "The Royal Academy in London",
+      "The Académie Royale in Paris",
+      "The Accademia di San Luca in Rome"
+     ],
+     "explain": "Florence's academy was set up in 1563, decades before the Royal Academy in London."
+    },
+    {
+     "id": "agnolo-bronzino-11",
+     "level": 4,
+     "q": "Who was Bronzino's favourite pupil?",
+     "options": [
+      "Alessandro Allori",
+      "Pontormo",
+      "Michelangelo",
+      "Raphael"
+     ],
+     "explain": "Bronzino was living with the Allori family when he died in 1572."
+    },
+    {
+     "id": "agnolo-bronzino-12",
+     "level": 5,
+     "q": "Bronzino first worked for the Medici in 1539, decorating for which event?",
+     "options": [
+      "The wedding of Cosimo I and Eleonora di Toledo",
+      "A pope's coronation",
+      "The funeral of Michelangelo",
+      "A visit by the King of France"
+     ],
+     "explain": "Soon afterwards he became the court's official painter."
+    },
+    {
+     "id": "agnolo-bronzino-13",
+     "level": 5,
+     "q": "Why do many of Bronzino's Medici portraits exist in several versions?",
+     "options": [
+      "Cosimo sent copies as diplomatic gifts",
+      "The originals were all lost in a fire",
+      "Each sitter had to approve three versions",
+      "He painted one for every Medici palace"
+     ],
+     "explain": "Bronzino and his workshop made copies for Cosimo to give away."
+    }
+   ],
+   "from": 1525,
+   "to": 1572,
+   "fade": false,
+   "look": "cool, polished court portraits with porcelain skin and dazzling fabrics"
+  },
+  "robert-feke": {
+   "name": "Robert Feke",
+   "kind": "artist",
+   "group": "next",
+   "movement": "british18c",
+   "era": "Colonial American portraits",
+   "year": 1746,
+   "span": "about 1705–1752",
+   "timeline": false,
+   "related": [
+    "british18c",
+    "mary-cassatt"
+   ],
+   "intro": [
+    {
+     "title": "Who was he?",
+     "text": "An American portrait painter (about 1705 to about 1752), born at Oyster Bay on Long Island, New York. In the 1740s he painted wealthy merchants and their families in Boston, Newport and Philadelphia.",
+     "art": "feke-self"
+    },
+    {
+     "title": "Colonial America",
+     "text": "He worked in Britain's American colonies, a generation before independence. Art historians say he set a new standard for the colonial painters who came after him.",
+     "art": "feke-waldo"
+    },
+    {
+     "title": "Look for",
+     "text": "Calm, upright sitters in shining silks and satins, often set against a soft, dark landscape.",
+     "art": "feke-woman"
+    }
+   ],
+   "questions": [
+    {
+     "id": "robert-feke-1",
+     "level": 1,
+     "q": "Where did Robert Feke paint his portraits?",
+     "options": [
+      "Britain's American colonies",
+      "Paris",
+      "Rome",
+      "Madrid"
+     ],
+     "explain": "He worked in Boston, Newport and Philadelphia in the 1740s."
+    },
+    {
+     "id": "robert-feke-2",
+     "level": 1,
+     "q": "What did Robert Feke mainly paint?",
+     "options": [
+      "Portraits",
+      "Landscapes",
+      "Battle scenes",
+      "Still lifes"
+     ],
+     "explain": "He painted leading families in Boston, Newport and Philadelphia.",
+     "reveal": "feke-apthorp"
+    },
+    {
+     "id": "robert-feke-3",
+     "level": 1,
+     "q": "Who did Feke mostly paint?",
+     "options": [
+      "Wealthy merchants and their families",
+      "Kings and queens",
+      "Farm workers",
+      "Saints and angels"
+     ],
+     "explain": "His sitters were rich merchants and landowners in the colonies.",
+     "reveal": "feke-woman"
+    },
+    {
+     "id": "robert-feke-4",
+     "level": 1,
+     "q": "In which century did Robert Feke work?",
+     "options": [
+      "The 1700s",
+      "The 1500s",
+      "The 1800s",
+      "The 1900s"
+     ],
+     "explain": "His known paintings date from the 1740s."
+    },
+    {
+     "id": "robert-feke-5",
+     "level": 1,
+     "q": "Feke painted which famous American in about 1746?",
+     "options": [
+      "Benjamin Franklin",
+      "George Washington",
+      "Thomas Jefferson",
+      "John Adams"
+     ],
+     "explain": "The portrait belongs to Harvard University.",
+     "reveal": "none"
+    },
+    {
+     "id": "robert-feke-6",
+     "level": 2,
+     "q": "In 1741 Feke painted a large group portrait of which family?",
+     "options": [
+      "The Royalls",
+      "The Medici",
+      "The Washingtons",
+      "The Tudors"
+     ],
+     "explain": "Isaac Royall and Family is at Harvard Law School.",
+     "reveal": "none"
+    },
+    {
+     "id": "robert-feke-7",
+     "level": 2,
+     "q": "Where was Robert Feke born?",
+     "options": [
+      "Oyster Bay, New York",
+      "London",
+      "Paris",
+      "Dublin"
+     ],
+     "explain": "He grew up on Long Island before moving to Boston in 1741."
+    },
+    {
+     "id": "robert-feke-8",
+     "level": 3,
+     "q": "Feke worked in Newport, a busy port in which colony?",
+     "options": [
+      "Rhode Island",
+      "Virginia",
+      "Georgia",
+      "New Hampshire"
+     ],
+     "explain": "He worked there, in Boston and in Philadelphia."
+    },
+    {
+     "id": "robert-feke-9",
+     "level": 3,
+     "q": "About how many of Feke's paintings survive?",
+     "options": [
+      "About 60",
+      "About 600",
+      "About 6",
+      "About 2,000"
+     ],
+     "explain": "Twelve of them are signed and dated."
+    },
+    {
+     "id": "robert-feke-10",
+     "level": 4,
+     "q": "Feke's Isaac Royall and Family (1741) borrowed its layout from a group portrait by which painter?",
+     "options": [
+      "John Smibert",
+      "John Singleton Copley",
+      "Thomas Gainsborough",
+      "Joshua Reynolds"
+     ],
+     "explain": "Smibert's The Bermuda Group (1729) was painted in Boston.",
+     "reveal": "none"
+    },
+    {
+     "id": "robert-feke-11",
+     "level": 5,
+     "q": "The last record of Feke dates from 1751. What happened to him after that?",
+     "options": [
+      "No one knows for sure",
+      "He became a judge in London",
+      "He opened an art school in Paris",
+      "He sailed to China"
+     ],
+     "explain": "Old stories that he died in Barbados or Bermuda have never been proved."
+    },
+    {
+     "id": "robert-feke-12",
+     "level": 5,
+     "q": "Only twelve of Feke's surviving paintings are what?",
+     "options": [
+      "Signed and dated",
+      "Landscapes",
+      "Self-portraits",
+      "Painted in London"
+     ],
+     "explain": "The rest are known to be his from their style and history."
+    }
+   ],
+   "from": 1741,
+   "to": 1751,
+   "fade": false,
+   "look": "calm, elegant portraits of colonial merchants and their wives in shining silks"
   }
  }
 }

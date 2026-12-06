@@ -377,6 +377,112 @@
      "explain": "Pop took its look from mass culture. The others are YBA works by Hirst and Emin."
     }
    ]
+  },
+  {
+   "id": "preraphaelites-impressionism",
+   "title": "Pre-Raphaelite or Impressionist?",
+   "topics": [
+    "preraphaelites",
+    "impressionism"
+   ],
+   "added": "2026-12-06",
+   "cards": [
+    {
+     "title": "Pre-Raphaelites",
+     "sub": "From 1848, London",
+     "art": "ophelia",
+     "text": "Stories from poems, legends and the Bible, with every leaf and fold sharp and jewel-bright, painted slowly and with great care."
+    },
+    {
+     "title": "Impressionism",
+     "sub": "1870s and 1880s, Paris",
+     "art": "impression-sunrise",
+     "text": "Quick, visible brushstrokes that catch passing light and modern life, often painted outdoors in one go."
+    },
+    {
+     "title": "How to tell them apart",
+     "pair": [
+      "ophelia",
+      "impression-sunrise"
+     ],
+     "text": "Crisp detail everywhere and a story to read? Pre-Raphaelite. Loose dabs of paint catching a moment of light? Impressionist."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Which is more typical of the Pre-Raphaelites?",
+     "options": [
+      "Scenes from poems and legends in sharp detail",
+      "Quick dabs of paint catching passing light",
+      "Lively scenes of modern Paris",
+      "Bright, flat images of brands and film stars"
+     ],
+     "explain": "Millais's Ophelia, from Shakespeare's Hamlet, is a famous example."
+    },
+    {
+     "q": "Which painter was a founder of the Pre-Raphaelite Brotherhood?",
+     "options": [
+      "Dante Gabriel Rossetti",
+      "Claude Monet",
+      "Pierre-Auguste Renoir",
+      "Berthe Morisot"
+     ],
+     "explain": "Rossetti founded it in London in 1848 with John Everett Millais and William Holman Hunt."
+    }
+   ]
+  },
+  {
+   "id": "expressionism-abexp",
+   "title": "Expressionist or Abstract Expressionist?",
+   "topics": [
+    "expressionism",
+    "abexp"
+   ],
+   "added": "2026-12-06",
+   "cards": [
+    {
+     "title": "Expressionism",
+     "sub": "About 1905 to the 1920s, mainly Germany",
+     "art": "kirchner-street-dresden",
+     "text": "Real people, streets and landscapes, twisted out of shape and painted in harsh colours to show strong feelings."
+    },
+    {
+     "title": "Abstract Expressionism",
+     "sub": "1940s and 1950s, New York",
+     "art": "kline-meryon",
+     "text": "Huge, mostly abstract canvases: bold slashes, drips or fields of colour that carry the feeling on their own."
+    },
+    {
+     "title": "How to tell them apart",
+     "pair": [
+      "kirchner-street-dresden",
+      "kline-meryon"
+     ],
+     "text": "Can you still see people or places, bent out of shape? Expressionism. Little or no subject, just paint on a big canvas? Abstract Expressionism."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where did Abstract Expressionism begin?",
+     "options": [
+      "New York",
+      "Dresden",
+      "Vienna",
+      "Munich"
+     ],
+     "explain": "It began in the 1940s. Dresden and Munich were homes of German Expressionism."
+    },
+    {
+     "q": "Which artist was an Abstract Expressionist?",
+     "options": [
+      "Jackson Pollock",
+      "Ernst Ludwig Kirchner",
+      "Franz Marc",
+      "Edvard Munch"
+     ],
+     "explain": "Pollock dripped and poured paint onto canvases laid on the floor. The others painted people, animals and places."
+    }
+   ]
   }
  ]
 }
