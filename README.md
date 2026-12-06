@@ -145,3 +145,7 @@ The nightly picture check (tools/trim_deck.py) finds paper margins, mounts and p
 - The picture check only confirms pictures load and measures them. It does not judge what they show: Claude looks at new works on the contact sheets in the private sheets repo before calling them done.
 
 - When a question is about a work we have no free picture of, the reveal can show another work, but the explanation must say so in one short line, so the picture never looks like the work the question named.
+
+## Back after a while (6 Dec 2026, live for everyone)
+- If you last played a topic 14 days ago or more, it starts with its introduction again, labelled "Reminder", with Skip in place of Close. On Today the card says "A quick reminder, then N questions." Same from the Topics list.
+- The Swipe stack on Topics shows works that have our own small copy first (already loaded ones first of all), and the first 8 copies are loaded quietly when the deck loads.

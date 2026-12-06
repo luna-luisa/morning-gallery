@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "6 Dec, 09:53"; // shown as a small footnote on the Me page
+const BUILD_AT = "6 Dec, 19:59"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -500,6 +500,8 @@ function lastDay(tid){
   Object.values(T(tid).hits || {}).forEach(a => a.forEach(x => { if (x > d) d = x; }));
   return d;
 }
+/* back after two weeks or more: a quick, skippable reminder of the introduction first */
+const rusty = tid => { const d = lastDay(tid); return !!(T(tid).intro && d && (Date.parse(today()) - Date.parse(d)) / 864e5 >= 14); };
 const studied = tid => !!(T(tid).intro || lastDay(tid));
 function pickBy(list, salt){ return list.slice().sort((a, b) => hash(salt + a) - hash(salt + b))[0]; }
 function morningTier(t){
@@ -597,7 +599,7 @@ function addPts(n){
 const lastWeekKey = () => { const d = londonDay(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 7); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 const weekPts = st => st && st.ptsS === SEASON && st.pts && st.pts.k === weekKey() ? st.pts.n : 0;
 const lastPts = st => !st || st.ptsS !== SEASON ? 0 : st.pts && st.pts.k === lastWeekKey() ? st.pts.n : st.ptsPrev && st.ptsPrev.k === lastWeekKey() ? st.ptsPrev.n : 0;
-function playTopic(tid){ if (T(tid).intro) startTopic(tid); else showIntro(tid, () => startTopic(tid), "Start the questions"); }
+function playTopic(tid){ if (rusty(tid)) return showIntro(tid, () => startTopic(tid), "Start the questions", 0, true); if (T(tid).intro) startTopic(tid); else showIntro(tid, () => startTopic(tid), "Start the questions"); }
 
 /* ---------------- images: check before showing, swap failures ---------------- */
 const imgOK = {};
@@ -713,7 +715,7 @@ function buildRound(){
 }
 function startRound(){
   const td = topicOfDay();
-  const t = TOPICS[td.topic], fresh = !T(td.topic).intro;
+  const t = TOPICS[td.topic], fresh = !T(td.topic).intro, remind = rusty(td.topic);
   const round = buildRound(), nq = round.filter(x => x.section === "topic").length;
   const begin = () => { S = {mode:"round", q: round, i:0, score:0, results:[]}; next(0); };
   setTab("today"); scrollTo(0, 0); inRound(true);
@@ -722,13 +724,13 @@ function startRound(){
   view.innerHTML = `<div class="rooms">
       <div class="room r1"><div class="sign"><span class="n">1</span><span class="v">Today's topic</span></div>
         <div class="rbody">${w ? `<div class="roomimg" style="background-image:url('${esc(w.img)}')"></div>` : ""}
-          <div class="rtext"><b>${esc(t.name)}</b><span class="muted">${fresh ? `A short introduction, then ${nq} questions.` : `${nq} questions, a little deeper each time.`}</span></div></div></div>
+          <div class="rtext"><b>${esc(t.name)}</b><span class="muted">${fresh ? `A short introduction, then ${nq} questions.` : remind ? `A quick reminder, then ${nq} questions.` : `${nq} questions, a little deeper each time.`}</span></div></div></div>
       ${dv ? `<div class="room r2"><div class="sign"><span class="n">2</span></div>
         <div class="rtext"><b>Quick <span class="serif">fire</span></b><span class="muted">${dv.count} on art news and other topics</span>
           <div class="thumbs">${thumbs.map(u => `<span style="background-image:url('${esc(tsrc(u))}')"></span>`).join("")}<span class="news">News</span></div></div></div>` : ""}
     </div><div class="dock row"><button class="btn ghost" id="back">Back</button><button class="btn" id="go">Let's go</button></div>`;
   $("#back").onclick = () => go("today");
-  $("#go").onclick = () => fresh ? showIntro(td.topic, () => { T(td.topic).intro = true; save(); begin(); }, "Start the questions") : withLesson(td.topic, begin);
+  $("#go").onclick = () => fresh ? showIntro(td.topic, () => { T(td.topic).intro = true; save(); begin(); }, "Start the questions") : remind ? showIntro(td.topic, () => withLesson(td.topic, begin), "Start the questions", 0, true) : withLesson(td.topic, begin);
 }
 const lessonFor = (tid, L) => ((TOPICS[tid] && TOPICS[tid].lessons) || {})[L] || [];
 /* a new level unlocks a short lesson, shown at the start of the next round on that topic (never mid-round, never in quick fire) */
@@ -818,19 +820,19 @@ function askPrompt(x, hasPic){
 }
 const SECTION = {topic: x => tName(x.topic), review: x => "Review · " + tName(x.topic), mixed: x => "Something different · " + tName(x.topic), quick: x => "Quick fire · " + tName(x.topic), news: () => (S && S.mode === "round" ? "Quick fire · " : "") + "In the news"};
 
-function showIntro(tid, done, finishLabel, lessonLevel){
+function showIntro(tid, done, finishLabel, lessonLevel, remind){
   const t = TOPICS[tid], cards = lessonLevel ? lessonFor(tid, lessonLevel) : t.intro.filter(c => (c.title !== "In the news" || featured().includes(tid)) && !(c.until && c.until < today())); let i = 0; inRound(true);
-  const what = lessonLevel ? `${LEVELS[lessonLevel-1]} lesson` : "introduction";
+  const what = lessonLevel ? `${LEVELS[lessonLevel-1]} lesson` : remind ? "Reminder" : "introduction";
   const draw = () => {
     const c = cards[i], w = W[c.art];
     view.innerHTML = `
       <div class="line"><i style="width:${(i + 1) / cards.length * 100}%"></i></div>
-      <div class="qhead"><span class="eyebrow">${esc(t.name)} · ${what}</span><button class="btn link" id="x">Close</button></div>
+      <div class="qhead"><span class="eyebrow">${esc(t.name)} · ${what}</span><button class="btn link" id="x">${remind ? "Skip" : "Close"}</button></div>
       <div class="introbody">${figure(w, "big")}${label(w)}
       <h2>${esc(c.title)}</h2><p class="lead">${esc(c.text)}</p></div>
       <div class="dock row"><button class="btn ghost" id="prev" ${i ? "" : "disabled"}>Previous</button><button class="btn" id="nxt">${i === cards.length - 1 ? finishLabel : "Next"}</button></div>`;
     wireHold(view);
-    $("#x").onclick = () => go("today");
+    $("#x").onclick = () => remind ? done() : go("today");
     $("#prev").onclick = () => { i--; draw(); };
     $("#nxt").onclick = () => { if (i < cards.length - 1){ i++; draw(); scrollTo(0, 0); } else done(); };
   };
@@ -1769,6 +1771,7 @@ async function loadDisc(){
   /* the archive holds works that have left the weekly deck, so chosen pictures and loved works never disappear */
   const [d, a] = await Promise.all([getJSON("discover.json").catch(() => null), getJSON("discover-archive.json").catch(() => null)]);
   DISC = ((d && d.items) || []).filter(w => /^https:/.test(w.img) && !/artic\.edu/.test(w.img));
+  DISC.filter(w => own(w.img)).slice(0, 8).forEach(w => getPic(own(w.img))); // warm the Swipe stack's small copies
   DISCMAP = Object.assign(Object.fromEntries(((a && a.items) || []).map(w => [w.id, w])), Object.fromEntries(DISC.map(w => [w.id, w]))); return DISC;
 }
 const WD = id => W[id] || DISCMAP[id];
@@ -1778,9 +1781,11 @@ function swipeDeck(n = 10, peek = false){
   const ok = w => !(PICS.broken && PICS.broken[w.id]);
   if (peek){
     /* the Swipe stack on Topics: pictures already loaded on this phone first, so it shows at once and still changes each visit; new ones are warmed quietly for next time */
-    const pool = shuffle((DISC && DISC.length ? DISC : swipePool()).filter(ok)), known = pool.filter(w => GOODS.has(sm(w.img)));
-    pool.filter(w => !GOODS.has(sm(w.img))).slice(0, 6).forEach(w => getPic(sm(w.img)));
-    return known.concat(pool.filter(w => !known.includes(w))).slice(0, n);
+    /* our own small copies come first (they load at once), then pictures already on this phone */
+    const pool = shuffle((DISC && DISC.length ? DISC : swipePool()).filter(ok)), mine = pool.filter(w => own(w.img)), known = pool.filter(w => !own(w.img) && GOODS.has(sm(w.img)));
+    mine.slice(0, 6).forEach(w => getPic(own(w.img)));
+    const ready = mine.filter(w => GOODS.has(own(w.img))), first = ready.concat(mine.filter(w => !ready.includes(w)), known);
+    return first.concat(pool.filter(w => !first.includes(w))).slice(0, n);
   }
   const k = weekKey(), per = new Set(), week = [];
   /* upright pictures fill the phone and look best, so they come first; squarer ones only if the deck runs short */
