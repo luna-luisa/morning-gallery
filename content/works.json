@@ -4532,7 +4532,13 @@
    "hook": "Torn pieces of a woodcut, laid down where chance put them: Arp let accident make the picture.",
    "hw": 1.305,
    "page": "https://www.tate.org.uk/art/artworks/arp-torn-up-woodcut-t01219",
-   "credit": "Tate"
+   "credit": "Tate",
+   "crop": [
+    0.108,
+    0,
+    0.86,
+    0.941
+   ]
   },
   {
    "id": "schwitters-spatial-growths",
@@ -4558,7 +4564,13 @@
    "hook": "A small collage of printed scraps: everyday rubbish turned into a picture.",
    "hw": 1.341,
    "page": "https://clevelandart.org/art/1963.1",
-   "credit": "Cleveland Museum of Art (CC0)"
+   "credit": "Cleveland Museum of Art (CC0)",
+   "crop": [
+    0.167,
+    0.134,
+    0.805,
+    0.791
+   ]
   },
   {
    "id": "picabia-fig-leaf",
@@ -4584,7 +4596,13 @@
    "hook": "A face made partly from real plastic combs stuck to the canvas: Dada loved silly, found materials.",
    "hw": 1.248,
    "page": "https://www.tate.org.uk/art/artworks/picabia-the-handsome-pork-butcher-t07108",
-   "credit": "Tate"
+   "credit": "Tate",
+   "crop": [
+    0.175,
+    0.084,
+    0.798,
+    1
+   ]
   },
   {
    "id": "duchamp-fresh-widow",
@@ -4597,7 +4615,13 @@
    "hook": "A small French window with its panes covered in black leather. The title is a pun on 'French window'.",
    "hw": 1.416,
    "page": "https://www.tate.org.uk/art/artworks/duchamp-fresh-widow-t07282",
-   "credit": "Tate"
+   "credit": "Tate",
+   "crop": [
+    0.07,
+    0.071,
+    0.93,
+    0.97
+   ]
   },
   {
    "id": "matisse-derain",
@@ -4766,7 +4790,13 @@
    "hook": "Schiele's restless, angular line, here in a portrait of his young nephew.",
    "hw": 1.536,
    "page": "https://clevelandart.org/art/1964.285",
-   "credit": "Cleveland Museum of Art (CC0)"
+   "credit": "Cleveland Museum of Art (CC0)",
+   "crop": [
+    0.02,
+    0.075,
+    0.903,
+    0.937
+   ]
   },
   {
    "id": "hirst-flock",
@@ -4870,7 +4900,13 @@
    "hook": "Grant's bright, decorative figures, painted for the Bloomsbury group's love of colour and pattern.",
    "hw": 1.012,
    "page": "https://www.tate.org.uk/art/artworks/grant-the-queen-of-sheba-n03169",
-   "credit": "Tate"
+   "credit": "Tate",
+   "crop": [
+    0,
+    0,
+    1,
+    0.929
+   ]
   },
   {
    "id": "grant-lemon-gatherers",
