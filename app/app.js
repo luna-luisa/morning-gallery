@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "6 Dec, 20:56"; // shown as a small footnote on the Me page
+const BUILD_AT = "7 Dec, 07:04"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -511,7 +511,7 @@ function morningTier(t){
   return lvlOf(t) < 3 ? 3 : 4;
 }
 function pickMorning(){
-  const all = Object.keys(TOPICS), seed = (pid || "") + today();
+  const all = Object.keys(TOPICS).filter(open_), seed = (pid || "") + today();
   let pool = all.filter(t => daysSince(lastDay(t)) >= 2 && lvlOf(t) < 5);
   if (!pool.length) pool = all.filter(t => daysSince(lastDay(t)) >= 1);
   if (!pool.length) pool = all;
@@ -524,9 +524,9 @@ function pickMorning(){
    "pick up where you left off", so a return never looks like a mistake. The rotation goes through every
    topic before any comes round again. */
 function sharedMorning(){
-  const all = Object.keys(TOPICS).sort((a, b) => hash("rot:" + a) - hash("rot:" + b));
+  const all = Object.keys(TOPICS).filter(open_).sort((a, b) => hash("rot:" + a) - hash("rot:" + b));
   const day = Math.floor(new Date(today() + "T12:00:00").getTime() / 864e5);
-  const news = featured().filter(t => TOPICS[t]).sort();
+  const news = featured().filter(open_).sort();
   const first = news.length ? news[day % news.length] : all[(day * 2) % all.length];
   const rest = all.filter(t => t !== first), second = rest[(day * 2 + 1) % rest.length];
   if (!studied(first)) return {topic: first};
@@ -543,7 +543,7 @@ function topicOfDay(){
 }
 /* after the morning round: one new topic and one to go deeper in, both fixed for the day */
 function extraPicks(){
-  const all = Object.keys(TOPICS), td = topicOfDay().topic, salt = (pid || "") + today() + "x";
+  const all = Object.keys(TOPICS).filter(open_), td = topicOfDay().topic, salt = (pid || "") + today() + "x";
   const notToday = t => t !== td && daysSince(lastDay(t)) >= 1;
   const fresh = all.filter(t => !studied(t) && notToday(t));
   const newsFresh = fresh.filter(t => featured().includes(t));
@@ -599,7 +599,7 @@ function addPts(n){
 const lastWeekKey = () => { const d = londonDay(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 7); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 const weekPts = st => st && st.ptsS === SEASON && st.pts && st.pts.k === weekKey() ? st.pts.n : 0;
 const lastPts = st => !st || st.ptsS !== SEASON ? 0 : st.pts && st.pts.k === lastWeekKey() ? st.pts.n : st.ptsPrev && st.ptsPrev.k === lastWeekKey() ? st.ptsPrev.n : 0;
-function playTopic(tid){ if (rusty(tid)) return showIntro(tid, () => startTopic(tid), "Start the questions", 0, true); if (T(tid).intro) startTopic(tid); else showIntro(tid, () => startTopic(tid), "Start the questions"); }
+function playTopic(tid){ if (sensGate(tid, () => playTopic(tid))) return; if (rusty(tid)) return showIntro(tid, () => startTopic(tid), "Start the questions", 0, true); if (T(tid).intro) startTopic(tid); else showIntro(tid, () => startTopic(tid), "Start the questions"); }
 
 /* ---------------- images: check before showing, swap failures ---------------- */
 const imgOK = {};
@@ -709,10 +709,10 @@ function buildRound(){
   const fresh = news.filter(n => !state.seenNews[n.id]), off = l => l.filter(n => n.topic !== tid);
   const pool = off(fresh).length >= 2 ? off(fresh) : fresh.length >= 2 ? fresh : off(news).length >= 2 ? off(news) : news;
   const quick = shuffle(pool).slice(0, 2).map(n => fromKey("N:" + n.id)).filter(Boolean).map(x => Object.assign(x, {section:"news"}));
-  const other = shuffle(due()).map(fromKey).filter(x => x && !used.has(x.key) && x.topic !== tid && x.level).slice(0, 2).map(x => Object.assign(x, {section:"quick"}));
+  const other = shuffle(due()).map(fromKey).filter(x => x && !used.has(x.key) && x.topic !== tid && open_(x.topic) && x.level).slice(0, 2).map(x => Object.assign(x, {section:"quick"}));
   other.forEach(e => used.add(e.key));
-  const studied = Object.keys(state.topics).filter(t => t !== tid && TOPICS[t] && T(t).n > 0);
-  const tp = studied.length ? studied : Object.keys(TOPICS).filter(t => TOPICS[t].group === "start" && t !== tid);
+  const studied = Object.keys(state.topics).filter(t => t !== tid && open_(t) && T(t).n > 0);
+  const tp = studied.length ? studied : Object.keys(TOPICS).filter(t => open_(t) && TOPICS[t].group === "start" && t !== tid);
   for (let i = 0; i < 10 && other.length < 2; i++){ const c = topicSet(pick(tp), 1, used)[0]; if (c){ other.push(Object.assign({}, c, {section:"quick", stretch:false})); used.add(c.key); } }
   const rest = shuffle([...quick, ...other]);
   if (rest.length){ q.push({type:"divider", key:"divider", count: rest.length}); q.push(...rest); }
@@ -759,10 +759,10 @@ const qSig = q => /^[AKP]:/.test(q.key || "") ? q.key.split(":").slice(0, 2).joi
 function pushEndless(){
   const tid = topicOfDay().topic; let x = null;
   const d = due().filter(k => !S.used.has(k));
-  if (d.length && Math.random() < .25){ x = fromKey(d[0]); if (x) x.section = "review"; }
+  if (d.length && Math.random() < .25){ x = fromKey(d[0]); if (x && !open_(x.topic)) x = null; if (x) x.section = "review"; }
   if (!x && S.q.length % 8 === 7){ const n = newsItems().filter(n => !S.used.has("N:" + n.id) && !state.seenNews[n.id] && !HIDDEN.has("N:" + n.id)); if (n.length){ x = fromKey("N:" + pick(n).id); if (x) x.section = "news"; } }
   for (let tries = 0; !x && tries < 10; tries++){ // never repeat what you've already answered today
-    const t = tries === 0 && Math.random() < .35 ? tid : pick(Object.keys(TOPICS).filter(k => TOPICS[k].group !== "specialist" || T(k).n > 0));
+    const t = tries === 0 && Math.random() < .35 ? tid : pick(Object.keys(TOPICS).filter(k => open_(k) && (TOPICS[k].group !== "specialist" || T(k).n > 0)));
     /* no two questions of the same kind on the same topic in one round (the "pick the 2 or 3 that are X" questions came up twice in a row), and never the same topic twice running */
     const prev = S.q[S.q.length - 1], kinds = new Set(S.q.map(qSig));
     const c = topicSet(t, 3, S.used).find(q => !seenToday(q.key) && !restingRight(q.key) && !kinds.has(qSig(q)) && !(prev && prev.topic === q.topic && tries < 8)); if (c) x = Object.assign({}, c, {section: t === tid ? "topic" : "mixed", stretch: c.stretch && t === tid});
@@ -825,6 +825,22 @@ function askPrompt(x, hasPic){
 }
 const SECTION = {topic: x => tName(x.topic), review: x => "Review · " + tName(x.topic), mixed: x => "Something different · " + tName(x.topic), quick: x => "Quick fire · " + tName(x.topic), news: () => (S && S.mode === "round" ? "Quick fire · " : "") + "In the news"};
 
+/* Sensitive topics (a "sensitive" line in topics.json, e.g. "suicide"): never suggested, never in mixed rounds;
+   the first time you open one, a gentle card names what it touches on. */
+const open_ = tid => TOPICS[tid] && !TOPICS[tid].sensitive;
+function sensGate(tid, go_on){
+  const t = TOPICS[tid];
+  if (!t || !t.sensitive || (state.sensOK || {})[tid]) return false;
+  const w = W[(t.intro && t.intro[0] && t.intro[0].art) || ""]; inRound(true);
+  view.innerHTML = `
+    <div class="qhead"><span class="eyebrow">${esc(t.name)}</span><button class="btn link" id="x">Close</button></div>
+    <div class="introbody">${figure(w, "big")}
+    <h2>Before you <span class="serif">start</span></h2><p class="lead">This topic touches on ${esc(t.sensitive)}.</p></div>
+    <div class="dock row"><button class="btn ghost" id="no">Not now</button><button class="btn" id="yes">Continue</button></div>`;
+  $("#x").onclick = $("#no").onclick = () => { inRound(false); go("topics"); };
+  $("#yes").onclick = () => { state.sensOK = Object.assign({}, state.sensOK, {[tid]: today()}); save(); inRound(false); go_on(); };
+  return true;
+}
 function showIntro(tid, done, finishLabel, lessonLevel, remind){
   const t = TOPICS[tid], cards = lessonLevel ? lessonFor(tid, lessonLevel) : t.intro.filter(c => (c.title !== "In the news" || featured().includes(tid)) && !(c.until && c.until < today())); let i = 0; inRound(true);
   const what = lessonLevel ? `${LEVELS[lessonLevel-1]} lesson` : remind ? "Reminder" : "introduction";
@@ -1471,7 +1487,7 @@ const picHTML = (st, prof, cls = "") => { const w = picOf(st); return w ? `<span
    Last week's winner wears a frame of their choosing until someone else wins. */
 const WALLC = {};
 /* what the Wall needs from each player. "ptsS" (the season) must be kept: without it everyone else's points read as 0 */
-const wallEntry = st => ({pts: st.pts, ptsPrev: st.ptsPrev, ptsS: st.ptsS, pic: st.pic, frame: st.frame, stats: st.stats});
+const wallEntry = st => ({pts: st.pts, ptsPrev: st.ptsPrev, ptsS: st.ptsS, pic: st.pic, picW: st.picW, frame: st.frame, stats: st.stats});
 const wallIds = () => Object.keys(profiles).filter(id => !profiles[id].removed);
 /* fetch everyone else's progress from the server; true if anything changed */
 async function refreshWall(){
@@ -1485,12 +1501,12 @@ async function refreshWall(){
 /* keep the Wall warm: fetched when the app opens and every 20 seconds, so it is full the moment you open it */
 let WALLT = null;
 /* load everyone's Wall picture in the background so it is already on the phone when the Wall opens */
-async function preloadWallPics(){ await loadDisc(); wallIds().forEach(id => { const st = id === pid ? state : WALLC[id], w = st && picOf(st); if (w) loadSm(w.img); }); }
+async function preloadWallPics(){ await withArchive(); wallIds().forEach(id => { const st = id === pid ? state : WALLC[id], w = st && picOf(st); if (w) loadSm(w.img); }); }
 function warmWall(){ if (!pid || WALLT) return; refreshWall().then(preloadWallPics); WALLT = setInterval(async () => { if (document.hidden || !pid) return; const ch = await refreshWall(); if (ch) preloadWallPics(); if (ch && $("#board")) leaderboard(99); }, 20000); }
 let WALLOPEN = false, PRIZEPREV = null, PRIZELINKS = null;
 async function leaderboard(attempt = 0){
   const ids = wallIds();
-  await loadDisc();
+  await withArchive(); // the Wall's pictures can be older Swipe works
   /* first time: wait for everyone; after that the wall shows at once from what is already there, and quietly updates */
   if (ids.some(id => id !== pid && !WALLC[id])) await refreshWall();
   const missed = ids.filter(id => id !== pid && !WALLC[id]);
@@ -1552,7 +1568,7 @@ async function leaderboard(attempt = 0){
 async function mondayScreen(preview){
   if (!pid || (preview && !isAdmin())) return;
   if (!preview && (state.weekSeen === weekKey())) return;
-  await refreshWall(); await loadDisc();
+  await refreshWall(); await withArchive();
   const all = wallIds().map(id => ({id, st: id === pid ? state : WALLC[id]})).filter(r => r.st).map(r => Object.assign(r, {last: lastPts(r.st)}));
   const top = all.filter(r => r.last > 0).sort((a, b) => b.last - a.last), rk = r => 1 + top.filter(x => x.last > r.last).length;
   if (!top.length){ if (!preview){ state.weekSeen = weekKey(); save(); } return false; } // nobody played last week: nothing to tell
@@ -1779,7 +1795,7 @@ async function loadDisc(){
   DISC = ((d && d.items) || []).filter(w => /^https:/.test(w.img) && !/artic\.edu/.test(w.img));
   DISC.filter(w => own(w.img)).slice(0, 8).forEach(w => getPic(own(w.img))); // warm the Swipe stack's small copies
   DISCMAP = Object.assign(DISCMAP, Object.fromEntries(DISC.map(w => [w.id, w])));
-  ARCHP = ARCHP || new Promise(r => setTimeout(r, 2500)).then(() => getJSON("discover-archive.json")).then(a => { DISCMAP = Object.assign(Object.fromEntries(((a && a.items) || []).map(w => [w.id, w])), DISCMAP); }).catch(() => {});
+  ARCHP = ARCHP || getJSON("discover-archive.json").then(a => { DISCMAP = Object.assign(Object.fromEntries(((a && a.items) || []).map(w => [w.id, w])), DISCMAP); }).catch(() => {});
   return DISC;
 }
 let ARCHP = null;
@@ -2024,6 +2040,7 @@ function renderTopics(){
   $$(".trow").forEach(b => b.onclick = () => go("topic", b.dataset.t));
 }
 function renderTopic(tid){
+  if (sensGate(tid, () => renderTopic(tid))) return;
   const t = TOPICS[tid], L = lvlOf(tid), works = ART.filter(w => w.topic === tid);
   const grp = (GROUPS.find(g => g[0] === t.group) || ["", ""])[1];
   view.innerHTML = `
