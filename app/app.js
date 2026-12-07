@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "7 Dec, 07:09"; // shown as a small footnote on the Me page
+const BUILD_AT = "7 Dec, 07:11"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -1585,7 +1585,7 @@ async function mondayScreen(preview){
     const pic = r => picHTML(r.st, profiles[r.id], r.id === tp[0].id ? "champ fr-" + (r.st.frame || "ink") : "");
     /* the top 3 hung on a lit wall: each drops in on its hook, 3rd then 2nd then the winner, with a rosette and a museum label */
     const pr = r => 1 + tp.filter(x => x.last > r.last).length; // shared place for ties
-    const podium = `<div class="mpod">${[tp[1], tp[0], tp[2]].filter(Boolean).map(r => { const n = tp.indexOf(r) + 1; return `<div class="mpodc p${n}${r.id === pid ? " me" : ""}" style="--d:${[0, .55, .3, .05][n]}s"><span class="mhang">${pic(r)}<i class="mros r${pr(r)}">${ORD(pr(r))}</i>${r.id === pid ? `<i class="myou">You</i>` : ""}</span><span class="mlab"><span>${r.id === pid ? "You" : esc(profiles[r.id].name)}</span><small>${r.last} points</small></span></div>`; }).join("")}</div>`;
+    const podium = `<div class="mpod">${[tp[1], tp[0], tp[2]].filter(Boolean).map(r => { const n = tp.indexOf(r) + 1; return `<div class="mpodc p${n}${r.id === pid ? " me" : ""}" style="--d:${[0, .55, .3, .05][n]}s"><span class="mhang">${pic(r)}<i class="mros r${pr(r)}">${ORD(pr(r))}</i>${r.id === pid ? `<i class="myou">You</i>` : ""}</span><span class="mlab"><span>${esc(profiles[r.id].name)}</span><small>${r.last} points</small></span></div>`; }).join("")}</div>`;
     const head = (t, x) => `<div class="mhead"><span class="eyebrow">${x}</span><h1>${t}</h1></div>`;
     let body;
     if (kind === "won") body = `${head(`You <span class="serif">won</span> the week`, "Last week's wall")}${podium}${!preview && jointMe ? `<p class="center"><b>Joint winners.</b> You both wear a frame this week.</p>` : ""}
@@ -2206,7 +2206,7 @@ async function use(id){
   $("#who").classList.remove("hidden"); $("#tabs").classList.remove("hidden");
   /* a new week: the Monday screen comes first, before Today, so nothing flashes up behind it */
   if (!state.weekSeen){ state.weekSeen = weekKey(); save(); }
-  if (profiles[id] && profiles[id].admin && state.monAgain !== "2026-12-07b"){ state.monAgain = "2026-12-07b"; delete state.weekSeen; state.weekSeen = "again"; save(); } // one-off: show this Monday's screen once more (it showed initials on 7 Dec)
+  if (profiles[id] && profiles[id].admin && state.monAgain !== "2026-12-07c"){ state.monAgain = "2026-12-07c"; delete state.weekSeen; state.weekSeen = "again"; save(); } // one-off: show this Monday's screen once more (it showed initials on 7 Dec)
   if (!resumeRound()){
     if (state.weekSeen !== weekKey()){ view.innerHTML = `<p class="muted hang">Hanging the pictures…</p>`; mondayScreen(false).then(shown => { if (!shown) go("today"); }).catch(() => go("today")); }
     else go("today");

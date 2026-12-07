@@ -1063,7 +1063,7 @@ body.newlook .wnx{display:none}
 .mhang::before{content:"";position:absolute;left:50%;top:-22px;width:1px;height:22px;background:#b9b3a8}
 .mhang::after{content:"";position:absolute;left:50%;top:-25px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#8a857c}
 .mpodc .wpic{width:84px;height:108px}.mpodc.p1 .wpic{width:112px;height:144px}
-.mpodc.me .mlab span{color:var(--klein);font-weight:800}
+.mpodc.me .mlab span{color:inherit}
 .mpodc.me .wpic{outline:none}
 .mros{position:absolute;right:-10px;top:-10px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:13px;color:#1a1a1a;box-shadow:0 0 0 3px #f3f1ec,0 4px 10px rgba(40,30,15,.3);animation:mpop .4s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--d,0s) + .55s)}
 .mros.r1{background:radial-gradient(circle at 35% 30%,#fff3c4,#d8b445 60%,#a8841f);width:34px;height:34px;font-size:15px}
