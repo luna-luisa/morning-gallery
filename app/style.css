@@ -1048,7 +1048,6 @@ body.newlook .wnx{display:none}
 .mpod{display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:8px 0}
 .mpodc{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .mpodc .wpic{width:84px;height:108px}.mpodc.first .wpic{width:100px;height:130px}
-.mpodc.me .wpic{outline:3px solid var(--pink);outline-offset:3px}
 /* easy to confuse */
 .confuse{background:#fdf3e1;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45}
 .confuse.good{background:#eaf4ee}
@@ -1094,7 +1093,6 @@ body.newlook .wnx{display:none}
 .mros.r2{background:var(--pink)!important;color:#1a1a1a}
 @keyframes mstick{from{opacity:0;transform:translateX(-50%) scale(1.6) rotate(-12deg)}}
 .myou{position:absolute;left:-10px;top:-10px;background:var(--pink);color:#1a1a1a;font-style:normal;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;transform:rotate(-8deg);box-shadow:0 3px 8px rgba(40,30,15,.2)}
-.mpodc.me .wpic{outline:3px solid var(--pink)!important;outline-offset:3px}
 .mlab{background:none;box-shadow:none;padding:16px 0 0;gap:0}
 .mlab span{font-size:15px}
 /* a new week: the top 3 smaller and calm, your own row below */
