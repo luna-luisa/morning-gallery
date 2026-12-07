@@ -190,6 +190,22 @@ def main():
             J('go("topics")'); wait()
         check("Swipe opens", swipe)
 
+        def archived_everywhere():
+            # everything that looks a work up with WD() must still find older Swipe works when the archive arrives late
+            arch = J("Object.keys(DISCMAP).filter(k => !DISC.some(w => w.id === k)).slice(0, 3)")
+            J(f'state.pic = "{arch[0]}"; delete state.picW; state.taste = {json.dumps([{"id": x} for x in arch])}; save()')
+            J("ARCHP = null; DISCMAP = {}; DISC = null"); J("setWho(); loadDisc()"); wait(2500)
+            assert J("!!document.querySelector('#acct .wpic[data-src]')"), "header picture missing after the archive arrived"
+            J("choosePicture(true)"); wait(2500); dismiss()
+            n = J("document.querySelectorAll('[style*=background-image]').length")
+            assert n >= 3, f"picture chooser shows {n} pictures, expected the 3 archived loves"
+            J('inRound(false); go("today")'); wait()
+            J("ARCHP = null; DISCMAP = {}; DISC = null; state.swWeek = {k: weekKey(), n: 99}; save(); startSwipe()"); wait(2500); dismiss()
+            fan = J("document.querySelectorAll('.swfan span[style*=background-image]').length")
+            assert fan >= 3, f"Swipe end screen shows {fan} of your last 3 loves"
+            J('go("today")'); wait()
+        check("Older Swipe works show everywhere: header, picture chooser, Swipe end screen", archived_everywhere)
+
         check("No script errors anywhere", lambda: (_ for _ in ()).throw(Exception("; ".join(errs[:3]))) if errs else None)
         b.close()
     srv.shutdown(); shutil.rmtree(d, ignore_errors=True)

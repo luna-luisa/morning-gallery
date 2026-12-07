@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "7 Dec, 07:13"; // shown as a small footnote on the Me page
+const BUILD_AT = "7 Dec, 07:59"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -1643,7 +1643,7 @@ function starterEnd(loved){
   };
   $("#x").onclick = () => go("me");
 }
-function choosePicture(won){
+async function choosePicture(won){ await withArchive();
   inRound(true); scrollTo(0, 0);
   /* your current picture comes first and is already chosen, so keeping it is one tap */
   const cur = state.pic || null, ws = [...new Set([cur].concat((state.taste || []).map(x => x.id).reverse()).filter(Boolean))].map(WD).filter(Boolean);
@@ -1795,10 +1795,16 @@ async function loadDisc(){
   DISC = ((d && d.items) || []).filter(w => /^https:/.test(w.img) && !/artic\.edu/.test(w.img));
   DISC.filter(w => own(w.img)).slice(0, 8).forEach(w => getPic(own(w.img))); // warm the Swipe stack's small copies
   DISCMAP = Object.assign(DISCMAP, Object.fromEntries(DISC.map(w => [w.id, w])));
-  ARCHP = ARCHP || getJSON("discover-archive.json").then(a => { DISCMAP = Object.assign(Object.fromEntries(((a && a.items) || []).map(w => [w.id, w])), DISCMAP); }).catch(() => {});
+  ARCHP = ARCHP || getJSON("discover-archive.json").then(a => { DISCMAP = Object.assign(Object.fromEntries(((a && a.items) || []).map(w => [w.id, w])), DISCMAP); archiveArrived(); }).catch(() => {});
   return DISC;
 }
 let ARCHP = null;
+/* Anything drawn before the archive arrived that looks works up with WD() is drawn again now:
+   the header picture, and the Topics page (its "new to play" line) if it's still on screen and untouched. */
+function archiveArrived(){
+  try { if (state && pid) setWho(); } catch(e){}
+  try { if (document.body.dataset.tab === "topics" && !document.body.classList.contains("inround") && $(".swbox") && scrollY < 40) renderTopics(); } catch(e){}
+}
 const withArchive = async () => { await loadDisc(); await ARCHP; };
 const WD = id => W[id] || DISCMAP[id];
 /* everyone gets the same three rounds each week, so the picks gather around the same artists:
@@ -1855,7 +1861,7 @@ const pickTopic = p => artistTopic(p.a);
 const livePicks = () => (state.picks || []).filter(p => { const t = pickTopic(p); return !t || T(t).n <= (p.n0 || 0); });
 const readyPicks = () => livePicks().filter(p => pickTopic(p));
 async function startSwipe(){
-  await loadDisc();
+  await withArchive(); // the end screen shows your last three loves, which can be older Swipe works
   if (!swRoundsLeft()) return swipeWeekDone();
   if ((state.swIntro || 0) < 3 && !document.getElementById("welcome")) return swipeIntro(startSwipeNow);
   startSwipeNow();
