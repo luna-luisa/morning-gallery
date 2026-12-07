@@ -177,6 +177,8 @@ def main():
             mine = J("(() => { const e = document.querySelector('.mpodc.me .wpic'); return e ? getComputedStyle(e).outlineStyle : 'missing'; })()")
             assert mine in ("none", "missing"), f"your picture has an outline ({mine})"
             pics = J("document.querySelectorAll('.mpod .wpic[data-src]').length")
+            empty = J("document.querySelectorAll('.mpod .wpic .pl, .mpod .wpic .pgone, .mpod .wpic.pl').length")
+            assert empty == 0, f"{empty} podium pictures still empty when the screen appears"
             assert pics >= 3, f"only {pics} of 3 podium pictures (initials instead?)"
             if visible("Later"): click("Later")
             J('go("me")'); wait(2500)

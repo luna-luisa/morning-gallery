@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "7 Dec, 07:59"; // shown as a small footnote on the Me page
+const BUILD_AT = "7 Dec, 13:14"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -1575,6 +1575,9 @@ async function mondayScreen(preview){
   if (!preview){ state.weekSeen = weekKey(); save(); }
   const mineAt = top.findIndex(r => r.id === pid), mine = all.find(r => r.id === pid);
   const myRk = mineAt >= 0 ? rk(top[mineAt]) : 99, jointMe = mineAt >= 0 && top.some(r => r.id !== pid && r.last === top[mineAt].last);
+  /* the reveal is about the pictures: load the top 3 (and yours) first, up to 5 seconds, so they never appear as empty boxes */
+  const podPics = [...new Set(top.slice(0, 3).concat(mine || []).map(r => picOf(r.st)).filter(Boolean).map(w => fastSrc(w.img)))];
+  await Promise.race([Promise.all(podPics.map(u => getPic(u, {front: true}))), new Promise(r => setTimeout(r, 5000))]);
   const kinds = preview ? ["won", "top3", "rest"] : [myRk === 1 ? "won" : myRk <= 3 ? "top3" : "rest"];
   let k = 0;
   const PL = ["first", "second", "third"], ORD = n => n + (["st", "nd", "rd"][n - 1] || "th");
