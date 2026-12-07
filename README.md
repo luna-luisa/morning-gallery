@@ -30,6 +30,13 @@ Nothing personal is stored here. Profiles, progress and feedback live in Supabas
 - Everyone gets the searchable Topics page (sections by kind, What's on). Trial feature, shown only to the admin profile for now: "Swipe to discover" (upright works only, using each work's "hw" = height ÷ width; give new works an "hw" value). Requests from failed searches and from liked artists without their own topic arrive in the weekly feedback as kind "content": treat them as suggestions for new topics, especially artist topics.
 
 
+## Looking at new pictures by eye (weekly task, 7 Dec 2026)
+- The picture check only proves a picture loads. Someone has to look at what it shows, and Luna doesn't have time, so the weekly task does it, cheaply: one look at one image.
+- Each Sunday: attach the private repo luna-luisa/morning-gallery-sheets (read access) and clone it with --depth 1. Its sheet-NN.jpg files show every works.json picture, 36 per sheet, sorted by id, leaving out ids listed in content/imagecheck.json "broken". Crop out only the works added since last Sunday (git log on content/works.json) into one image with PIL and look at it once.
+- Works added today aren't on the sheets yet (they're rebuilt nightly): look at them next Sunday.
+- Drop or replace any picture that shows the wrong work, a faint sketch, two works in one image, a frame or thick border, or a person instead of the work. Say in the summary how many you looked at and what you dropped.
+- Never copy the sheets into this public repo.
+
 ## Before every push: the smoke test (7 Dec 2026)
 - Run `python3 tools/smoke.py` before pushing anything that changes app/ or content/. All checks must pass; if one fails, fix it or don't push. It takes about 3 minutes, runs on a throwaway copy with no live data, and needs Playwright (`pip install playwright --break-system-packages && playwright install chromium`).
 - It walks through what has been tested and signed off: profile, Today and tickets, a full coffee round using a ticket, quick fire, no topic prefix in topic rounds, the Swipe stack with our own copies, the Loved list (archived works too), the two-week Reminder, sensitive topics, the Monday screen and Wall with everyone's pictures and names, Swipe, and no script errors.
