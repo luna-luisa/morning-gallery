@@ -2206,7 +2206,7 @@ async function use(id){
   $("#who").classList.remove("hidden"); $("#tabs").classList.remove("hidden");
   /* a new week: the Monday screen comes first, before Today, so nothing flashes up behind it */
   if (!state.weekSeen){ state.weekSeen = weekKey(); save(); }
-  if (profiles[id] && profiles[id].admin && state.monAgain !== "2026-12-07"){ state.monAgain = "2026-12-07"; delete state.weekSeen; state.weekSeen = "again"; save(); } // one-off: show this Monday's screen once more (it showed initials on 7 Dec)
+  if (profiles[id] && profiles[id].admin && state.monAgain !== "2026-12-07b"){ state.monAgain = "2026-12-07b"; delete state.weekSeen; state.weekSeen = "again"; save(); } // one-off: show this Monday's screen once more (it showed initials on 7 Dec)
   if (!resumeRound()){
     if (state.weekSeen !== weekKey()){ view.innerHTML = `<p class="muted hang">Hanging the pictures…</p>`; mondayScreen(false).then(shown => { if (!shown) go("today"); }).catch(() => go("today")); }
     else go("today");
