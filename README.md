@@ -29,6 +29,12 @@ Nothing personal is stored here. Profiles, progress and feedback live in Supabas
 - Every topic intro has 3 cards, each with its own picture that matches the card (never repeated, never missing). Card 1 says who or what the topic is and what the art is like, so a complete newcomer gets a feel for it; "In the news" comes second.
 - Everyone gets the searchable Topics page (sections by kind, What's on). Trial feature, shown only to the admin profile for now: "Swipe to discover" (upright works only, using each work's "hw" = height ÷ width; give new works an "hw" value). Requests from failed searches and from liked artists without their own topic arrive in the weekly feedback as kind "content": treat them as suggestions for new topics, especially artist topics.
 
+
+## Before every push: the smoke test (7 Dec 2026)
+- Run `python3 tools/smoke.py` before pushing anything that changes app/ or content/. All checks must pass; if one fails, fix it or don't push. It takes about 3 minutes, runs on a throwaway copy with no live data, and needs Playwright (`pip install playwright --break-system-packages && playwright install chromium`).
+- It walks through what has been tested and signed off: profile, Today and tickets, a full coffee round using a ticket, quick fire, no topic prefix in topic rounds, the Swipe stack with our own copies, the Loved list (archived works too), the two-week Reminder, sensitive topics, the Monday screen and Wall with everyone's pictures and names, Swipe, and no script errors.
+- When a feature goes live for everyone, add a check for it in the same push. On 7 Dec the Monday screen showed initials instead of pictures after a speed change; the Monday check now catches that.
+
 ## Level-up lessons (weekly task)
 Each topic can have `lessons` in content/topics.json: `{"2":[cards],"3":[cards],...}`, keyed by level (2 Regular, 3 onwards). Cards have the same shape as intro cards (`title`, `text`, `art`, an existing works.json id). A lesson is shown once, at the start of the next round on that topic after someone levels up, and can be reopened from the topic page.
 - Each week, check progress for topics where players have reached a level with no lesson yet, and write that lesson first (3 cards, going a little deeper than the intro, with historical context). Then fill in the most-played topics.
