@@ -180,6 +180,13 @@ def main():
             empty = J("document.querySelectorAll('.mpod .wpic .pl, .mpod .wpic .pgone, .mpod .wpic.pl').length")
             assert empty == 0, f"{empty} podium pictures still empty when the screen appears"
             assert pics >= 3, f"only {pics} of 3 podium pictures (initials instead?)"
+            # someone who changed their picture this week still shows the one they played with last week
+            J(f'WALLC["t-ada"] = Object.assign({{}}, WALLC["t-ada"], {{pic: "{arch[1]}", picOld: {{k: weekKey(), pic: "{arch[0]}"}}}}); state.weekSeen = "x"; save()')
+            J("mondayScreen(false)"); wait(2500); dismiss()
+            shown = J("[...document.querySelectorAll('.mpod .wpic[data-src]')].map(e => e.dataset.src)")
+            old_img, new_img = J(f'WD("{arch[0]}").img'), J(f'WD("{arch[1]}").img')
+            assert old_img in shown, "Monday screen doesn't show the picture Ada played with last week"
+            assert shown.count(new_img) <= 1, "Monday screen shows Ada's new picture instead of last week's"
             if visible("Later"): click("Later")
             J('go("me")'); wait(2500)
             assert J("!!document.querySelector('.wrows')"), "the Wall didn't draw"

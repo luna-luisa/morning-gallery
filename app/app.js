@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "7 Dec, 13:27"; // shown as a small footnote on the Me page
+const BUILD_AT = "7 Dec, 14:05"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -1468,6 +1468,9 @@ function openProfile(focus){
    Your first picture comes at 100 points; the top 3 each week may choose a new one; pictures are kept.
    Last week's winner's picture wears the frame until someone else wins it. Admin profile only for now. */
 const picOf = st => st && st.pic && (WD(st.pic) || st.picW);
+/* the picture someone played with last week: if they changed it this week, the one they had before (Luna, 7 Dec 2026) */
+const lastPicSt = st => st && st.picOld && st.picOld.k === weekKey() ? {pic: st.picOld.pic, picW: st.picOld.picW, frame: st.frame} : st;
+function keepOldPic(){ if (state.pic && !(state.picOld && state.picOld.k === weekKey())) state.picOld = {k: weekKey(), pic: state.pic, picW: state.picW || (WD(state.pic) ? (({id, artist, title, year, img, hw}) => ({id, artist, title, year, img, hw}))(WD(state.pic)) : null)}; }
 const FRAMES = [["ink", "Black"], ["gilt", "Gold"], ["white", "White"], ["klein", "Blue"], ["pink", "Pink"], ["baroque", "Baroque gold"], ["museum", "Museum green"], ["neon", "Neon"], ["pop", "Pop"], ["mondrian", "Mondrian"]];
 /* place the art's own box (found by the nightly picture check) in the middle of a 4:5 picture box,
    so paper margins, mounts and pencil notes fall outside it */
@@ -1487,7 +1490,7 @@ const picHTML = (st, prof, cls = "") => { const w = picOf(st); return w ? `<span
    Last week's winner wears a frame of their choosing until someone else wins. */
 const WALLC = {};
 /* what the Wall needs from each player. "ptsS" (the season) must be kept: without it everyone else's points read as 0 */
-const wallEntry = st => ({pts: st.pts, ptsPrev: st.ptsPrev, ptsS: st.ptsS, pic: st.pic, picW: st.picW, frame: st.frame, stats: st.stats});
+const wallEntry = st => ({pts: st.pts, ptsPrev: st.ptsPrev, ptsS: st.ptsS, pic: st.pic, picW: st.picW, picOld: st.picOld, frame: st.frame, stats: st.stats});
 const wallIds = () => Object.keys(profiles).filter(id => !profiles[id].removed);
 /* fetch everyone else's progress from the server; true if anything changed */
 async function refreshWall(){
@@ -1576,7 +1579,7 @@ async function mondayScreen(preview){
   const mineAt = top.findIndex(r => r.id === pid), mine = all.find(r => r.id === pid);
   const myRk = mineAt >= 0 ? rk(top[mineAt]) : 99, jointMe = mineAt >= 0 && top.some(r => r.id !== pid && r.last === top[mineAt].last);
   /* the reveal is about the pictures: load the top 3 (and yours) first, up to 5 seconds, so they never appear as empty boxes */
-  const podPics = [...new Set(top.slice(0, 3).concat(mine || []).map(r => picOf(r.st)).filter(Boolean).map(w => fastSrc(w.img)))];
+  const podPics = [...new Set(top.slice(0, 3).concat(mine || []).map(r => picOf(lastPicSt(r.st))).filter(Boolean).map(w => fastSrc(w.img)))];
   await Promise.race([Promise.all(podPics.map(u => getPic(u, {front: true}))), new Promise(r => setTimeout(r, 5000))]);
   const kinds = preview ? ["won", "top3", "rest"] : [myRk === 1 ? "won" : myRk <= 3 ? "top3" : "rest"];
   let k = 0;
@@ -1585,7 +1588,7 @@ async function mondayScreen(preview){
     const kind = kinds[k], at = preview ? {won: 0, top3: 1, rest: Math.max(3, mineAt)}[kind] : myRk - 1;
     /* in the preview you're put into the place you'd have, so you can see how it looks for you */
     const tp = preview && kind !== "rest" ? (() => { const c = top.filter(r => r.id !== pid); c.splice(at, 0, {id: pid, st: state, last: (c[at] ? c[at].last : 0) + 7}); return c; })() : top;
-    const pic = r => picHTML(r.st, profiles[r.id], r.id === tp[0].id ? "champ fr-" + (r.st.frame || "ink") : "");
+    const pic = r => picHTML(lastPicSt(r.st), profiles[r.id], r.id === tp[0].id ? "champ fr-" + (r.st.frame || "ink") : "");
     /* the top 3 hung on a lit wall: each drops in on its hook, 3rd then 2nd then the winner, with a rosette and a museum label */
     const pr = r => 1 + tp.filter(x => x.last > r.last).length; // shared place for ties
     const podium = `<div class="mpod">${[tp[1], tp[0], tp[2]].filter(Boolean).map(r => { const n = tp.indexOf(r) + 1; return `<div class="mpodc p${n}${r.id === pid ? " me" : ""}" style="--d:${[0, .55, .3, .05][n]}s"><span class="mhang">${pic(r)}<i class="mros r${pr(r)}">${ORD(pr(r))}</i>${r.id === pid ? `<i class="myou">You</i>` : ""}</span><span class="mlab"><span>${esc(profiles[r.id].name)}</span><small>${r.last} points</small></span></div>`; }).join("")}</div>`;
@@ -1599,7 +1602,7 @@ async function mondayScreen(preview){
       <div class="dock stack"><button class="btn" id="m2">Choose a new picture</button><button class="btn link center" id="mx">Later</button></div>`;
     else body = `${head(`A new <span class="serif">week</span>`, "This week's wall")}
       <p class="muted">Everyone's back to 0. Play today's round to get on the wall.</p><span class="eyebrow mlast">Last week's top 3</span>${podium}
-      <div class="mme">${picHTML(state, profiles[pid], "")}<span><b>You</b><span class="small muted">${mine && mine.last ? `${ORD(at + 1)} last week · ${mine.last} points` : "Not on last week's wall"}</span></span><span class="mmego">A fresh start</span></div>
+      <div class="mme">${picHTML(lastPicSt(state), profiles[pid], "")}<span><b>You</b><span class="small muted">${mine && mine.last ? `${ORD(at + 1)} last week · ${mine.last} points` : "Not on last week's wall"}</span></span><span class="mmego">A fresh start</span></div>
       <div class="dock stack"><button class="btn" id="m3">Play today's round</button><button class="btn link center" id="mx">See the wall</button></div>`;
     inRound(true); scrollTo(0, 0);
     view.innerHTML = `<div class="monday ${kind}">${preview ? `<div class="qhead"><span class="eyebrow">Preview ${k + 1} of ${kinds.length}</span><button class="btn link" id="mclose">Close</button></div>` : ""}${body}</div>`;
@@ -1638,7 +1641,7 @@ function starterEnd(loved){
   if ($("#more")) $("#more").onclick = () => startSwipeNow({starter: true, keep: loved});
   $$(".swpick").forEach(b => b.onclick = () => { pick = b.dataset.id; $$(".swpick").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); $("#ok").disabled = false; });
   $("#ok").onclick = () => {
-    const w = WD(pick); state.pic = pick; { const pw = WD(pick); if (pw) state.picW = {id: pw.id, artist: pw.artist, title: pw.title, year: pw.year, img: pw.img, hw: pw.hw}; } state.picAt = state.ptsAll || 0;
+    const w = WD(pick); keepOldPic(); state.pic = pick; { const pw = WD(pick); if (pw) state.picW = {id: pw.id, artist: pw.artist, title: pw.title, year: pw.year, img: pw.img, hw: pw.hw}; } state.picAt = state.ptsAll || 0;
     if (w){ const a = plainArtist(w.artist), t = artistTopic(a);
       state.picks = (state.picks || []).filter(p => p.a !== a).concat([{a, id: w.id, d: today(), n0: t ? T(t).n : 0}]);
       if (!t && !state.asked["artist:" + a] && store.online){ state.asked["artist:" + a] = today(); requestMore("", "content", `Chose ${a}'s work as their picture and would like a topic on ${a}`, "artist:" + a).catch(() => {}); } }
@@ -1656,7 +1659,7 @@ async function choosePicture(won){ await withArchive();
     <div class="swpicks${ws.length <= 6 ? " big" : ""}">${ws.map(w => `<button class="swpick${w.id === pick ? " sel" : ""}" data-id="${w.id}" aria-pressed="${w.id === pick}"><span class="ph" style="background-image:url('${esc(fastSrc(w.img))}')"></span><span class="cap">${w.id === cur ? "Your picture now" : esc(plainArtist(w.artist))}</span></button>`).join("")}</div>
     <div class="swfoot"><button class="btn" id="ok">${cur && pick === cur ? "Keep this one" : "This one"}</button></div>`;
   $$(".swpick").forEach(b => b.onclick = () => { pick = b.dataset.id; $$(".swpick").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); $("#ok").textContent = cur && pick === cur ? "Keep this one" : "This one"; });
-  $("#ok").onclick = () => { if (!pick) return; if (pick === cur) return go("me"); /* keeping it doesn't use up the change */ state.pic = pick; { const pw = WD(pick); if (pw) state.picW = {id: pw.id, artist: pw.artist, title: pw.title, year: pw.year, img: pw.img, hw: pw.hw}; } state.picAt = state.ptsAll || 0; if (won) state.picWeek = weekKey(); save(); setWho(); go("me"); };
+  $("#ok").onclick = () => { if (!pick) return; if (pick === cur) return go("me"); /* keeping it doesn't use up the change */ keepOldPic(); state.pic = pick; { const pw = WD(pick); if (pw) state.picW = {id: pw.id, artist: pw.artist, title: pw.title, year: pw.year, img: pw.img, hw: pw.hw}; } state.picAt = state.ptsAll || 0; if (won) state.picWeek = weekKey(); save(); setWho(); go("me"); };
   $("#x").onclick = () => go("me");
 }
 /* the winner's frame, chosen to suit their picture */
