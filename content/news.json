@@ -1,14 +1,80 @@
 {
- "week": "w/c 30 Nov 2026",
- "updated": "2026-12-06",
+ "week": "w/c 7 Dec 2026",
+ "updated": "2026-12-07",
  "featuredTopics": [
+  "rembrandt",
+  "takashi-murakami",
+  "romanticism",
   "guggenheim",
-  "art-fairs",
-  "baroque",
-  "tate",
-  "marina-abramovic"
+  "tate"
  ],
  "items": [
+  {
+   "id": "2026-12-turner-rome-sothebys",
+   "date": "2026-12-04",
+   "topic": "romanticism",
+   "level": 2,
+   "headline": "Turner’s view of Rome could fetch over £50m",
+   "summary": "J.M.W. Turner’s Rome, from Mount Aventine (1836), which set his auction record in 2014, is back at Sotheby’s in London on 9 December.",
+   "question": "Which British painter made Rome, from Mount Aventine?",
+   "options": [
+    "J.M.W. Turner",
+    "John Constable",
+    "Thomas Gainsborough",
+    "William Hogarth"
+   ],
+   "answer": 0,
+   "explain": "Turner painted it in 1836, and its 2014 sale is still the highest price paid for one of his works at auction.",
+   "notes": {
+    "John Constable": "Constable painted the English countryside and never travelled abroad.",
+    "Thomas Gainsborough": "Gainsborough, famous for portraits, died in 1788, long before this was painted.",
+    "William Hogarth": "Hogarth died in 1764 and is best known for satirical scenes of London life."
+   },
+   "source": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036"
+  },
+  {
+   "id": "2026-12-rembrandt-dishevelled-hair",
+   "date": "2026-12-04",
+   "topic": "rembrandt",
+   "level": 3,
+   "headline": "Rejected Rembrandt head study returns to auction",
+   "summary": "A 1635 head study, struck off Rembrandt’s list by experts in the 1980s, is at Sotheby’s in London on 9 December after new research revived the case for him.",
+   "question": "Rembrandt spent most of his career in which city?",
+   "options": [
+    "Amsterdam",
+    "Antwerp",
+    "Venice",
+    "Paris"
+   ],
+   "answer": 0,
+   "explain": "Rembrandt moved from Leiden to Amsterdam in the early 1630s and worked there until his death in 1669.",
+   "notes": {
+    "Antwerp": "Antwerp was the home of Rubens, the great Flemish painter of the same era."
+   },
+   "source": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036"
+  },
+  {
+   "id": "2026-12-murakami-sydney",
+   "date": "2026-12-05",
+   "topic": "takashi-murakami",
+   "level": 2,
+   "headline": "Takashi Murakami’s first big Australian show opens",
+   "summary": "The Japanese artist’s first major Australian retrospective is at the Art Gallery of New South Wales in Sydney until 18 July 2027.",
+   "question": "Takashi Murakami named his flat, cartoon-like style what?",
+   "options": [
+    "Superflat",
+    "Pop Surrealism",
+    "Neo-Geo",
+    "Mono-ha"
+   ],
+   "answer": 0,
+   "explain": "Murakami coined Superflat around 2000 for art mixing anime, manga and older flat Japanese painting.",
+   "notes": {
+    "Mono-ha": "Mono-ha was a 1960s and 70s Japanese movement that arranged raw materials like stone and wood.",
+    "Neo-Geo": "Neo-Geo was a 1980s American trend for cool, geometric art about consumer culture."
+   },
+   "source": "https://www.nsw.gov.au/visiting-and-exploring-nsw/nsw-events/takashi-murakami"
+  },
   {
    "id": "2026-12-suzuki-mca-chicago",
    "date": "2026-12-03",
@@ -106,31 +172,6 @@
    "reveal": "temeraire"
   },
   {
-   "id": "2026-11-abramovic-80",
-   "date": "2026-11-30",
-   "topic": "marina-abramovic",
-   "level": 2,
-   "headline": "Marina Abramović, pioneer of performance art, turns 80",
-   "summary": "The Serbian-born artist, famous for using her own body as her material, was born in Belgrade on 30 November 1946.",
-   "question": "In 2010 Abramović sat silently facing visitors in which New York performance?",
-   "options": [
-    "The Artist Is Present",
-    "Rhythm 0",
-    "Cut Piece",
-    "Seedbed"
-   ],
-   "answer": 0,
-   "explain": "For nearly three months at the Museum of Modern Art in New York, she sat at a table as visitors took turns sitting opposite her.",
-   "notes": {
-    "Seedbed": "In Seedbed (1972) Vito Acconci lay hidden under a ramp in a New York gallery."
-   },
-   "reveal": {
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/MoMa_NY_USA_1.jpg/960px-MoMa_NY_USA_1.jpg",
-    "photo": true,
-    "title": "The Museum of Modern Art in New York"
-   }
-  },
-  {
    "id": "2026-12-guggenheim-abu-dhabi",
    "date": "2026-12-01",
    "topic": "guggenheim",
@@ -196,29 +237,6 @@
    }
   },
   {
-   "id": "2026-12-holzer-times-square",
-   "date": "2026-12-01",
-   "topic": "installation-art",
-   "level": 2,
-   "headline": "Jenny Holzer fills Times Square with words",
-   "summary": "For World AIDS Day, Jenny Holzer showed texts by writers and artists on moving screens in Times Square, her first solo work there in over 40 years.",
-   "question": "The American artist Jenny Holzer is best known for art made from what?",
-   "options": [
-    "Words and short texts",
-    "Dripped and poured paint",
-    "Polka dots",
-    "Soup can labels"
-   ],
-   "answer": 0,
-   "explain": "Since the late 1970s Holzer has put short, punchy texts on posters, stone benches, LED signs and light projections.",
-   "notes": {
-    "Dripped and poured paint": "Jackson Pollock made his name dripping and pouring paint onto canvas laid on the floor.",
-    "Polka dots": "Yayoi Kusama is the artist famous for polka dots.",
-    "Soup can labels": "Andy Warhol painted Campbell’s soup cans in 1962."
-   },
-   "source": "https://www.timessquarenyc.org/news-and-press-releases/world-aids-day-2026"
-  },
-  {
    "id": "2026-12-lachmann-restitution",
    "date": "2026-12-01",
    "topic": "baroque",
@@ -267,28 +285,6 @@
     "year": 1504,
     "place": "Galleria dell’Accademia, Florence",
     "credit": "Wikimedia Commons"
-   }
-  },
-  {
-   "id": "2026-12-meissonnier-tureen",
-   "date": "2026-12-01",
-   "topic": "rococo",
-   "level": 2,
-   "headline": "Silver soup tureen sets a world record at Christie’s",
-   "summary": "A 1730s tureen designed by Juste-Aurèle Meissonnier, once owned by J. P. Morgan, sold for over £10m in London, a record for silver.",
-   "question": "The record-breaking silver tureen is in which 18th-century style?",
-   "options": [
-    "Rococo",
-    "Gothic",
-    "Art Deco",
-    "Art Nouveau"
-   ],
-   "answer": 0,
-   "explain": "Rococo, the playful, curving style of 1730s France, loved shells and natural forms, like this tureen’s shell shape and vegetables.",
-   "notes": {
-    "Gothic": "Gothic art flourished in medieval Europe, centuries before this tureen.",
-    "Art Deco": "Art Deco is the sleek, geometric style of the 1920s and 1930s.",
-    "Art Nouveau": "Art Nouveau, with its flowing plant-like lines, dates from around 1900."
    }
   }
  ]
