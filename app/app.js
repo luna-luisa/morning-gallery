@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "7 Dec, 07:04"; // shown as a small footnote on the Me page
+const BUILD_AT = "7 Dec, 07:07"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -2206,6 +2206,7 @@ async function use(id){
   $("#who").classList.remove("hidden"); $("#tabs").classList.remove("hidden");
   /* a new week: the Monday screen comes first, before Today, so nothing flashes up behind it */
   if (!state.weekSeen){ state.weekSeen = weekKey(); save(); }
+  if (profiles[id] && profiles[id].admin && state.monAgain !== "2026-12-07"){ state.monAgain = "2026-12-07"; delete state.weekSeen; state.weekSeen = "again"; save(); } // one-off: show this Monday's screen once more (it showed initials on 7 Dec)
   if (!resumeRound()){
     if (state.weekSeen !== weekKey()){ view.innerHTML = `<p class="muted hang">Hanging the pictures…</p>`; mondayScreen(false).then(shown => { if (!shown) go("today"); }).catch(() => go("today")); }
     else go("today");
