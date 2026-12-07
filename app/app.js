@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "7 Dec, 13:14"; // shown as a small footnote on the Me page
+const BUILD_AT = "7 Dec, 13:27"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -2217,6 +2217,7 @@ async function use(id){
   if (!state.weekSeen){ state.weekSeen = weekKey(); save(); }
   /* one-off: everyone who saw this Monday's screen before the 7 Dec fix (initials, no pictures) sees it once more */
   if (state.monFix !== "2026-12-07"){ const again = state.weekSeen === weekKey() && !(profiles[id] && profiles[id].admin); state.monFix = "2026-12-07"; if (again) state.weekSeen = "again"; save(); }
+  if (id === "pmwfgvhl2445" && state.monWilf !== "2026-12-07"){ state.monWilf = "2026-12-07"; state.weekSeen = "again"; save(); } // one-off: Wilf's picture hadn't loaded on his Monday screen
   if (profiles[id] && profiles[id].admin && state.monAgain !== "2026-12-07c"){ state.monAgain = "2026-12-07c"; delete state.weekSeen; state.weekSeen = "again"; save(); } // one-off: show this Monday's screen once more (it showed initials on 7 Dec)
   if (!resumeRound()){
     if (state.weekSeen !== weekKey()){ view.innerHTML = `<p class="muted hang">Hanging the pictures…</p>`; mondayScreen(false).then(shown => { if (!shown) go("today"); }).catch(() => go("today")); }
