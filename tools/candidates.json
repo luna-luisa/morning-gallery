@@ -1,19 +1,4 @@
 {
- "Giovanni Segantini": [
-  {
-   "artist": "Giovanni Segantini",
-   "title": "Pine Tree",
-   "year": 1892,
-   "date": "c. 1897",
-   "medium": "oil on canvas",
-   "kind": "Painting",
-   "img": "https://openaccess-cdn.clevelandart.org/1982.124/1982.124_web.jpg",
-   "page": "https://clevelandart.org/art/1982.124",
-   "place": "Cleveland Museum of Art",
-   "credit": "Cleveland Museum of Art (CC0)",
-   "hw": 1.958
-  }
- ],
  "Octave Tassaert": [
   {
    "artist": "Octave Tassaert",
@@ -30,6 +15,19 @@
   },
   {
    "artist": "Octave Tassaert",
+   "title": "Heaven and Hell",
+   "year": 1845,
+   "date": "c. 1850",
+   "medium": "oil on fabric",
+   "kind": "Painting",
+   "img": "https://openaccess-cdn.clevelandart.org/1980.287/1980.287_web.jpg",
+   "page": "https://clevelandart.org/art/1980.287",
+   "place": "Cleveland Museum of Art",
+   "credit": "Cleveland Museum of Art (CC0)",
+   "hw": 1.443
+  },
+  {
+   "artist": "Octave Tassaert",
    "title": "The Bourgeois' Kitchen",
    "year": 1854,
    "date": "1854",
@@ -43,6 +41,19 @@
   },
   {
    "artist": "Octave Tassaert",
+   "title": "Portrait of a Young Woman",
+   "year": 1849,
+   "date": "c. 1854–1858",
+   "medium": "black chalk with touches of colored chalk",
+   "kind": "Drawing",
+   "img": "https://openaccess-cdn.clevelandart.org/2009.121/2009.121_web.jpg",
+   "page": "https://clevelandart.org/art/2009.121",
+   "place": "Cleveland Museum of Art",
+   "credit": "Cleveland Museum of Art (CC0)",
+   "hw": 1.349
+  },
+  {
+   "artist": "Octave Tassaert",
    "title": "Nymphe et Faune",
    "year": 1800,
    "date": "1800s",
@@ -53,21 +64,6 @@
    "place": "Cleveland Museum of Art",
    "credit": "Cleveland Museum of Art (CC0)",
    "hw": 1.341
-  }
- ],
- "Robert Feke": [
-  {
-   "artist": "Robert Feke",
-   "title": "Charles Apthorp",
-   "year": 1748,
-   "date": "1748",
-   "medium": "oil on canvas",
-   "kind": "Painting",
-   "img": "https://openaccess-cdn.clevelandart.org/1919.1006/1919.1006_web.jpg",
-   "page": "https://clevelandart.org/art/1919.1006",
-   "place": "Cleveland Museum of Art",
-   "credit": "Cleveland Museum of Art (CC0)",
-   "hw": 1.249
   }
  ]
 }
