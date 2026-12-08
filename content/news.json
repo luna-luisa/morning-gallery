@@ -1,14 +1,81 @@
 {
  "week": "w/c 7 Dec 2026",
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "featuredTopics": [
-  "rembrandt",
+  "renaissance",
+  "julie-mehretu",
   "takashi-murakami",
-  "romanticism",
-  "guggenheim",
-  "tate"
+  "tate",
+  "guggenheim"
  ],
  "items": [
+  {
+   "id": "2026-12-orsay-40",
+   "date": "2026-12-05",
+   "topic": "impressionism",
+   "level": 2,
+   "headline": "Musée d’Orsay in Paris turns 40",
+   "summary": "The Musée d’Orsay in Paris, which opened to the public on 9 December 1986, marked its 40th birthday with a free weekend of concerts and talks.",
+   "question": "The Musée d’Orsay in Paris was built as what?",
+   "options": [
+    "A railway station",
+    "A royal palace",
+    "A covered market",
+    "A car factory"
+   ],
+   "answer": 0,
+   "explain": "The museum fills the former Gare d’Orsay, a grand railway station from 1900, and its great station clock still hangs in the main hall.",
+   "notes": {
+    "A royal palace": "That’s the Louvre, which was a royal palace before it became a museum."
+   },
+   "source": "https://www.musee-orsay.fr/en/program/whats-on/events/festive-free-anniversary-weekend",
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Pary%C5%BC_orsay.JPG/960px-Pary%C5%BC_orsay.JPG",
+    "photo": true,
+    "title": "The main hall of the Musée d’Orsay, Paris"
+   }
+  },
+  {
+   "id": "2026-12-murakami-sydney",
+   "date": "2026-12-05",
+   "topic": "takashi-murakami",
+   "level": 2,
+   "headline": "Takashi Murakami’s first big Australian show opens",
+   "summary": "The Japanese artist’s first major Australian retrospective is at the Art Gallery of New South Wales in Sydney until 18 July 2027.",
+   "question": "Takashi Murakami named his flat, cartoon-like style what?",
+   "options": [
+    "Superflat",
+    "Pop Surrealism",
+    "Neo-Geo",
+    "Mono-ha"
+   ],
+   "answer": 0,
+   "explain": "Murakami coined Superflat around 2000 for art mixing anime, manga and older flat Japanese painting.",
+   "notes": {
+    "Mono-ha": "Mono-ha was a 1960s and 70s Japanese movement that arranged raw materials like stone and wood.",
+    "Neo-Geo": "Neo-Geo was a 1980s American trend for cool, geometric art about consumer culture."
+   },
+   "source": "https://www.nsw.gov.au/visiting-and-exploring-nsw/nsw-events/takashi-murakami"
+  },
+  {
+   "id": "2026-12-mehretu-art-basel-award",
+   "date": "2026-12-04",
+   "topic": "julie-mehretu",
+   "level": 2,
+   "headline": "Julie Mehretu wins an Art Basel Gold Award",
+   "summary": "Julie Mehretu, Howardena Pindell and film-maker Apichatpong Weerasethakul were among the winners named in Miami Beach on 3 December.",
+   "question": "Julie Mehretu was born in which country?",
+   "options": [
+    "Ethiopia",
+    "Nigeria",
+    "Kenya",
+    "Ghana"
+   ],
+   "answer": 0,
+   "explain": "Mehretu was born in Addis Ababa in 1970 and moved to the United States with her family in 1977.",
+   "source": "https://www.artbasel.com/stories/art-basel-miami-beach-gold-awardees-2026-howardena-pindell-apichatpong-weerasethakul-julie-mehretu",
+   "reveal": "mehretu-stadia-2"
+  },
   {
    "id": "2026-12-turner-rome-sothebys",
    "date": "2026-12-04",
@@ -54,26 +121,34 @@
    "source": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036"
   },
   {
-   "id": "2026-12-murakami-sydney",
-   "date": "2026-12-05",
-   "topic": "takashi-murakami",
+   "id": "2026-12-uccello-san-romano",
+   "date": "2026-12-03",
+   "topic": "renaissance",
    "level": 2,
-   "headline": "Takashi Murakami’s first big Australian show opens",
-   "summary": "The Japanese artist’s first major Australian retrospective is at the Art Gallery of New South Wales in Sydney until 18 July 2027.",
-   "question": "Takashi Murakami named his flat, cartoon-like style what?",
+   "headline": "Uccello’s Battle of San Romano reunited in Florence",
+   "summary": "Paolo Uccello’s three battle panels hang together for the first time since 1816, at the Palazzo Pitti in Florence until 1 March 2027.",
+   "question": "Which London museum lent one of Uccello’s three battle panels?",
    "options": [
-    "Superflat",
-    "Pop Surrealism",
-    "Neo-Geo",
-    "Mono-ha"
+    "National Gallery, London",
+    "Tate Britain",
+    "British Museum, London",
+    "Wallace Collection, London"
    ],
    "answer": 0,
-   "explain": "Murakami coined Superflat around 2000 for art mixing anime, manga and older flat Japanese painting.",
+   "explain": "The National Gallery’s panel, painted around 1438 to 1440, joins the others from the Uffizi in Florence and the Louvre in Paris.",
    "notes": {
-    "Mono-ha": "Mono-ha was a 1960s and 70s Japanese movement that arranged raw materials like stone and wood.",
-    "Neo-Geo": "Neo-Geo was a 1980s American trend for cool, geometric art about consumer culture."
+    "Tate Britain": "Tate Britain shows British art from 1500 onwards, not Italian Renaissance paintings."
    },
-   "source": "https://www.nsw.gov.au/visiting-and-exploring-nsw/nsw-events/takashi-murakami"
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/San_Romano_Battle_%28Paolo_Uccello%2C_London%29_01.jpg/1280px-San_Romano_Battle_%28Paolo_Uccello%2C_London%29_01.jpg",
+    "artist": "Paolo Uccello",
+    "title": "The Battle of San Romano",
+    "year": 1439,
+    "approx": true,
+    "place": "National Gallery, London",
+    "credit": "Wikimedia Commons",
+    "page": "https://www.nationalgallery.org.uk/paintings/paolo-uccello-the-battle-of-san-romano"
+   }
   },
   {
    "id": "2026-12-suzuki-mca-chicago",
@@ -172,6 +247,26 @@
    "reveal": "temeraire"
   },
   {
+   "id": "2026-12-jungen-venice",
+   "date": "2026-12-02",
+   "topic": "art-fairs",
+   "level": 3,
+   "headline": "Brian Jungen will represent Canada in Venice in 2028",
+   "summary": "The Dane-zaa artist from British Columbia will fill the Canada Pavilion at the 2028 Venice Biennale.",
+   "question": "Brian Jungen turned Nike Air Jordan trainers into masks inspired by which art?",
+   "options": [
+    "Northwest Coast Indigenous art",
+    "Venetian carnival masks",
+    "Japanese Noh theatre",
+    "Ancient Greek theatre"
+   ],
+   "answer": 0,
+   "explain": "In his series Prototypes for New Understanding (1998 to 2005), Jungen cut up trainers into masks that echo Northwest Coast Indigenous carving.",
+   "notes": {
+    "Japanese Noh theatre": "Noh actors wear carved wooden masks, in a stage tradition going back to the 1300s."
+   }
+  },
+  {
    "id": "2026-12-guggenheim-abu-dhabi",
    "date": "2026-12-01",
    "topic": "guggenheim",
@@ -193,99 +288,6 @@
     "Zaha Hadid": "Zaha Hadid, who died in 2016, designed the Sheikh Zayed Bridge in Abu Dhabi."
    },
    "source": "https://www.mediaoffice.abudhabi/en/arts-culture/guggenheim-abu-dhabi-collection-to-connect-artists-and-ideas-across-cultures-and-generations/"
-  },
-  {
-   "id": "2026-12-jungen-venice",
-   "date": "2026-12-02",
-   "topic": "art-fairs",
-   "level": 3,
-   "headline": "Brian Jungen will represent Canada in Venice in 2028",
-   "summary": "The Dane-zaa artist from British Columbia will fill the Canada Pavilion at the 2028 Venice Biennale.",
-   "question": "Brian Jungen turned Nike Air Jordan trainers into masks inspired by which art?",
-   "options": [
-    "Northwest Coast Indigenous art",
-    "Venetian carnival masks",
-    "Japanese Noh theatre",
-    "Ancient Greek theatre"
-   ],
-   "answer": 0,
-   "explain": "In his series Prototypes for New Understanding (1998 to 2005), Jungen cut up trainers into masks that echo Northwest Coast Indigenous carving.",
-   "notes": {
-    "Japanese Noh theatre": "Noh actors wear carved wooden masks, in a stage tradition going back to the 1300s."
-   }
-  },
-  {
-   "id": "2026-12-basquiat-miami",
-   "date": "2026-12-03",
-   "topic": "art-fairs",
-   "level": 3,
-   "headline": "Basquiat painting sells for over $20m in Miami Beach",
-   "summary": "An untitled 1981-82 painting by Jean-Michel Basquiat, offered by Gagosian, reportedly sold for over $20m, the top reported sale at Art Basel Miami Beach.",
-   "question": "Before he was famous, Basquiat wrote graffiti in New York under which name?",
-   "options": [
-    "SAMO",
-    "Banksy",
-    "Invader",
-    "Blek le Rat"
-   ],
-   "answer": 0,
-   "explain": "In the late 1970s Basquiat and a friend sprayed witty sayings signed SAMO around downtown Manhattan.",
-   "notes": {
-    "Banksy": "Banksy is the anonymous street artist from Bristol, England.",
-    "Invader": "Invader is a French street artist who sticks tile mosaics of video-game aliens on walls.",
-    "Blek le Rat": "Blek le Rat is a Paris street artist famous for stencilled rats."
-   }
-  },
-  {
-   "id": "2026-12-lachmann-restitution",
-   "date": "2026-12-01",
-   "topic": "baroque",
-   "level": 2,
-   "headline": "Germany returns a painting bought for Hitler’s museum",
-   "summary": "A 17th-century Dutch shipwreck painting by Jan Abrahamsz was returned to the heirs of Ernst Lachmann, a Jewish Berliner forced to sell it in the late 1930s.",
-   "question": "Hitler’s planned art museum, the Führermuseum, was to be built in which city?",
-   "options": [
-    "Linz",
-    "Vienna",
-    "Munich",
-    "Nuremberg"
-   ],
-   "answer": 0,
-   "explain": "Hitler planned a vast museum in Linz, the Austrian city where he went to school, but it was never built.",
-   "notes": {
-    "Munich": "Munich already had the Nazis’ House of German Art, opened in 1937.",
-    "Nuremberg": "Nuremberg was the city of the huge Nazi party rallies."
-   }
-  },
-  {
-   "id": "2026-12-david-netflix",
-   "date": "2026-12-01",
-   "topic": "renaissance",
-   "level": 2,
-   "headline": "Italian court fines Netflix over a joke about David",
-   "summary": "An appeal court in Florence fined Netflix more than €400,000 for a crude joke about Michelangelo’s David in the 2019 film 6 Underground.",
-   "question": "Michelangelo’s David stands in which museum in Florence?",
-   "options": [
-    "Galleria dell’Accademia",
-    "Uffizi Gallery",
-    "Bargello",
-    "Palazzo Pitti"
-   ],
-   "answer": 0,
-   "explain": "The David was moved indoors to the Galleria dell’Accademia in 1873, after more than 360 years outside in Piazza della Signoria.",
-   "notes": {
-    "Bargello": "The Bargello is home to Donatello’s bronze David, made decades before Michelangelo’s.",
-    "Uffizi Gallery": "The Uffizi is Florence’s great painting gallery, home to Botticelli’s Birth of Venus.",
-    "Palazzo Pitti": "Palazzo Pitti was a Medici palace and now holds several museums."
-   },
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Michelangelo%27s_David_-_right_view_2.jpg/960px-Michelangelo%27s_David_-_right_view_2.jpg",
-    "artist": "Michelangelo",
-    "title": "David",
-    "year": 1504,
-    "place": "Galleria dell’Accademia, Florence",
-    "credit": "Wikimedia Commons"
-   }
   }
  ]
 }
