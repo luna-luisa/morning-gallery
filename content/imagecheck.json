@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-08",
  "broken": {
   "starry-night": "HTTP 422"
  },
@@ -68,7 +68,7 @@
   "card-players": 0.82,
   "sainte-victoire": 0.66,
   "grande-jatte": 0.666,
-  "asnieres": 0.664,
+  "asnieres": 0.663,
   "gauguin-where": 0.368,
   "moulin-rouge": 0.875,
   "great-wave": 0.672,
@@ -174,7 +174,8 @@
   "gordon-square-plaques": 1.333,
   "fry-plaque-fitzroy-square": 0.75,
   "henry-tate-plaque": 1.333,
-  "lawrence-angerstein": 1.27,
+  "frith-private-view": 0.525,
+  "sothebys-new-bond-street": 0.562,
   "christies-microcosm": 0.751,
   "messe-basel-hall-2": 0.672,
   "regents-park": 0.667,
