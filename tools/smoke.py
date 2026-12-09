@@ -220,6 +220,16 @@ def main():
             J('go("topics")'); wait()
         check("Swipe opens", swipe)
 
+        def frames_outside():
+            # a framed picture never spills past its frame, even when the picture is cropped (9 Dec 2026)
+            w = J("(() => { const w = DISC.find(x => x.crop) || WORKS.find(x => x.crop && x.img); return w ? w.id : null; })()")
+            if not w: return "no cropped picture to test"
+            J(f'profiles[pid].admin = true; localStorage.setItem("mg:fxprev", "jewelled"); state.picW = Object.assign({{}}, (WD("{w}") || W["{w}"])); state.pic = "{w}"; save(); tryFrames()'); wait(1500); dismiss()
+            spill = J("(() => { const p = document.querySelector('.fxbig .wpic'); const i = p.querySelector('i'); const a = p.getBoundingClientRect(), b = i.getBoundingClientRect(); const c = p.querySelector('.wclip').getBoundingClientRect(); return [Math.round(c.width - a.width), Math.round(c.height - a.height), getComputedStyle(p.querySelector('.wclip')).overflow]; })()")
+            assert spill[0] == 0 and spill[1] == 0 and spill[2] == "hidden", f"framed picture spills out: {spill}"
+            J('localStorage.removeItem("mg:fxprev"); profiles[pid].admin = false; inRound(false); go("today")'); wait()
+        check("Framed pictures stay inside their frame", frames_outside)
+
         def archived_everywhere():
             # everything that looks a work up with WD() must still find older Swipe works when the archive arrives late
             arch = J("Object.keys(DISCMAP).filter(k => !DISC.some(w => w.id === k)).slice(0, 3)")
