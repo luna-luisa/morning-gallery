@@ -186,6 +186,6 @@ The nightly picture check (tools/trim_deck.py) finds paper margins, mounts and p
 - New frames: eight extravagant frames drawn from pictures in app/frames (`FX`, `.fx-*` in style.css). For now only Luna can try them ("Try the new frames" on the Wall), kept on her phone only (localStorage mg:fxprev). Plan when live: only the winner picks a frame, from these eight only; no frame until chosen; a chosen frame stays.
 
 ## Who the app shows (Luna, 9 Dec 2026)
-- Diversity matters a lot to Luna. Across news, topics, questions and the Swipe deck, cover women, trans and non-binary artists and artists of every gender identity, and artists from outside Europe and North America, as fully as anyone else. It must never be mostly Western male painters.
+- Diversity matters a lot to Luna. Across news, topics, questions and the Swipe deck, make sure everyone is fairly included: women, men, trans and non-binary artists, and artists from every part of the world, not mostly Western male painters. Aim for fair inclusion, not quotas or over-representing any group.
 - Modern and contemporary art, including work still in copyright, must be strongly represented: use the museums' own images (Tate, gallery and auction-house pages), as before.
 - Anything that adds storage, new paid services or large one-off jobs needs Luna's approval first.
