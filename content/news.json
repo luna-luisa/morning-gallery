@@ -1,14 +1,73 @@
 {
  "week": "w/c 7 Dec 2026",
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "featuredTopics": [
+  "baroque",
   "renaissance",
-  "julie-mehretu",
-  "takashi-murakami",
   "tate",
-  "guggenheim"
+  "guggenheim",
+  "takashi-murakami"
  ],
  "items": [
+  {
+   "id": "2026-12-banksy-michael-caine",
+   "date": "2026-12-07",
+   "topic": "popart",
+   "level": 2,
+   "headline": "Banksy turns CCTV cameras into Michael Caine’s eyes",
+   "summary": "A new Banksy on Gwydyr House in Whitehall, London, adds a nose and smile under two security cameras to honour the actor, who died last week aged 93.",
+   "question": "Banksy first made his name as a graffiti artist in which city?",
+   "options": [
+    "Bristol",
+    "Manchester",
+    "Glasgow",
+    "Liverpool"
+   ],
+   "answer": 0,
+   "explain": "Banksy began painting walls in Bristol in the early 1990s and has never publicly confirmed who he is."
+  },
+  {
+   "id": "2026-12-reni-bologna-scratched",
+   "date": "2026-12-06",
+   "topic": "baroque",
+   "level": 3,
+   "headline": "Guido Reni painting scratched by a visitor in Bologna",
+   "summary": "A visitor scratched Guido Reni’s St Francis Consoled by a Musical Angel at the National Gallery of Bologna on 6 December, but it can be restored.",
+   "question": "Guido Reni painted his St Francis Consoled by a Musical Angel on what?",
+   "options": [
+    "Copper",
+    "Canvas",
+    "Glass",
+    "Ivory"
+   ],
+   "answer": 0,
+   "explain": "It is oil paint on a thin copper sheet, a smooth surface painters around 1600 liked for small, finely detailed pictures.",
+   "notes": {
+    "Canvas": "Canvas was the usual choice for larger paintings, but this one is painted on copper."
+   }
+  },
+  {
+   "id": "2026-12-plantin-moretus-reopens",
+   "date": "2026-12-05",
+   "topic": "baroque",
+   "level": 2,
+   "headline": "Antwerp’s Plantin-Moretus Museum reopens",
+   "summary": "The Plantin-Moretus Museum in Antwerp, a Unesco World Heritage site, reopened on 5 December after a four-month renovation.",
+   "question": "Antwerp’s Plantin-Moretus Museum was once what?",
+   "options": [
+    "A printing house",
+    "A diamond workshop",
+    "A brewery",
+    "A royal palace"
+   ],
+   "answer": 0,
+   "explain": "Christophe Plantin ran his printing and publishing house here from 1576, and it still holds two of the oldest surviving printing presses.",
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Plantin_antwerp_07.jpg/960px-Plantin_antwerp_07.jpg",
+    "photo": true,
+    "title": "The Plantin-Moretus Museum, Antwerp"
+   }
+  },
   {
    "id": "2026-12-orsay-40",
    "date": "2026-12-05",
@@ -151,33 +210,6 @@
    }
   },
   {
-   "id": "2026-12-suzuki-mca-chicago",
-   "date": "2026-12-03",
-   "topic": "abexp",
-   "level": 2,
-   "headline": "Sarah Suzuki to run Chicago’s contemporary art museum",
-   "summary": "Sarah Suzuki, at the Museum of Modern Art in New York since 1998, will lead the Museum of Contemporary Art Chicago from 16 February 2027.",
-   "question": "Sarah Suzuki is leaving which New York museum to run one in Chicago?",
-   "options": [
-    "Museum of Modern Art, New York",
-    "Guggenheim Museum, New York",
-    "Whitney Museum of American Art, New York",
-    "Metropolitan Museum of Art, New York"
-   ],
-   "answer": 0,
-   "explain": "Suzuki joined the Museum of Modern Art as a research assistant in 1998 and has been its associate director since 2021.",
-   "notes": {
-    "Guggenheim Museum, New York": "The Guggenheim is Frank Lloyd Wright’s spiral building on Fifth Avenue.",
-    "Whitney Museum of American Art, New York": "The Whitney focuses on American art.",
-    "Metropolitan Museum of Art, New York": "The Met is New York’s vast museum of art from every era, on Fifth Avenue."
-   },
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/MCA_Chicago_060930.jpg/960px-MCA_Chicago_060930.jpg",
-    "photo": true,
-    "title": "Museum of Contemporary Art Chicago"
-   }
-  },
-  {
    "id": "2026-12-brackett-nmaahc",
    "date": "2026-12-03",
    "topic": "black-figuration",
@@ -198,28 +230,6 @@
     "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/National_Museum_of_African_American_History_and_Culture_in_February_2020.jpg/960px-National_Museum_of_African_American_History_and_Culture_in_February_2020.jpg",
     "photo": true,
     "title": "National Museum of African American History and Culture, Washington, DC"
-   }
-  },
-  {
-   "id": "2026-12-ron-nagle",
-   "date": "2026-12-03",
-   "topic": "popart",
-   "level": 2,
-   "headline": "Ron Nagle, maker of tiny bright sculptures, dies at 87",
-   "summary": "The death of the San Francisco sculptor Ron Nagle, known for palm-sized pieces in surreal colours, was announced on 3 December.",
-   "question": "Ron Nagle’s small, brightly coloured sculptures were mostly made of what?",
-   "options": [
-    "Glazed clay",
-    "Bronze",
-    "Marble",
-    "Glass"
-   ],
-   "answer": 0,
-   "explain": "Nagle made palm-sized ceramics, shaping clay and glazing it in bold, surreal colours.",
-   "notes": {
-    "Bronze": "Bronze is cast metal, used by sculptors such as Rodin.",
-    "Marble": "Marble is carved stone, used by Michelangelo for his David.",
-    "Glass": "Glass is the material of artists such as Dale Chihuly."
    }
   },
   {
@@ -245,26 +255,6 @@
    },
    "source": "https://www.tate.org.uk/press/press-releases/turner-prize-2026-opens-in-middlesbrough",
    "reveal": "temeraire"
-  },
-  {
-   "id": "2026-12-jungen-venice",
-   "date": "2026-12-02",
-   "topic": "art-fairs",
-   "level": 3,
-   "headline": "Brian Jungen will represent Canada in Venice in 2028",
-   "summary": "The Dane-zaa artist from British Columbia will fill the Canada Pavilion at the 2028 Venice Biennale.",
-   "question": "Brian Jungen turned Nike Air Jordan trainers into masks inspired by which art?",
-   "options": [
-    "Northwest Coast Indigenous art",
-    "Venetian carnival masks",
-    "Japanese Noh theatre",
-    "Ancient Greek theatre"
-   ],
-   "answer": 0,
-   "explain": "In his series Prototypes for New Understanding (1998 to 2005), Jungen cut up trainers into masks that echo Northwest Coast Indigenous carving.",
-   "notes": {
-    "Japanese Noh theatre": "Noh actors wear carved wooden masks, in a stage tradition going back to the 1300s."
-   }
   },
   {
    "id": "2026-12-guggenheim-abu-dhabi",
