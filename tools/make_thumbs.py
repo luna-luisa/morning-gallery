@@ -54,8 +54,6 @@ for r in rows if isinstance(rows, list) else []:
         if lw and lw.get("img", "").startswith("https:"): loved.append(lw["img"])
 print(f"{len(rows) if isinstance(rows, list) else rows} progress rows, {len(want)} Wall pictures, {len(loved)} loved ({len(set(loved))} different)")
 want += loved
-# every quiz picture as a small copy too: answer tiles show them small, and a busy museum shouldn't leave a tile empty (9 Dec 2026)
-want += [w["img"] for w in works.values() if w.get("img", "").startswith("https:")]
 # comparison cards
 for c in cmp:
     for card in c.get("cards", []):
