@@ -183,7 +183,7 @@ The nightly picture check (tools/trim_deck.py) finds paper margins, mounts and p
 - Everything you loved: one row per artist (the latest love), and an artist whose topic you've played leaves the list.
 - Picture crops: the nightly check only trims edges that look like paper or a mount (nearly grey). A coloured edge is part of the painting and is never cropped (9 Dec, after Nicola Tyson's Swimmer lost its sides).
 - A framed picture is shown whole, in its own shape (`fxFit`), not cut to the usual 4:5 box.
-- New frames: eight extravagant frames drawn from pictures in app/frames (`FX`, `.fx-*` in style.css). For now only Luna can try them ("Try the new frames" on the Wall), kept on her phone only (localStorage mg:fxprev). Plan when live: only the winner picks a frame, from these eight only; no frame until chosen; a chosen frame stays.
+- Frames (live for everyone, 9 Dec 2026): only last week's winner picks a frame, from the eight extravagant frames in app/frames (`FX`, `.fx-*` in style.css). No frame until they choose one (`fxOf`, `champFrame`); a chosen frame stays. The old flat frames are gone. Luna's preview links (Monday screens, Try the new frames) are removed.
 
 ## Who the app shows (Luna, 9 Dec 2026)
 - Diversity matters a lot to Luna. Across news, topics, questions and the Swipe deck, make sure everyone is fairly included: women, men, trans and non-binary artists, and artists from every part of the world, not mostly Western male painters. Aim for fair inclusion, not quotas or over-representing any group.

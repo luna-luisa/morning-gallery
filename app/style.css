@@ -1176,3 +1176,6 @@ nav.tabs button.dot::after{display:none}
 .fxsw{position:relative;display:block;width:44px;height:54px;background:linear-gradient(160deg,#c9c2b4,#6d665b);--fw:10px;margin:10px}
 .fxsw.fx::after{content:"";position:absolute;inset:calc(-1 * var(--fw));border:var(--fw) solid transparent;border-image:var(--fimg) var(--fsl) / calc(var(--fw) * var(--fk)) / calc(var(--fw) * var(--fo)) stretch;pointer-events:none}
 .frm.on .fxsw{outline:none}.frm.on{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+/* stickers sit on top of a winner's frame, just below it (9 Dec 2026) */
+.mros,.myou{z-index:3}
+.mpodc:has(.wpic.fx) .mros{bottom:-26px}

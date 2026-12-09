@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "9 Dec, 08:04"; // shown as a small footnote on the Me page
+const BUILD_AT = "9 Dec, 08:16"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -1480,24 +1480,9 @@ function keepOldPic(){ if (state.pic && !(state.picOld && state.picOld.k === wee
 /* the new frames (Luna, 9 Dec 2026): pictures of real mouldings in app/frames, drawn round the picture with border-image.
    For now only Luna can try them, on her own phone: her choice is kept on this phone and nobody else sees it. */
 const FX = [["baroque", "Baroque"], ["jewelled", "Jewelled"], ["louis", "Louis XIV"], ["venetian", "Venetian mirror"], ["ripple", "Dutch ripple"], ["deco", "Art Deco"], ["pearl", "Pearl"], ["rococo", "Rococo"]];
-const fxPrev = () => { try { return isAdmin() ? localStorage.getItem("mg:fxprev") || "" : ""; } catch(e){ return ""; } };
-const fxMine = id => id === pid && fxPrev() ? ` fx fx-${fxPrev()}` : "";
-function tryFrames(){
-  inRound(true); scrollTo(0, 0);
-  let f = fxPrev();
-  const draw = () => {
-    view.innerHTML = `<div class="qhead"><span class="eyebrow swey">New frames</span><button class="btn link" id="x">Close</button></div>
-      <div class="stack"><h1>Try a <span class="serif">frame</span></h1><p class="muted">Only on your phone, and only you can see it. Change it as often as you like.</p></div>
-      <div class="framebig fxbig">${picHTML(state, profiles[pid], "big" + (f ? " fx fx-" + f : ""))}</div>
-      <div class="frames fxlist">${FX.map(([k, l]) => `<button class="frm${k === f ? " on" : ""}" data-f="${k}"><span class="fxsw fx fx-${k}"></span>${l}</button>`).join("")}<button class="frm${!f ? " on" : ""}" data-f=""><span class="fxsw"></span>No frame</button></div>
-      <div class="swfoot"><button class="btn" id="ok">Done</button></div>`;
-    $$(".frm").forEach(b => b.onclick = () => { f = b.dataset.f; draw(); });
-    $("#ok").onclick = () => { try { f ? localStorage.setItem("mg:fxprev", f) : localStorage.removeItem("mg:fxprev"); } catch(e){} inRound(false); go("me"); };
-    $("#x").onclick = () => { inRound(false); go("me"); };
-  };
-  draw();
-}
-const FRAMES = [["ink", "Black"], ["gilt", "Gold"], ["white", "White"], ["klein", "Blue"], ["pink", "Pink"], ["baroque", "Baroque gold"], ["museum", "Museum green"], ["neon", "Neon"], ["pop", "Pop"], ["mondrian", "Mondrian"]];
+/* the winner's frame (live 9 Dec 2026): one of the eight in FX, or none until they choose. Older frame names count as none. */
+const fxOf = st => st && FX.some(([k]) => k === st.frame) ? st.frame : "";
+const champFrame = (champ, st) => champ ? (fxOf(st) ? ` champ fx fx-${fxOf(st)}` : " champ") : "";
 /* place the art's own box (found by the nightly picture check) in the middle of a 4:5 picture box,
    so paper margins, mounts and pencil notes fall outside it */
 const cropPos = w => {
@@ -1562,7 +1547,7 @@ async function leaderboard(attempt = 0){
   const wonTop3 = (J ? lastTop.some(r => r.id === pid && rankIn(lastTop, "last", r) <= 3) : lastTop.slice(0, 3).some(r => r.id === pid)) && state.picWeek !== weekKey();
   const more = Math.max(0, 100 - ((state.ptsAll || 0) - (state.picAt || 0)));
   const canChange = picOf(state) && wonTop3; // only a top-3 week lets you change your picture (Luna, 5 Dec 2026)
-  const frameOf = r => fxMine(r.id) || (isChamp(r.id) ? ` champ fr-${(r.st.frame || "ink")}` : "");
+  const frameOf = r => champFrame(isChamp(r.id), r.st);
   const rowHTML = (r, i) => `<div class="wrow${r.id === pid ? " me" : ""}"><span class="rk">${J ? rankIn(rows, "n", r) : i + 1}</span>${picHTML(r.st, profiles[r.id], frameOf(r).trim())}<span class="nm">${esc(profiles[r.id].name)}${picOf(r.st) ? `<small><i>${esc(picOf(r.st).title)}</i>, ${esc(plainArtist(picOf(r.st).artist))}</small>` : ""}</span><span class="pt">${r.n}</span></div>`;
   /* players on 0 this week are folded into one line, so the wall shows who's actually playing; one tap shows everyone */
   const quiet = rows.filter(r => r.n === 0 && r.id !== pid);
@@ -1584,7 +1569,7 @@ async function leaderboard(attempt = 0){
     <div class="wrows">${rows.map((r, i) => false || r.n > 0 || r.id === pid || WALLOPEN ? rowHTML(r, i) : "").join("")}${true && !WALLOPEN && quiet.length ? `<button class="wquiet" id="wquiet"><span class="wqdots">${quiet.slice(0, 5).map(r => picHTML(r.st, profiles[r.id], "mini")).join("")}</span><span class="wqtext">${quiet.length} ${quiet.length === 1 ? "hasn't" : "haven't"} played yet this week</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}</div>
     <p class="small muted">The top 3 each week can choose a new picture. Last week's winner wears a frame until someone else wins it.</p>
     ${!mypic ? `<button class="btn" id="choosepic">Choose your picture</button>` : (true ? "" : `<div class="row two">${canChange ? `<button class="btn ghost" id="choosepic">New picture</button>` : ""}${isChamp(pid) ? `<button class="btn ghost" id="frame">Your frame</button>` : ""}</div>`)}
-    ${isAdmin() ? `<button class="btn link center" id="monprev">Preview the Monday screens</button><button class="btn link center" id="fxprev">Try the new frames</button>` : ""}`);
+`);
   const choose = () => mypic ? choosePicture(wonTop3) : (state.starterN || 0) >= 2 ? choosePicture(false) : startStarter();
   if ($("#choosepic")) $("#choosepic").onclick = choose;
   if ($("#firstpic")) $("#firstpic").onclick = choose;
@@ -1596,8 +1581,6 @@ async function leaderboard(attempt = 0){
   if ($("#mepic")) $("#mepic").onclick = () => { if (PRIZELINKS){ PRIZELINKS = null; return leaderboard(99); } choosePicture(wonTop3); };
   if ($("#mefr")) $("#mefr").onclick = () => { if (PRIZELINKS){ PRIZELINKS = null; return leaderboard(99); } chooseFrame(); };
   if ($("#wquiet")) $("#wquiet").onclick = () => { WALLOPEN = true; leaderboard(99); };
-  if ($("#monprev")) $("#monprev").onclick = () => mondayScreen(true);
-  if ($("#fxprev")) $("#fxprev").onclick = () => tryFrames();
   wireHold(el);
 }
 /* ---------- Monday: the first visit of a new week says how last week ended and what that means for you ---------- */
@@ -1621,7 +1604,7 @@ async function mondayScreen(preview){
     const kind = kinds[k], at = preview ? {won: 0, top3: 1, rest: Math.max(3, mineAt)}[kind] : myRk - 1;
     /* in the preview you're put into the place you'd have, so you can see how it looks for you */
     const tp = preview && kind !== "rest" ? (() => { const c = top.filter(r => r.id !== pid); c.splice(at, 0, {id: pid, st: state, last: (c[at] ? c[at].last : 0) + 7}); return c; })() : top;
-    const pic = r => picHTML(lastPicSt(r.st), profiles[r.id], fxMine(r.id).trim() || (r.id === tp[0].id ? "champ fr-" + (r.st.frame || "ink") : ""));
+    const pic = r => picHTML(lastPicSt(r.st), profiles[r.id], r.id === tp[0].id ? (fxOf(r.st) ? "champ fx fx-" + fxOf(r.st) : "champ") : "");
     /* the top 3 hung on a lit wall: each drops in on its hook, 3rd then 2nd then the winner, with a rosette and a museum label */
     const pr = r => 1 + tp.filter(x => x.last > r.last).length; // shared place for ties
     const podium = `<div class="mpod">${[tp[1], tp[0], tp[2]].filter(Boolean).map(r => { const n = tp.indexOf(r) + 1; return `<div class="mpodc p${n}${r.id === pid ? " me" : ""}" style="--d:${[0, .55, .3, .05][n]}s"><span class="mhang">${pic(r)}<i class="mros r${pr(r)}">${ORD(pr(r))}</i>${r.id === pid ? `<i class="myou">You</i>` : ""}</span><span class="mlab"><span>${esc(profiles[r.id].name)}</span><small>${r.last} points</small></span></div>`; }).join("")}</div>`;
@@ -1698,16 +1681,16 @@ async function choosePicture(won){ await withArchive();
 /* the winner's frame, chosen to suit their picture */
 function chooseFrame(){
   inRound(true); scrollTo(0, 0);
-  let f = state.frame || "ink";
+  let f = fxOf(state);
   const draw = () => {
     view.innerHTML = `<div class="qhead"><span class="eyebrow swey">Your frame</span><button class="btn link" id="x">Close</button></div>
       <div class="stack"><h1>Frame your <span class="serif">picture</span></h1><p class="muted">The winner's frame: it stays on your picture until someone else wins a week.</p></div>
-      <div class="framebig">${picHTML(state, profiles[pid], "big champ fr-" + f)}</div>
-      <div class="frames">${FRAMES.map(([k, l]) => `<button class="frm${k === f ? " on" : ""}" data-f="${k}"><span class="sw fr-${k}"></span>${l}</button>`).join("")}</div>
+      <div class="framebig fxbig">${picHTML(state, profiles[pid], "big champ" + (f ? " fx fx-" + f : ""))}</div>
+      <div class="frames fxlist">${FX.map(([k, l]) => `<button class="frm${k === f ? " on" : ""}" data-f="${k}"><span class="fxsw fx fx-${k}"></span>${l}</button>`).join("")}<button class="frm${!f ? " on" : ""}" data-f=""><span class="fxsw"></span>No frame</button></div>
       <div class="swfoot"><button class="btn" id="ok">Done</button></div>`;
     $$(".frm").forEach(b => b.onclick = () => { f = b.dataset.f; draw(); });
-    $("#ok").onclick = () => { state.frame = f; save(); go("me"); };
-    $("#x").onclick = () => go("me");
+    $("#ok").onclick = () => { state.frame = f; save(); inRound(false); go("me"); };
+    $("#x").onclick = () => { inRound(false); go("me"); };
   };
   draw();
 }
