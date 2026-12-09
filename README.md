@@ -174,3 +174,11 @@ The nightly picture check (tools/trim_deck.py) finds paper margins, mounts and p
 ## Back after a while (6 Dec 2026, live for everyone)
 - If you last played a topic 14 days ago or more, it starts with its introduction again, labelled "Reminder", with Skip in place of Close. On Today the card says "A quick reminder, then N questions." Same from the Topics list.
 - The Swipe stack on Topics shows works that have our own small copy first (already loaded ones first of all), and the first 8 copies are loaded quietly when the deck loads.
+
+## 9 Dec 2026
+- Topic rounds: at most one picture-set question ("Which of these are by...", odd one out) per round, and no two questions sharing two or more pictures (`topicSet`).
+- A broken picture in Spot the difference is swapped for another work by the same artist or topic (`alive()`).
+- What's on and the "where do you live" question are switched off (`NEARBY = false`). The daily task should skip What's on until it's back.
+- Everything you loved: one row per artist (the latest love), and an artist whose topic you've played leaves the list.
+- Every quiz picture now gets a small copy too (make_thumbs.py), so answer tiles load from our storage.
+- New frames: eight extravagant frames drawn from pictures in app/frames (`FX`, `.fx-*` in style.css). For now only Luna can try them ("Try the new frames" on the Wall), kept on her phone only (localStorage mg:fxprev). Plan when live: only the winner picks a frame, from these eight only; no frame until chosen; a chosen frame stays.

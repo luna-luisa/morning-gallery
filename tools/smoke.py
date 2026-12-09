@@ -117,10 +117,26 @@ def main():
             J("inRound(false); S = null; go('today')"); wait()
         check("Topic rounds never prefix the topic name", no_prefix_in_topic)
 
+        def no_repeats_in_round():
+            bad = J("""(() => { let worst = '';
+              for (const tid of Object.keys(TOPICS)) for (let i = 0; i < 15; i++) {
+                const set = topicSet(tid, 6);
+                const a = set.filter(q => /^[AIK]/.test(q.key));
+                const kinds = {}; a.forEach(q => kinds[q.key[0]] = (kinds[q.key[0]] || 0) + 1);
+                if (Object.values(kinds).some(n => n > 1) && ART.filter(w => inT(w, tid)).length >= 8) worst = tid + ': two picture-set questions of one kind';
+                for (let x = 0; x < set.length; x++) for (let y = x + 1; y < set.length; y++)
+                  if ([...new Set(qArts(set[x]))].filter(id => qArts(set[y]).includes(id)).length >= 2 && set.length >= 6 && ART.filter(w => inT(w, tid)).length >= 8) worst = tid + ': ' + set[x].key + ' and ' + set[y].key + ' share pictures';
+              } return worst; })()""")
+            assert not bad, bad
+        check("Topic rounds: no two questions with the same pictures", no_repeats_in_round)
+
         def topics_stack():
             J('loadDisc()'); wait(1500); J('go("topics")'); wait(1500)
             n = J("document.querySelectorAll('.swfan span, .swthumbs span, .swstack span').length")
             assert n >= 3, f"Swipe stack has {n} pictures"
+            assert "what's on" not in text().lower(), "What's on is back in Topics (switched off on 9 Dec)"
+            gone = J("cmps().flatMap(c => cmpPics(c)).filter(id => PICS.broken && PICS.broken[id])")
+            assert not gone, f"Spot the difference shows broken pictures: {gone}"
             own = J("swipeDeck(3, true).filter(w => own(w.img)).length")
             assert own == 3, f"Swipe stack: only {own} of 3 have our own small copy"
         check("Topics: Swipe stack with our own copies", topics_stack)
@@ -132,6 +148,11 @@ def main():
             assert "loved" in t.lower(), "Loved list didn't open"
             blanks = J("[...document.querySelectorAll('.pimg')].filter(s => !s.style.backgroundImage).length")
             assert blanks == 0, f"{blanks} loved works with no picture"
+            # a loved artist whose topic you've played leaves the list
+            hit = J("(() => { const w = DISC.find(w => artistTopic(plainArtist(w.artist))); if (!w) return null; state.taste = [{id: w.id}]; const t = artistTopic(plainArtist(w.artist)); state.played = Object.assign({}, state.played, {[t]: today()}); save(); renderTaste(); return document.querySelectorAll('.plist .pkrow').length; })()")
+            assert hit in (None, 0), "a loved artist you've already played is still in the Loved list"
+            dup = J("(() => { const by = {}; DISC.forEach(w => (by[plainArtist(w.artist)] = by[plainArtist(w.artist)] || []).push(w)); const two = Object.values(by).find(l => l.length > 1 && !artistTopic(plainArtist(l[0].artist))); if (!two) return null; state.taste = two.slice(0, 2).map(w => ({id: w.id})); save(); renderTaste(); return document.querySelectorAll('.plist .pkrow').length; })()")
+            assert dup in (None, 1), f"the same artist shows {dup} times in the Loved list"
             J('go("topics")'); wait()
         check("Loved list shows every picture, archived ones too", loved)
 

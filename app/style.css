@@ -1149,3 +1149,27 @@ nav.tabs button.dot::after{display:none}
 .wmelinks{display:flex;gap:16px;margin-top:10px;font-size:15px}
 .wmelinks.flash{animation:wmflash 1.6s ease}
 @keyframes wmflash{0%,60%{background:#fbeef1;box-shadow:0 0 0 6px #fbeef1;border-radius:4px}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+
+/* the new frames (9 Dec 2026): a picture of a real moulding drawn round the picture, sticking out where the corners are carved */
+.wpic.fx{overflow:visible!important;outline:none!important;box-shadow:none!important;--fw:9px;margin:calc(var(--fw) * .9)}
+.wpic.fx::after{content:"";position:absolute;inset:calc(-1 * var(--fw));border:var(--fw) solid transparent;border-image:var(--fimg) var(--fsl) / calc(var(--fw) * var(--fk)) / calc(var(--fw) * var(--fo)) stretch;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));z-index:1}
+.wpic.fx>i{box-shadow:inset 1px 1px 3px rgba(0,0,0,.45)}
+.wrow.me .wpic.fx,.wpic.head.fx{--fw:11px}
+.wpic.big.fx{--fw:26px}
+.mbig .wpic.big.fx{--fw:34px}
+.mpodc .wpic.fx{--fw:15px}.mpodc.p1 .wpic.fx{--fw:20px}
+.monday.rest .mpodc .wpic.fx{--fw:12px}
+.mme .wpic.fx{--fw:9px}
+.fx-baroque{--fimg:url(frames/baroque.webp);--fsl:119;--fk:1.267;--fo:.267}
+.fx-jewelled{--fimg:url(frames/jewelled.webp);--fsl:100;--fk:1.333;--fo:.333}
+.fx-louis{--fimg:url(frames/louis.webp);--fsl:106;--fk:1.308;--fo:.308}
+.fx-venetian{--fimg:url(frames/venetian.webp);--fsl:113;--fk:1.286;--fo:.286}
+.fx-ripple{--fimg:url(frames/ripple.webp);--fsl:100;--fk:1.333;--fo:.333}
+.fx-deco{--fimg:url(frames/deco.webp);--fsl:106;--fk:1.308;--fo:.308}
+.fx-pearl{--fimg:url(frames/pearl.webp);--fsl:100;--fk:1.333;--fo:.333}
+.fx-rococo{--fimg:url(frames/rococo.webp);--fsl:100;--fk:1.333;--fo:.333}
+.fxbig{padding:40px 0 30px}
+.fxlist{gap:14px 8px}.fxlist .frm{width:84px}
+.fxsw{position:relative;display:block;width:44px;height:54px;background:linear-gradient(160deg,#c9c2b4,#6d665b);--fw:10px;margin:10px}
+.fxsw.fx::after{content:"";position:absolute;inset:calc(-1 * var(--fw));border:var(--fw) solid transparent;border-image:var(--fimg) var(--fsl) / calc(var(--fw) * var(--fk)) / calc(var(--fw) * var(--fo)) stretch;pointer-events:none}
+.frm.on .fxsw{outline:none}.frm.on{color:var(--ink);text-decoration:underline;text-underline-offset:4px}

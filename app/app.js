@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "7 Dec, 14:05"; // shown as a small footnote on the Me page
+const BUILD_AT = "9 Dec, 07:45"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -478,8 +478,12 @@ function topicSet(tid, n = 6, exclude = new Set()){
   const score = q => (t.hits[q.key] ? 2 : state.seen[q.key] === "wrong" ? 0 : 1) + Math.random() * 0.9 + (qArts(q).some(artSeen) ? 0.8 : 0);
   const out = [];
   let cap = 2; // at most 2 of the same kind of question, so a round feels varied
-  const take = (lv, k) => all.filter(q => q.level === lv && !out.some(o => o.key === q.key) && out.filter(o => o.key[0] === q.key[0]).length < cap).sort((a, b) => score(a) - score(b))
-    .reduce((acc, q) => (acc.length < k && acc.filter(o => o.key[0] === q.key[0]).length + out.filter(o => o.key[0] === q.key[0]).length < cap ? acc.concat(q) : acc), []);
+  /* picture-set questions ("Which of these are by...", "Which is the odd one out") at most once a round,
+     and never two questions that share two or more of the same pictures (Luna, 9 Dec 2026) */
+  const capOf = q => (/^[AIK]/.test(q.key) && cap < 99 ? 1 : cap);
+  const close = (q, list) => cap < 99 && list.some(o => [...new Set(qArts(o))].filter(id => qArts(q).includes(id)).length >= 2);
+  const take = (lv, k) => all.filter(q => q.level === lv && !out.some(o => o.key === q.key) && out.filter(o => o.key[0] === q.key[0]).length < capOf(q)).sort((a, b) => score(a) - score(b))
+    .reduce((acc, q) => (acc.length < k && acc.filter(o => o.key[0] === q.key[0]).length + out.filter(o => o.key[0] === q.key[0]).length < capOf(q) && !close(q, out.concat(acc)) ? acc.concat(q) : acc), []);
   if (L > 1 && n > 2) out.push(...take(L - 1, 1));
   out.push(...take(L, n - out.length - (n > 2 ? 1 : 0)));
   if (n > 2) out.push(...take(L + 1, 1).map(q => Object.assign({}, q, {stretch:true})));
@@ -871,7 +875,9 @@ const cmps = () => CMP_ALL.filter(c => c.topics.every(t => TOPICS[t]) && c.cards
 const cmpById = id => cmps().find(c => c.id === id);
 const cmpFor = tid => cmps().filter(c => c.topics.includes(tid));
 const cmpNew = c => c.added && (Date.now() - new Date(c.added + "T12:00:00").getTime()) / 864e5 <= 7 && !(state.cmpDone || {})[c.id];
-const cmpPics = c => { const a = c.cards.filter(k => k.art).map(k => k.art); return a.length >= 2 ? [a[0], a[a.length - 1]] : a; };
+/* a work whose picture the nightly check found broken is swapped for another by the same artist, or from the same topic */
+const alive = id => { const w = W[id]; if (!w || !(PICS.broken && PICS.broken[id])) return id; const ok = x => x.id !== id && !(PICS.broken && PICS.broken[x.id]) && x.img && !x.photo; const s = ART.find(x => ok(x) && x.artist === w.artist && x.topic === w.topic) || ART.find(x => ok(x) && x.topic === w.topic); return s ? s.id : id; };
+const cmpPics = c => { const a = c.cards.filter(k => k.art).map(k => alive(k.art)); return a.length >= 2 ? [a[0], a[a.length - 1]] : a; };
 /* other pictures from the same side of the comparison, in case one won't load */
 function cmpAlts(c, k){ const a = c.cards.filter(x => x.art && W[x.art]).map(x => x.art), shown = cmpPics(c), half = Math.ceil(a.length / 2), side = k === 0 ? a.slice(0, half) : a.slice(half); return side.filter(id => !shown.includes(id)).map(id => W[id].img); }
 function cmpCardHTML(c){
@@ -881,7 +887,7 @@ function startCompare(cid){
   const c = cmpById(cid); if (!c) return go("topics");
   let i = 0; inRound(true); setTab("topics");
   const draw = () => {
-    const k = c.cards[i], pics = k.pair ? k.pair.map(id => W[id]) : null, w = W[k.art];
+    const k = c.cards[i], pics = k.pair ? k.pair.map(id => W[alive(id)]) : null, w = W[alive(k.art)];
     view.innerHTML = `
       <div class="line"><i style="width:${(i + 1) / c.cards.length * 100}%"></i></div>
       <div class="qhead"><span class="eyebrow">Spot the difference</span><button class="btn link" id="x">Close</button></div>
@@ -1392,7 +1398,7 @@ function openProfile(focus){
     ${played.length ? `<div class="mesec"><span class="eyebrow">Your topics by level</span><div class="lvbars">${LEVELS.map((name, i) => `<div><span>${name}</span><i><b style="width:${per[i] ? Math.max(6, Math.round(100 * per[i] / mx)) : 0}%;opacity:${.35 + i * .16}"></b></i><em>${per[i]}</em></div>`).join("")}</div></div>` : ""}
     ${s.learned ? `<div class="fixed"><b>${s.learned}</b><span><strong>Mistakes fixed for good.</strong> Questions you once got wrong and now always get right.</span></div>` : ""}
     <div class="merows">
-      ${row("rnear", "Near you", esc(p.area || "Add your town"))}
+      ${NEARBY ? row("rnear", "Near you", esc(p.area || "Add your town")) : ""}
       ${row("rfb", "Feedback", "")}
       ${WN && wnItems().length ? row("rwn", "What's new", "") : ""}
       ${row("rsw", "Switch profile", "")}
@@ -1409,7 +1415,7 @@ function openProfile(focus){
   const sh = el.querySelector(".wnsheet"); let y0 = null;
   sh.addEventListener("touchstart", e => { y0 = sh.scrollTop <= 0 ? e.touches[0].clientY : null; }, {passive: true});
   sh.addEventListener("touchend", e => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 70) close(); y0 = null; });
-  $("#rnear .mebody").innerHTML = `<p class="small muted">Your town or city, so Topics can show what's on near you.</p><div class="row"><label class="sr" for="area">Town or city</label><input type="text" id="area" value="${esc(p.area || "")}" placeholder="For example, London" autocomplete="address-level2"><button class="btn ghost" id="areasave">Save</button></div>`;
+  if ($("#rnear")) $("#rnear .mebody").innerHTML = `<p class="small muted">Your town or city, so Topics can show what's on near you.</p><div class="row"><label class="sr" for="area">Town or city</label><input type="text" id="area" value="${esc(p.area || "")}" placeholder="For example, London" autocomplete="address-level2"><button class="btn ghost" id="areasave">Save</button></div>`;
   $("#rfb .mebody").innerHTML = `<p class="small muted">Ideas, problems or topics you'd like to learn about. We read everything.</p>
       <div class="chips" role="radiogroup" aria-label="Type of feedback">${[["idea","An idea"],["problem","Something's wrong"],["content","I'd like to learn about…"]].map(([k, l], i) => `<button class="chipbtn kind ${i ? "" : "on"}" data-k="${k}" role="radio" aria-checked="${!i}">${l}</button>`).join("")}</div>
       <label class="sr" for="fbtext">Your feedback</label><textarea id="fbtext" rows="4" placeholder="Write here"></textarea>
@@ -1455,7 +1461,7 @@ function openProfile(focus){
   const ta = $("#fbtext"), send = $("#send");
   ta.oninput = () => send.disabled = !ta.value.trim() || !store.online;
   send.onclick = async () => { send.disabled = true; try { await requestMore("", kind, ta.value.trim(), ""); ta.value = ""; $("#sent").textContent = "Thank you, we've got it."; } catch(e){ send.disabled = false; $("#sent").textContent = "Couldn't send. Please try again."; } };
-  $("#areasave").onclick = async () => {
+  if ($("#areasave")) $("#areasave").onclick = async () => {
     const v = $("#area").value.trim().slice(0, 60), had = p.area; p.area = v; local.set("profiles", profiles);
     $("#rnear .val").firstChild.textContent = v || "Add your town"; $("#rnear").open = false;
     try { await store.put("profile:" + pid, p); } catch(e){}
@@ -1471,6 +1477,26 @@ const picOf = st => st && st.pic && (WD(st.pic) || st.picW);
 /* the picture someone played with last week: if they changed it this week, the one they had before (Luna, 7 Dec 2026) */
 const lastPicSt = st => st && st.picOld && st.picOld.k === weekKey() ? {pic: st.picOld.pic, picW: st.picOld.picW, frame: st.frame} : st;
 function keepOldPic(){ if (state.pic && !(state.picOld && state.picOld.k === weekKey())) state.picOld = {k: weekKey(), pic: state.pic, picW: state.picW || (WD(state.pic) ? (({id, artist, title, year, img, hw}) => ({id, artist, title, year, img, hw}))(WD(state.pic)) : null)}; }
+/* the new frames (Luna, 9 Dec 2026): pictures of real mouldings in app/frames, drawn round the picture with border-image.
+   For now only Luna can try them, on her own phone: her choice is kept on this phone and nobody else sees it. */
+const FX = [["baroque", "Baroque"], ["jewelled", "Jewelled"], ["louis", "Louis XIV"], ["venetian", "Venetian mirror"], ["ripple", "Dutch ripple"], ["deco", "Art Deco"], ["pearl", "Pearl"], ["rococo", "Rococo"]];
+const fxPrev = () => { try { return isAdmin() ? localStorage.getItem("mg:fxprev") || "" : ""; } catch(e){ return ""; } };
+const fxMine = id => id === pid && fxPrev() ? ` fx fx-${fxPrev()}` : "";
+function tryFrames(){
+  inRound(true); scrollTo(0, 0);
+  let f = fxPrev();
+  const draw = () => {
+    view.innerHTML = `<div class="qhead"><span class="eyebrow swey">New frames</span><button class="btn link" id="x">Close</button></div>
+      <div class="stack"><h1>Try a <span class="serif">frame</span></h1><p class="muted">Only on your phone, and only you can see it. Change it as often as you like.</p></div>
+      <div class="framebig fxbig">${picHTML(state, profiles[pid], "big" + (f ? " fx fx-" + f : ""))}</div>
+      <div class="frames fxlist">${FX.map(([k, l]) => `<button class="frm${k === f ? " on" : ""}" data-f="${k}"><span class="fxsw fx fx-${k}"></span>${l}</button>`).join("")}<button class="frm${!f ? " on" : ""}" data-f=""><span class="fxsw"></span>No frame</button></div>
+      <div class="swfoot"><button class="btn" id="ok">Done</button></div>`;
+    $$(".frm").forEach(b => b.onclick = () => { f = b.dataset.f; draw(); });
+    $("#ok").onclick = () => { try { f ? localStorage.setItem("mg:fxprev", f) : localStorage.removeItem("mg:fxprev"); } catch(e){} inRound(false); go("me"); };
+    $("#x").onclick = () => { inRound(false); go("me"); };
+  };
+  draw();
+}
 const FRAMES = [["ink", "Black"], ["gilt", "Gold"], ["white", "White"], ["klein", "Blue"], ["pink", "Pink"], ["baroque", "Baroque gold"], ["museum", "Museum green"], ["neon", "Neon"], ["pop", "Pop"], ["mondrian", "Mondrian"]];
 /* place the art's own box (found by the nightly picture check) in the middle of a 4:5 picture box,
    so paper margins, mounts and pencil notes fall outside it */
@@ -1530,7 +1556,7 @@ async function leaderboard(attempt = 0){
   const wonTop3 = (J ? lastTop.some(r => r.id === pid && rankIn(lastTop, "last", r) <= 3) : lastTop.slice(0, 3).some(r => r.id === pid)) && state.picWeek !== weekKey();
   const more = Math.max(0, 100 - ((state.ptsAll || 0) - (state.picAt || 0)));
   const canChange = picOf(state) && wonTop3; // only a top-3 week lets you change your picture (Luna, 5 Dec 2026)
-  const frameOf = r => isChamp(r.id) ? ` champ fr-${(r.st.frame || "ink")}` : "";
+  const frameOf = r => fxMine(r.id) || (isChamp(r.id) ? ` champ fr-${(r.st.frame || "ink")}` : "");
   const rowHTML = (r, i) => `<div class="wrow${r.id === pid ? " me" : ""}"><span class="rk">${J ? rankIn(rows, "n", r) : i + 1}</span>${picHTML(r.st, profiles[r.id], frameOf(r).trim())}<span class="nm">${esc(profiles[r.id].name)}${picOf(r.st) ? `<small><i>${esc(picOf(r.st).title)}</i>, ${esc(plainArtist(picOf(r.st).artist))}</small>` : ""}</span><span class="pt">${r.n}</span></div>`;
   /* players on 0 this week are folded into one line, so the wall shows who's actually playing; one tap shows everyone */
   const quiet = rows.filter(r => r.n === 0 && r.id !== pid);
@@ -1552,7 +1578,7 @@ async function leaderboard(attempt = 0){
     <div class="wrows">${rows.map((r, i) => false || r.n > 0 || r.id === pid || WALLOPEN ? rowHTML(r, i) : "").join("")}${true && !WALLOPEN && quiet.length ? `<button class="wquiet" id="wquiet"><span class="wqdots">${quiet.slice(0, 5).map(r => picHTML(r.st, profiles[r.id], "mini")).join("")}</span><span class="wqtext">${quiet.length} ${quiet.length === 1 ? "hasn't" : "haven't"} played yet this week</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}</div>
     <p class="small muted">The top 3 each week can choose a new picture. Last week's winner wears a frame until someone else wins it.</p>
     ${!mypic ? `<button class="btn" id="choosepic">Choose your picture</button>` : (true ? "" : `<div class="row two">${canChange ? `<button class="btn ghost" id="choosepic">New picture</button>` : ""}${isChamp(pid) ? `<button class="btn ghost" id="frame">Your frame</button>` : ""}</div>`)}
-    ${isAdmin() ? `<button class="btn link center" id="monprev">Preview the Monday screens</button>` : ""}`);
+    ${isAdmin() ? `<button class="btn link center" id="monprev">Preview the Monday screens</button><button class="btn link center" id="fxprev">Try the new frames</button>` : ""}`);
   const choose = () => mypic ? choosePicture(wonTop3) : (state.starterN || 0) >= 2 ? choosePicture(false) : startStarter();
   if ($("#choosepic")) $("#choosepic").onclick = choose;
   if ($("#firstpic")) $("#firstpic").onclick = choose;
@@ -1565,6 +1591,7 @@ async function leaderboard(attempt = 0){
   if ($("#mefr")) $("#mefr").onclick = () => { if (PRIZELINKS){ PRIZELINKS = null; return leaderboard(99); } chooseFrame(); };
   if ($("#wquiet")) $("#wquiet").onclick = () => { WALLOPEN = true; leaderboard(99); };
   if ($("#monprev")) $("#monprev").onclick = () => mondayScreen(true);
+  if ($("#fxprev")) $("#fxprev").onclick = () => tryFrames();
   wireHold(el);
 }
 /* ---------- Monday: the first visit of a new week says how last week ended and what that means for you ---------- */
@@ -1588,7 +1615,7 @@ async function mondayScreen(preview){
     const kind = kinds[k], at = preview ? {won: 0, top3: 1, rest: Math.max(3, mineAt)}[kind] : myRk - 1;
     /* in the preview you're put into the place you'd have, so you can see how it looks for you */
     const tp = preview && kind !== "rest" ? (() => { const c = top.filter(r => r.id !== pid); c.splice(at, 0, {id: pid, st: state, last: (c[at] ? c[at].last : 0) + 7}); return c; })() : top;
-    const pic = r => picHTML(lastPicSt(r.st), profiles[r.id], r.id === tp[0].id ? "champ fr-" + (r.st.frame || "ink") : "");
+    const pic = r => picHTML(lastPicSt(r.st), profiles[r.id], fxMine(r.id).trim() || (r.id === tp[0].id ? "champ fr-" + (r.st.frame || "ink") : ""));
     /* the top 3 hung on a lit wall: each drops in on its hook, 3rd then 2nd then the winner, with a rosette and a museum label */
     const pr = r => 1 + tp.filter(x => x.last > r.last).length; // shared place for ties
     const podium = `<div class="mpod">${[tp[1], tp[0], tp[2]].filter(Boolean).map(r => { const n = tp.indexOf(r) + 1; return `<div class="mpodc p${n}${r.id === pid ? " me" : ""}" style="--d:${[0, .55, .3, .05][n]}s"><span class="mhang">${pic(r)}<i class="mros r${pr(r)}">${ORD(pr(r))}</i>${r.id === pid ? `<i class="myou">You</i>` : ""}</span><span class="mlab"><span>${esc(profiles[r.id].name)}</span><small>${r.last} points</small></span></div>`; }).join("")}</div>`;
@@ -1691,7 +1718,9 @@ function topicHits(q){
 const tpic = t => { const w = W[(TOPICS[t].intro[0] || {}).art] || ART.find(x => x.topic === t); return w ? tsrc(w.img) : ""; };
 const trowHTML = (t, via) => `<button class="trow tpicrow" data-t="${t}"><span class="tthumb" style="background-image:url('${esc(tpic(t))}')"></span><span class="tbody"><span class="tname">${esc(TOPICS[t].name)}${featured().includes(t) ? ' <span class="eyebrow gold">in the news</span>' : ""}</span>${via ? `<span class="small muted">${esc(via)}</span>` : ""}<span class="lv">${dots(lvlOf(t))} ${LEVELS[lvlOf(t)-1]}</span>${lvBar(t)}</span></button>`;
 
-/* ---------- what's on near you ---------- */
+/* ---------- what's on near you ----------
+   switched off for now (Luna, 9 Dec 2026): no What's on in Topics and no "where do you live" question. Set NEARBY = true to bring it back. */
+const NEARBY = false;
 let WHATSON = null;
 async function whatsOn(){ if (WHATSON) return WHATSON; try { WHATSON = await getJSON("whatson.json"); } catch(e){ WHATSON = {areas:{}, hubs:[]}; } return WHATSON; }
 function areaOf(name){
@@ -1706,7 +1735,7 @@ function showCard(it){
     <span class="slinks">${it.topic && TOPICS[it.topic] ? `<button class="btn link small" data-t="${it.topic}">${esc(tName(it.topic))}</button>` : ""}${it.url ? `<a class="small story" href="${esc(it.url)}" target="_blank" rel="noopener">More</a>` : ""}</span></div></div>`;
 }
 const liveShows = a => ((WHATSON.areas[a] || {}).items || []).filter(it => !it.until || it.until >= today()).sort((x, y) => (x.until || "9").localeCompare(y.until || "9"));
-function whatsOnHTML(){
+function whatsOnHTML(){ if (!NEARBY) return "";
   if (!WHATSON) return "";
   const mine = (profiles[pid] || {}).area || "", a = areaOf(mine);
   const own = a ? liveShows(a) : [];
@@ -1777,7 +1806,7 @@ function renderTopicsNew(){
   };
   q.oninput = draw; draw();
   if ($("#tqx")) $("#tqx").onclick = () => { q.value = ""; $(".tqrow").classList.add("hidden"); draw(); };
-  if (!WHATSON) whatsOn().then(() => { if (!q.value) draw(); });
+  if (NEARBY && !WHATSON) whatsOn().then(() => { if (!q.value) draw(); });
 }
 
 /* ---------- swipe to discover (trial for the admin) ---------- */
@@ -2015,6 +2044,9 @@ const byArtist = ws => { const m = {}; ws.forEach(w => (m[plainArtist(w.artist)]
 function renderTaste(){
   inRound(true); scrollTo(0, 0);
   let ws = [...new Set((state.taste || []).map(x => x.id))].map(WD).filter(Boolean).reverse();
+  /* once you've played an artist's topic it leaves this list: it's in your Topics now (Luna, 9 Dec 2026). The love itself is kept, for the picture chooser. */
+  ws = ws.filter(w => { const t = artistTopic(plainArtist(w.artist)); return !(t && lastDay(t)); });
+  { const seenA = new Set(); ws = ws.filter(w => { const k = plainArtist(w.artist); if (seenA.has(k)) return false; seenA.add(k); return true; }); } // one row per artist, the latest love
   const rank = w => { const a = plainArtist(w.artist); return artistTopic(a) ? 0 : ((state.picks || []).some(p => p.a === a) || state.asked["artist:" + a]) ? 1 : 2; };
   if (NEWX) ws = ws.map((w, i) => [w, i]).sort((a, b) => (rank(a[0]) - rank(b[0])) || a[1] - b[1]).map(x => x[0]); /* ready to play, then requested, then learn more */
   const status = w => { const a = plainArtist(w.artist), t = artistTopic(a), picked = (state.picks || []).some(p => p.a === a) || state.asked["artist:" + a];
@@ -2081,9 +2113,9 @@ function renderMe(focus){
     ${wnState() === "chip" ? `<button class="wnme" id="wnme"><span class="wnicon"><svg viewBox="0 0 24 24" aria-hidden="true">${WN_ICONS.star}</svg></span><span class="grow"><b>What's new</b><span class="small muted">${wnCount()} in the gallery</span></span><svg class="wnchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}
     <div id="editbox"></div>
     <div class="stats"><div class="stat"><b>${levels.filter(l => l >= 2).length}</b><span>topics beyond Visitor</span></div><div class="stat"><b class="word">${LEVELS[best-1]}</b><span>highest level</span></div><div class="stat"><b>${s.learned}</b><span>learned for good</span></div></div>
-    <div class="stack" id="areabox"><span class="eyebrow">Where do you live?</span>
+    ${NEARBY ? `<div class="stack" id="areabox"><span class="eyebrow">Where do you live?</span>
       <p class="small muted">Your town or city, so Topics can show what's on near you.</p>
-      <div class="row"><label class="sr" for="area">Town or city</label><input type="text" id="area" value="${esc(p.area || "")}" placeholder="For example, London" autocomplete="address-level2"><button class="btn ghost" id="areasave">Save</button></div><span class="small muted" id="areamsg" aria-live="polite"></span></div>
+      <div class="row"><label class="sr" for="area">Town or city</label><input type="text" id="area" value="${esc(p.area || "")}" placeholder="For example, London" autocomplete="address-level2"><button class="btn ghost" id="areasave">Save</button></div><span class="small muted" id="areamsg" aria-live="polite"></span></div>` : ""}
     <div class="stack" id="fbbox"><span class="eyebrow">Feedback</span>
       <p class="small muted">Ideas, problems or topics you'd like to learn about. We read everything.</p>
       <div class="chips" role="radiogroup" aria-label="Type of feedback">${[["idea","An idea"],["problem","Something's wrong"],["content","I'd like to learn about…"]].map(([k, l], i) => `<button class="chipbtn kind ${i ? "" : "on"}" data-k="${k}" role="radio" aria-checked="${i ? "false" : "true"}">${l}</button>`).join("")}</div>
@@ -2103,7 +2135,7 @@ function renderMe(focus){
   ta.oninput = () => send.disabled = !ta.value.trim() || !store.online;
   send.onclick = async () => { send.disabled = true; try { await requestMore("", kind, ta.value.trim(), ""); ta.value = ""; $("#sent").textContent = "Thank you, we've got it."; } catch(e){ send.disabled = false; $("#sent").textContent = "Couldn't send. Please try again."; } };
   $("#sw").onclick = renderProfiles;
-  $("#areasave").onclick = async () => {
+  if ($("#areasave")) $("#areasave").onclick = async () => {
     const v = $("#area").value.trim().slice(0, 60), had = p.area; p.area = v; local.set("profiles", profiles);
     $("#areamsg").textContent = "Saved.";
     try { await store.put("profile:" + pid, p); } catch(e){}
