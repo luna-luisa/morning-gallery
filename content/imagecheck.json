@@ -1,7 +1,9 @@
 {
  "checked": "2026-12-09",
  "broken": {
-  "starry-night": "HTTP 422"
+  "starry-night": "HTTP 422",
+  "marshall-studio": "HTTP 500",
+  "sherman-film-still-21": "HTTP 500"
  },
  "hw": {
   "mona-lisa": 1.491,
@@ -196,7 +198,6 @@
   "derain-pool-of-london": 0.67,
   "whiteread-stairs": 0.713,
   "vg-chestnut-trees": 1.214,
-  "marshall-studio": 0.703,
   "mehretu-mogamma-3": 1.25,
   "mehretu-mogamma-2": 1.25,
   "mehretu-stadia-2": 0.757,
@@ -240,7 +241,6 @@
   "mutu-seated-iii": 1.395,
   "mutu-always-on-my-mind": 1.538,
   "mutu-chorus-line": 0.637,
-  "sherman-film-still-21": 0.792,
   "sherman-film-still-48": 0.753,
   "sherman-untitled-1982": 1.734,
   "sherman-untitled-97": 1.522,
