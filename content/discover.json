@@ -6531,13 +6531,7 @@
 "img": "https://media.tate.org.uk/aztate-prd-ew-dg-wgtail-st1-ctr-data/images/.width-600_Ibcw5Xe.jpg",
 "hw": 1.13,
 "link": "https://www.tate.org.uk/art/artworks/tyson-swimmer-t07492",
-"museum": "Tate",
-"crop": [
-0.219,
-0.005,
-0.795,
-0.975
-]
+"museum": "Tate"
 },
 {
 "id": "d-cle-311761",

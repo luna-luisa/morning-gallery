@@ -181,6 +181,8 @@ The nightly picture check (tools/trim_deck.py) finds paper margins, mounts and p
 - What's on and the "where do you live" question are switched off (`NEARBY = false`). The daily task should skip What's on until it's back.
 - Every quiz picture gets a small copy too (make_thumbs.py, about 9 MB, approved 9 Dec), so answer tiles load from our storage.
 - Everything you loved: one row per artist (the latest love), and an artist whose topic you've played leaves the list.
+- Picture crops: the nightly check only trims edges that look like paper or a mount (nearly grey). A coloured edge is part of the painting and is never cropped (9 Dec, after Nicola Tyson's Swimmer lost its sides).
+- A framed picture is shown whole, in its own shape (`fxFit`), not cut to the usual 4:5 box.
 - New frames: eight extravagant frames drawn from pictures in app/frames (`FX`, `.fx-*` in style.css). For now only Luna can try them ("Try the new frames" on the Wall), kept on her phone only (localStorage mg:fxprev). Plan when live: only the winner picks a frame, from these eight only; no frame until chosen; a chosen frame stays.
 
 ## Who the app shows (Luna, 9 Dec 2026)

@@ -39,6 +39,10 @@ def edges(fr, n):
 
 def measure(im):
     """The art's box as fractions of the picture [x0, y0, x1, y1], or None if there's nothing to crop."""
+    # a margin is paper or a mount: nearly grey. A coloured edge (a pale blue sky, a pink wall) is the painting itself
+    hsv = im.copy(); hsv.thumbnail((240, 240)); hsv = hsv.convert("HSV"); hw_, hh_ = hsv.size; hp = hsv.load()
+    sat = sorted([hp[x, y][1] for x in range(hw_) for y in (0, 1, hh_ - 2, hh_ - 1)] + [hp[x, y][1] for y in range(hh_) for x in (0, 1, hw_ - 2, hw_ - 1)])
+    if sat[len(sat) // 2] > 38: return None
     g = ImageOps.grayscale(im)
     g.thumbnail((240, 240))
     w, h = g.size
@@ -66,6 +70,8 @@ def main():
     deck = json.load(open(DECK))
     works = json.load(open(WORKS))
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+    if cache.get("_v") != 2:   # 9 Dec 2026: coloured edges no longer count as margins, so look at every cropped picture again
+        cache = {k: v for k, v in cache.items() if not v}; cache["_v"] = 2
     s = requests.Session(); s.headers["User-Agent"] = "MorningGalleryImageCheck/1.0 (https://github.com/luna-luisa/morning-gallery)"
     new = 0
     # the app's own works count too (any of them can become someone's Wall picture),
@@ -85,7 +91,7 @@ def main():
         if w["id"].startswith("d-"): w.pop("zoom", None); w.pop("focus", None)
         if t: w["crop"] = t
     keep = {w["img"] for w in items}
-    cache = {k: v for k, v in cache.items() if k in keep}
+    cache = {k: v for k, v in cache.items() if k in keep or k == "_v"}
     json.dump(cache, open(CACHE, "w"), separators=(",", ":"))
     json.dump(deck, open(DECK, "w"), ensure_ascii=False, indent=0)
     with open(WORKS, "w") as f: f.write(json.dumps(works, ensure_ascii=False, indent=1) + "\n")

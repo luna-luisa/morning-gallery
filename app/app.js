@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "9 Dec, 07:59"; // shown as a small footnote on the Me page
+const BUILD_AT = "9 Dec, 08:04"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -1509,7 +1509,13 @@ const cropPos = w => {
   const L = cl(0.5 - (c[0] + cw / 2) * k, 1 - k), T = cl(0.5 - (c[1] + ch / 2) * H, 1 - H);
   return `;width:${(k * 100).toFixed(2)}%;height:${(H * 100).toFixed(2)}%;left:${(L * 100).toFixed(2)}%;top:${(T * 100).toFixed(2)}%;right:auto;bottom:auto;background-size:100% 100%`;
 };
-const picHTML = (st, prof, cls = "") => { const w = picOf(st); return w ? `<span class="wpic ${cls}" data-src="${esc(w.img)}" role="img" aria-label="${esc(plainArtist(w.artist) + ", " + w.title)}" >${/\bfx\b/.test(cls) ? `<span class="wclip">` : ""}<i style="background-image:url('${esc(fastSrc(w.img))}')${cropPos(w)}"></i>${/\bfx\b/.test(cls) ? `</span>` : ""}</span>` : `<span class="wpic none ${cls}" style="${dotStyle(prof)}">${esc(prof.name[0])}</span>`; };
+/* a framed picture is shown whole, in its own shape (only its paper margin trimmed), not cut to the usual 4:5 box (Luna, 9 Dec 2026) */
+const fxFit = w => {
+  const hw = realHW(w) || 1.25, c0 = w.crop, ok = c0 && c0[2] - c0[0] >= .5 && c0[3] - c0[1] >= .5, c = ok ? c0 : [0, 0, 1, 1];
+  const cw = c[2] - c[0], ch = c[3] - c[1], r = Math.min(1.6, Math.max(.7, ch * hw / cw));
+  return {ar: `1 / ${r.toFixed(3)}`, pos: `;left:${(-c[0] / cw * 100).toFixed(2)}%;top:${(-c[1] / ch * 100).toFixed(2)}%;width:${(100 / cw).toFixed(2)}%;height:${(100 / ch).toFixed(2)}%;right:auto;bottom:auto`};
+};
+const picHTML = (st, prof, cls = "") => { const w = picOf(st); return w ? `<span class="wpic ${cls}" data-src="${esc(w.img)}" role="img" aria-label="${esc(plainArtist(w.artist) + ", " + w.title)}" ${/\bfx\b/.test(cls) ? `style="aspect-ratio:${fxFit(w).ar}"` : ""}>${/\bfx\b/.test(cls) ? `<span class="wclip">` : ""}<i style="background-image:url('${esc(fastSrc(w.img))}')${/\bfx\b/.test(cls) ? fxFit(w).pos : cropPos(w)}"></i>${/\bfx\b/.test(cls) ? `</span>` : ""}</span>` : `<span class="wpic none ${cls}" style="${dotStyle(prof)}">${esc(prof.name[0])}</span>`; };
 /* this week's wall: everyone shown by a picture they love (their initial until they choose one).
    Points: a coffee round 10, a mistake fixed for good 5, another day in a row 3, a Swipe round 2.
    Your first picture comes from a free starter Swipe. You can change it after finishing in the top 3,
