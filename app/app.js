@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "9 Dec, 08:16"; // shown as a small footnote on the Me page
+const BUILD_AT = "10 Dec, 07:41"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -60,7 +60,7 @@ function scopeContent(){
   WORKS = ALL.works.filter(x => !x.topic || TOPICS[x.topic] || !ALL.topics[x.topic]);
   Object.keys(qcache).forEach(k => delete qcache[k]);
   W = Object.fromEntries(WORKS.map(x => [x.id, x]));
-  ART = WORKS.filter(x => !x.photo && x.artist && TOPICS[x.topic] && x.quiz !== false);
+  ART = WORKS.filter(x => !x.photo && x.artist && TOPICS[x.topic] && x.quiz !== false && !extreme(x));
 }
 /* where to crop a picture in a small square: its own focus point, else the upper part of tall pictures, where faces usually are (trial on Luna's profile) */
 const focusPos = (w, zoomable) => { if (!w) return ""; const f = w.focus || (w.hw >= 1.15 ? "50% 20%" : "50% 50%"); return `;background-position:${f}${zoomable && w.zoom ? `;transform:scale(${w.zoom});transform-origin:${f}` : ""}`; }; // "zoom" crops away a frame or border
@@ -232,13 +232,13 @@ const BUILD = {
   P(key){ // which of these is <topic>
     const [, tid, wid] = key.split(":"), t = TOPICS[tid], right = W[wid]; if (!t || !right) return null;
     const r = rng(key);
-    const others = ART.filter(w => !clash(w.topic, tid) && !inT(w, tid) && !unfair(w, tid) && !(t.kind === "artist" && w.artist === right.artist)).sort((a, b) => Math.abs(a.year - right.year) - Math.abs(b.year - right.year)).slice(0, 16);
+    const others = ART.filter(w => tileOK(w) && !clash(w.topic, tid) && !inT(w, tid) && !unfair(w, tid) && !(t.kind === "artist" && w.artist === right.artist)).sort((a, b) => Math.abs(a.year - right.year) - Math.abs(b.year - right.year)).slice(0, 16);
     const chosen = freshFirst(shuffle(others, r)).slice(0, 3), set = shuffle([right, ...chosen]);
     return {key, topic:tid, level:1, type:"pick", prompt:`Which of these is ${t.kind === "artist" ? "by *" + byWho(t) + "*" : "*" + qName(t) + "*"}?`, images:set.map(w => w.id), answer:set.indexOf(right), art:right.id, explain:right.hook, spare:others.filter(o => !chosen.includes(o)).map(w => w.id)};
   },
   I(key){ // which one isn't
     const [, tid, odd] = key.split(":"), t = TOPICS[tid], oddW = W[odd]; if (!t || !oddW || unfair(oddW, tid)) return null;
-    const r = rng(key), pool = shuffle(ART.filter(w => inT(w, tid)), r), mine = pool.slice(0, 3); if (mine.length < 3) return null;
+    const r = rng(key), pool = shuffle(ART.filter(w => inT(w, tid) && tileOK(w)), r), mine = pool.slice(0, 3); if (mine.length < 3) return null;
     const set = shuffle([oddW, ...mine]);
     return {key, topic:tid, level:3, type:"pick", odd:true, prompt:`Which one is NOT ${t.kind === "artist" ? "by *" + byWho(t) + "*" : "*" + qName(t) + "*"}?`, images:set.map(w => w.id), answer:set.indexOf(oddW), art:oddW.id, explain:`The odd one out is ${oddW.artist}, ${oddW.title} (${yearText(oddW)}).`, spare:pool.slice(3).map(w => w.id)};
   },
@@ -249,16 +249,16 @@ const BUILD = {
   K(key){ // comparison picture question: which of these is X, the others from the movements it is compared with
     const [, cid, wid] = key.split(":"), c = cmpById(cid), right = W[wid]; if (!c || !right) return null;
     const tid = right.topic, t = TOPICS[tid]; if (!t) return null;
-    const others = shuffle(ART.filter(w => c.topics.includes(w.topic) && w.topic !== tid && !unfair(w, tid)), rng(key)).slice(0, 3); if (others.length < 3) return null;
+    const others = shuffle(ART.filter(w => tileOK(w) && c.topics.includes(w.topic) && w.topic !== tid && !unfair(w, tid)), rng(key)).slice(0, 3); if (others.length < 3) return null;
     const set = shuffle([right, ...others]);
     return {key, topic:tid, level:1, type:"pick", prompt:`Which of these is *${qName(t)}*?`, images:set.map(w => w.id), answer:set.indexOf(right), art:right.id, explain:right.hook};
   },
   M(){ return null; }, // retired: "which movement is this?" gave itself away, because the topic name is always on screen
   A(key){ // which of these are <topic>: four pictures, two or three right
     const [, tid, n] = key.split(":"), t = TOPICS[tid]; if (!t) return null;
-    const r = rng(key), mine = freshFirst(shuffle(ART.filter(w => inT(w, tid)), r)), k = r() < .5 ? 2 : 3; if (mine.length < k + 1) return null;
+    const r = rng(key), mine = freshFirst(shuffle(ART.filter(w => inT(w, tid) && tileOK(w)), r)), k = r() < .5 ? 2 : 3; if (mine.length < k + 1) return null;
     const right = mine.slice(0, k), yr = right.reduce((s, w) => s + w.year, 0) / k;
-    const others = ART.filter(w => !clash(w.topic, tid) && !inT(w, tid) && !unfair(w, tid) && !(t.kind === "artist" && right.some(x => x.artist === w.artist))).sort((a, b) => Math.abs(a.year - yr) - Math.abs(b.year - yr)).slice(0, 16);
+    const others = ART.filter(w => tileOK(w) && !clash(w.topic, tid) && !inT(w, tid) && !unfair(w, tid) && !(t.kind === "artist" && right.some(x => x.artist === w.artist))).sort((a, b) => Math.abs(a.year - yr) - Math.abs(b.year - yr)).slice(0, 16);
     const wrong = freshFirst(shuffle(others, r)).slice(0, 4 - k), set = shuffle([...right, ...wrong], r);
     const what = t.kind === "artist" ? "by *" + byWho(t) + "*" : "*" + qName(t) + "*";
     const names = set.filter(w => right.includes(w)).map(w => `${w.artist}'s ${w.title}`); // in the order they appear on screen
@@ -443,7 +443,7 @@ function allQuestions(tid){
   t.questions.forEach((_, i) => keys.push(`Q:${tid}:${i}`));
   const mine = ART.filter(w => inT(w, tid));
   mine.forEach(w => {
-    if (t.kind === "movement" || t.kind === "artist") keys.push(`P:${tid}:${w.id}`);
+    if ((t.kind === "movement" || t.kind === "artist") && tileOK(w)) keys.push(`P:${tid}:${w.id}`);
     if (w.topic !== tid) return; // works by artists filed under this movement: picture questions only
     if (t.kind === "movement") keys.push(`W:${w.id}`);
     if (t.kind === "artist") keys.push(`T:${w.id}`);
@@ -451,7 +451,7 @@ function allQuestions(tid){
   });
   if (mine.length >= 3 && (t.kind === "movement" || t.kind === "artist")){
     const r = rng("odd" + tid);
-    shuffle(ART.filter(w => !clash(w.topic, tid) && !inT(w, tid) && !unfair(w, tid)), r).slice(0, Math.min(6, mine.length)).forEach(o => keys.push(`I:${tid}:${o.id}`));
+    shuffle(ART.filter(w => tileOK(w) && !clash(w.topic, tid) && !inT(w, tid) && !unfair(w, tid)), r).slice(0, Math.min(6, mine.length)).forEach(o => keys.push(`I:${tid}:${o.id}`));
     for (let n = 0; n < Math.min(4, mine.length - 1); n++) keys.push(`A:${tid}:${n}`);
   }
   if (t.kind === "movement" && t.timeline){
@@ -605,6 +605,12 @@ const weekPts = st => st && st.ptsS === SEASON && st.pts && st.pts.k === weekKey
 const lastPts = st => !st || st.ptsS !== SEASON ? 0 : st.pts && st.pts.k === lastWeekKey() ? st.pts.n : st.ptsPrev && st.ptsPrev.k === lastWeekKey() ? st.ptsPrev.n : 0;
 function playTopic(tid){ if (sensGate(tid, () => playTopic(tid))) return; if (rusty(tid)) return showIntro(tid, () => startTopic(tid), "Start the questions", 0, true); if (T(tid).intro) startTopic(tid); else showIntro(tid, () => startTopic(tid), "Start the questions"); }
 
+/* picture shapes (Luna, 10 Dec 2026): very long or wide works don't show well.
+   Answer tiles are about 4:5, so a work only goes in a tile if it isn't much wider or taller than that,
+   and a work far outside that (a long scroll, a frieze) is left out of the quiz altogether */
+function hwOf(w){ return (PICS && PICS.hw && PICS.hw[w.id]) || w.hw || 1.25; }
+function tileOK(w){ const r = hwOf(w); return r >= .6 && r <= 1.9; }
+function extreme(w){ const r = hwOf(w); return r < .35 || r > 2.6; }
 /* ---------------- images: check before showing, swap failures ---------------- */
 const imgOK = {};
 /* a ~500px copy for tiles and thumbnails; the full picture is kept for the big view and question pictures */

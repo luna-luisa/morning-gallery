@@ -130,6 +130,13 @@ def main():
             assert not bad, bad
         check("Topic rounds: no two questions with the same pictures", no_repeats_in_round)
 
+        def picture_shapes():
+            bad = J("Object.keys(TOPICS).flatMap(t => allQuestions(t)).filter(q => q.images && q.images.some(w => !tileOK(w))).map(q => q.key).slice(0, 5)")
+            assert not bad, f"very wide or tall pictures in answer tiles: {bad}"
+            ext = J("Object.values(TOPICS).flatMap(t => (t.intro || []).map(c => W[c.art])).filter(w => w && extreme(w)).map(w => w.id)")
+            assert not ext, f"intro cards use pictures too long or wide to show: {ext}"
+        check("Picture shapes: nothing too wide or tall in tiles or intros", picture_shapes)
+
         def topics_stack():
             J('loadDisc()'); wait(1500); J('go("topics")'); wait(1500)
             n = J("document.querySelectorAll('.swfan span, .swthumbs span, .swstack span').length")

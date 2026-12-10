@@ -189,3 +189,7 @@ The nightly picture check (tools/trim_deck.py) finds paper margins, mounts and p
 - Diversity matters a lot to Luna. Across news, topics, questions and the Swipe deck, make sure everyone is fairly included: women, men, trans and non-binary artists, and artists from every part of the world, not mostly Western male painters. Aim for fair inclusion, not quotas or over-representing any group.
 - Modern and contemporary art, including work still in copyright, must be strongly represented: use the museums' own images (Tate, gallery and auction-house pages), as before.
 - Anything that adds storage, new paid services or large one-off jobs needs Luna's approval first.
+
+## Picture shapes (Luna, 10 Dec 2026)
+- Very long or wide works don't show well. Answer tiles are about 4:5, so a work only goes into a picture tile if its height/width is between 0.6 and 1.9 (`tileOK`). A work outside 0.35 to 2.6 (a long scroll, a frieze, a panorama) is left out of the quiz altogether (`extreme`).
+- When adding works (weekly task, find-works, new topics), prefer upright or near-square pictures, and never use one outside 0.35 to 2.6. Intro cards need a work that reads well at phone width: nothing wider than about 2:1.

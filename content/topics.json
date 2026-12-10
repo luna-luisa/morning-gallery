@@ -2869,7 +2869,7 @@
     {
      "title": "Action painting",
      "text": "Pollock laid canvas on the floor and dripped paint: the gesture is the subject.",
-     "art": "summertime"
+     "art": "pollock-yellow-islands"
     },
     {
      "title": "Colour field",
@@ -2889,7 +2889,7 @@
       "Berlin"
      ],
      "explain": "Pollock, Rothko, de Kooning, Krasner.",
-     "reveal": "summertime"
+     "reveal": "pollock-yellow-islands"
     },
     {
      "id": "abexp-2",
@@ -2902,7 +2902,7 @@
       "Pointillism"
      ],
      "explain": "The critic Harold Rosenberg's term, 1952.",
-     "art": "summertime"
+     "art": "pollock-yellow-islands"
     },
     {
      "id": "abexp-3",
@@ -3568,7 +3568,7 @@
       "Roy Lichtenstein"
      ],
      "explain": "She gave him a contract and his first solo show (1943).",
-     "art": "summertime"
+     "art": "pollock-yellow-islands"
     },
     {
      "id": "guggenheim-5",
@@ -5536,7 +5536,7 @@
     {
      "title": "Murakami's idea",
      "text": "Takashi Murakami named Superflat in 2000. He linked the flatness of old Japanese painting to the anime and manga of postwar Japan.",
-     "art": "murakami-land-of-dead"
+     "art": "murakami-warp"
     },
     {
      "title": "Flat in two ways",
@@ -5587,7 +5587,7 @@
       "Dutch still lifes"
      ],
      "explain": "Murakami traced Superflat back to Edo artists such as Ito Jakuchu and Soga Shohaku: bold outlines, flat colour, little perspective.",
-     "reveal": "murakami-land-of-dead"
+     "reveal": "murakami-flower-matango"
     },
     {
      "id": "superflat-4",
@@ -7371,7 +7371,7 @@
     {
      "title": "Part of Superflat",
      "text": "He named the movement in 2000, linking old Japanese art to anime and otaku culture. Often compared to Warhol, he blurs art and commerce.",
-     "art": "murakami-land-of-dead"
+     "art": "murakami-warp"
     },
     {
      "title": "Look for",

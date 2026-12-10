@@ -1792,6 +1792,21 @@
    "why": "Skeins of dripped and flung paint across a long, low canvas: the energetic gesture of New York painting."
   },
   {
+   "id": "pollock-yellow-islands",
+   "artist": "Jackson Pollock",
+   "title": "Yellow Islands",
+   "year": 1952,
+   "medium": "Oil paint on canvas",
+   "place": "Tate, London",
+   "topic": "abexp",
+   "tate": "T00436",
+   "page": "https://www.tate.org.uk/art/artworks/pollock-yellow-islands-t00436",
+   "img": "https://media.tate.org.uk/aztate-prd-ew-dg-wgtail-st1-ctr-data/images/.width-600_jVWfT85.jpg",
+   "hw": 0.745,
+   "why": "Skeins of poured black paint with flashes of yellow: the energetic gesture of New York painting.",
+   "hook": "Pollock poured and dripped paint onto canvas laid on the floor."
+  },
+  {
    "id": "marilyn",
    "artist": "Andy Warhol",
    "title": "Marilyn Diptych",
