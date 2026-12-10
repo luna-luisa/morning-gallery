@@ -1,9 +1,10 @@
 {
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "broken": {
   "starry-night": "HTTP 422",
-  "marshall-studio": "HTTP 500",
-  "sherman-film-still-21": "HTTP 500"
+  "mutu-seated-iii": "HTTP 500",
+  "sherman-film-still-21": "HTTP 500",
+  "sherman-untitled-1982": "HTTP 500"
  },
  "hw": {
   "mona-lisa": 1.491,
@@ -70,7 +71,7 @@
   "card-players": 0.82,
   "sainte-victoire": 0.66,
   "grande-jatte": 0.666,
-  "asnieres": 0.663,
+  "asnieres": 0.664,
   "gauguin-where": 0.368,
   "moulin-rouge": 0.875,
   "great-wave": 0.672,
@@ -135,6 +136,7 @@
   "celebes": 1.162,
   "black-maroon": 0.7,
   "summertime": 0.161,
+  "pollock-yellow-islands": 0.745,
   "marilyn": 0.707,
   "whaam": 0.43,
   "bigger-splash": 0.991,
@@ -176,7 +178,6 @@
   "gordon-square-plaques": 1.333,
   "fry-plaque-fitzroy-square": 0.75,
   "henry-tate-plaque": 1.333,
-  "frith-private-view": 0.525,
   "sothebys-new-bond-street": 0.562,
   "christies-microcosm": 0.751,
   "messe-basel-hall-2": 0.672,
@@ -198,6 +199,7 @@
   "derain-pool-of-london": 0.67,
   "whiteread-stairs": 0.713,
   "vg-chestnut-trees": 1.214,
+  "marshall-studio": 0.703,
   "mehretu-mogamma-3": 1.25,
   "mehretu-mogamma-2": 1.25,
   "mehretu-stadia-2": 0.757,
@@ -238,11 +240,9 @@
   "walker-keys-to-the-coop": 0.755,
   "walker-grub-for-sharks": 0.58,
   "mutu-me-carry": 1.696,
-  "mutu-seated-iii": 1.395,
   "mutu-always-on-my-mind": 1.538,
   "mutu-chorus-line": 0.637,
   "sherman-film-still-48": 0.753,
-  "sherman-untitled-1982": 1.734,
   "sherman-untitled-97": 1.522,
   "abramovic-rhythm-0": 0.749,
   "abramovic-rhythm-5": 0.715,
