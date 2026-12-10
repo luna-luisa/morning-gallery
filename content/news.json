@@ -1,14 +1,73 @@
 {
  "week": "w/c 7 Dec 2026",
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "featuredTopics": [
   "baroque",
-  "renaissance",
   "tate",
-  "guggenheim",
+  "van-gogh",
+  "renaissance",
   "takashi-murakami"
  ],
  "items": [
+  {
+   "id": "2026-12-turner-rome-sothebys",
+   "date": "2026-12-09",
+   "topic": "romanticism",
+   "level": 2,
+   "headline": "Turner’s view of Rome sells for £35m",
+   "summary": "J.M.W. Turner’s Rome, from Mount Aventine sold at Sotheby’s in London on 9 December for about £35m, below hopes of over £50m.",
+   "question": "Which British painter made Rome, from Mount Aventine?",
+   "options": [
+    "J.M.W. Turner",
+    "John Constable",
+    "Thomas Gainsborough",
+    "William Hogarth"
+   ],
+   "answer": 0,
+   "explain": "Turner painted it in the mid-1830s, and in pounds this sale beat the £30.3m it fetched at Sotheby’s in 2014.",
+   "notes": {
+    "John Constable": "Constable painted the English countryside and never travelled abroad.",
+    "Thomas Gainsborough": "Gainsborough, famous for portraits, died in 1788, long before this was painted.",
+    "William Hogarth": "Hogarth died in 1764 and is best known for satirical scenes of London life."
+   },
+   "source": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036/joseph-mallord-william-turner-rome-from-mount",
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Rome%2C_From_Mount_Aventine.jpg/960px-Rome%2C_From_Mount_Aventine.jpg",
+    "artist": "J.M.W. Turner",
+    "title": "Rome, from Mount Aventine",
+    "year": 1835,
+    "approx": true,
+    "place": "Private collection",
+    "credit": "Wikimedia Commons",
+    "page": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036/joseph-mallord-william-turner-rome-from-mount"
+   }
+  },
+  {
+   "id": "2026-12-van-gogh-sao-paulo",
+   "date": "2026-12-08",
+   "topic": "van-gogh",
+   "level": 2,
+   "headline": "São Paulo plans South America’s first Van Gogh show",
+   "summary": "The Museu de Arte de São Paulo will open Delirious Van Gogh in July 2027, the first solo museum show of his work in South America.",
+   "question": "Which country will host South America’s first solo Van Gogh museum show?",
+   "options": [
+    "Brazil",
+    "Argentina",
+    "Chile",
+    "Peru"
+   ],
+   "answer": 0,
+   "explain": "It will be at the Museu de Arte de São Paulo, which owns his A Walk at Twilight, painted at a hospital in Saint-Rémy-de-Provence, France.",
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Van_Gogh_-_Passeio_ao_Crep%C3%BAsculo.jpg/960px-Van_Gogh_-_Passeio_ao_Crep%C3%BAsculo.jpg",
+    "artist": "Vincent van Gogh",
+    "title": "A Walk at Twilight",
+    "year": 1890,
+    "approx": true,
+    "place": "Museu de Arte de São Paulo",
+    "credit": "Wikimedia Commons"
+   }
+  },
   {
    "id": "2026-12-banksy-michael-caine",
    "date": "2026-12-07",
@@ -45,6 +104,28 @@
    "notes": {
     "Canvas": "Canvas was the usual choice for larger paintings, but this one is painted on copper."
    }
+  },
+  {
+   "id": "2026-12-memphis-art-museum",
+   "date": "2026-12-06",
+   "topic": "tate",
+   "level": 2,
+   "headline": "Memphis Art Museum opens on the Mississippi",
+   "summary": "The museum, founded in 1916 as the Memphis Brooks Museum of Art, opened its new riverside home in Memphis, Tennessee, on 6 December.",
+   "question": "Which architects designed the new Memphis Art Museum?",
+   "options": [
+    "Herzog & de Meuron",
+    "Zaha Hadid Architects",
+    "Foster + Partners",
+    "Renzo Piano Building Workshop"
+   ],
+   "answer": 0,
+   "explain": "The Swiss firm Herzog & de Meuron also turned a former power station on the Thames into Tate Modern in London.",
+   "notes": {
+    "Foster + Partners": "Norman Foster’s firm designed the glass-roofed Great Court at the British Museum in London.",
+    "Renzo Piano Building Workshop": "Renzo Piano designed the Centre Pompidou in Paris with Richard Rogers."
+   },
+   "source": "https://www.memphisartmuseum.org/"
   },
   {
    "id": "2026-12-plantin-moretus-reopens",
@@ -136,50 +217,6 @@
    "reveal": "mehretu-stadia-2"
   },
   {
-   "id": "2026-12-turner-rome-sothebys",
-   "date": "2026-12-04",
-   "topic": "romanticism",
-   "level": 2,
-   "headline": "Turner’s view of Rome could fetch over £50m",
-   "summary": "J.M.W. Turner’s Rome, from Mount Aventine (1836), which set his auction record in 2014, is back at Sotheby’s in London on 9 December.",
-   "question": "Which British painter made Rome, from Mount Aventine?",
-   "options": [
-    "J.M.W. Turner",
-    "John Constable",
-    "Thomas Gainsborough",
-    "William Hogarth"
-   ],
-   "answer": 0,
-   "explain": "Turner painted it in 1836, and its 2014 sale is still the highest price paid for one of his works at auction.",
-   "notes": {
-    "John Constable": "Constable painted the English countryside and never travelled abroad.",
-    "Thomas Gainsborough": "Gainsborough, famous for portraits, died in 1788, long before this was painted.",
-    "William Hogarth": "Hogarth died in 1764 and is best known for satirical scenes of London life."
-   },
-   "source": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036"
-  },
-  {
-   "id": "2026-12-rembrandt-dishevelled-hair",
-   "date": "2026-12-04",
-   "topic": "rembrandt",
-   "level": 3,
-   "headline": "Rejected Rembrandt head study returns to auction",
-   "summary": "A 1635 head study, struck off Rembrandt’s list by experts in the 1980s, is at Sotheby’s in London on 9 December after new research revived the case for him.",
-   "question": "Rembrandt spent most of his career in which city?",
-   "options": [
-    "Amsterdam",
-    "Antwerp",
-    "Venice",
-    "Paris"
-   ],
-   "answer": 0,
-   "explain": "Rembrandt moved from Leiden to Amsterdam in the early 1630s and worked there until his death in 1669.",
-   "notes": {
-    "Antwerp": "Antwerp was the home of Rubens, the great Flemish painter of the same era."
-   },
-   "source": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036"
-  },
-  {
    "id": "2026-12-uccello-san-romano",
    "date": "2026-12-03",
    "topic": "renaissance",
@@ -255,29 +292,6 @@
    },
    "source": "https://www.tate.org.uk/press/press-releases/turner-prize-2026-opens-in-middlesbrough",
    "reveal": "temeraire"
-  },
-  {
-   "id": "2026-12-guggenheim-abu-dhabi",
-   "date": "2026-12-01",
-   "topic": "guggenheim",
-   "level": 2,
-   "headline": "Guggenheim Abu Dhabi reveals its collection",
-   "summary": "Opening on 11 December, the new museum in Abu Dhabi will show works by more than 500 artists from over 80 countries, including Basquiat and Louise Bourgeois.",
-   "question": "Which architect designed the new Guggenheim Abu Dhabi?",
-   "options": [
-    "Frank Gehry",
-    "Zaha Hadid",
-    "Jean Nouvel",
-    "Norman Foster"
-   ],
-   "answer": 0,
-   "explain": "Frank Gehry, the architect of the Guggenheim Bilbao, designed it before his death in 2025.",
-   "notes": {
-    "Jean Nouvel": "Jean Nouvel designed the Louvre Abu Dhabi, with its huge lace-like dome, on the same island.",
-    "Norman Foster": "Norman Foster’s firm designed the Zayed National Museum, also on Saadiyat Island.",
-    "Zaha Hadid": "Zaha Hadid, who died in 2016, designed the Sheikh Zayed Bridge in Abu Dhabi."
-   },
-   "source": "https://www.mediaoffice.abudhabi/en/arts-culture/guggenheim-abu-dhabi-collection-to-connect-artists-and-ideas-across-cultures-and-generations/"
   }
  ]
 }
