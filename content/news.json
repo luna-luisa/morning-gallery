@@ -1,14 +1,75 @@
 {
  "week": "w/c 7 Dec 2026",
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "featuredTopics": [
-  "baroque",
-  "tate",
+  "performance-art",
+  "national-gallery",
   "van-gogh",
-  "renaissance",
-  "takashi-murakami"
+  "baroque",
+  "romanticism"
  ],
  "items": [
+  {
+   "id": "2026-12-guggenheim-abu-dhabi-opens",
+   "date": "2026-12-11",
+   "topic": "guggenheim",
+   "level": 2,
+   "headline": "Frank Gehry’s Guggenheim Abu Dhabi opens to visitors",
+   "summary": "Guggenheim Abu Dhabi, on Saadiyat Island, opens to the public on 11 December after an official opening on 8 December.",
+   "question": "Which architect designed Guggenheim Abu Dhabi?",
+   "options": [
+    "Frank Gehry",
+    "Jean Nouvel",
+    "Zaha Hadid",
+    "Norman Foster"
+   ],
+   "answer": 0,
+   "explain": "Gehry, who died in 2025, also designed the Guggenheim Museum Bilbao in Spain, opened in 1997.",
+   "notes": {
+    "Jean Nouvel": "Jean Nouvel designed the Louvre Abu Dhabi, its neighbour on Saadiyat Island."
+   },
+   "source": "https://www.mediaoffice.abudhabi/en/crown-prince-news/khaled-bin-mohamed-bin-zayed-officially-opens-guggenheim-abu-dhabi-in-saadiyat-cultural-district/"
+  },
+  {
+   "id": "2026-12-simeon-barclay-turner-prize",
+   "date": "2026-12-10",
+   "topic": "performance-art",
+   "level": 2,
+   "headline": "Simeon Barclay wins the 2026 Turner Prize",
+   "summary": "Simeon Barclay won the £25,000 prize in Middlesbrough on 10 December for The Ruin, a spoken-word performance drawing on his northern English roots.",
+   "question": "Simeon Barclay’s The Ruin centres on which British motorway?",
+   "options": [
+    "M62",
+    "M25",
+    "M1",
+    "M6"
+   ],
+   "answer": 0,
+   "explain": "Barclay grew up in Huddersfield in West Yorkshire, close to the M62, which crosses the Pennines.",
+   "notes": {
+    "M25": "The M25 is the motorway ring around London."
+   }
+  },
+  {
+   "id": "2026-12-national-gallery-moucheron-procaccini",
+   "date": "2026-12-10",
+   "topic": "national-gallery",
+   "level": 3,
+   "headline": "National Gallery gets first Procaccini and de Moucheron",
+   "summary": "The National Gallery in London has added its first works by Camillo Procaccini and Isaac de Moucheron, including a view of the Vatican from about 1710 to 1720.",
+   "question": "Isaac de Moucheron’s new National Gallery painting shows which city?",
+   "options": [
+    "Rome",
+    "Venice",
+    "Paris",
+    "Amsterdam"
+   ],
+   "answer": 0,
+   "explain": "It looks south across the Vatican in Rome, one of eight known views of the city by this Amsterdam-born painter.",
+   "notes": {
+    "Amsterdam": "Amsterdam is where de Moucheron was born in 1667, not the city in this painting."
+   }
+  },
   {
    "id": "2026-12-turner-rome-sothebys",
    "date": "2026-12-09",
@@ -215,83 +276,6 @@
    "explain": "Mehretu was born in Addis Ababa in 1970 and moved to the United States with her family in 1977.",
    "source": "https://www.artbasel.com/stories/art-basel-miami-beach-gold-awardees-2026-howardena-pindell-apichatpong-weerasethakul-julie-mehretu",
    "reveal": "mehretu-stadia-2"
-  },
-  {
-   "id": "2026-12-uccello-san-romano",
-   "date": "2026-12-03",
-   "topic": "renaissance",
-   "level": 2,
-   "headline": "Uccello’s Battle of San Romano reunited in Florence",
-   "summary": "Paolo Uccello’s three battle panels hang together for the first time since 1816, at the Palazzo Pitti in Florence until 1 March 2027.",
-   "question": "Which London museum lent one of Uccello’s three battle panels?",
-   "options": [
-    "National Gallery, London",
-    "Tate Britain",
-    "British Museum, London",
-    "Wallace Collection, London"
-   ],
-   "answer": 0,
-   "explain": "The National Gallery’s panel, painted around 1438 to 1440, joins the others from the Uffizi in Florence and the Louvre in Paris.",
-   "notes": {
-    "Tate Britain": "Tate Britain shows British art from 1500 onwards, not Italian Renaissance paintings."
-   },
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/San_Romano_Battle_%28Paolo_Uccello%2C_London%29_01.jpg/1280px-San_Romano_Battle_%28Paolo_Uccello%2C_London%29_01.jpg",
-    "artist": "Paolo Uccello",
-    "title": "The Battle of San Romano",
-    "year": 1439,
-    "approx": true,
-    "place": "National Gallery, London",
-    "credit": "Wikimedia Commons",
-    "page": "https://www.nationalgallery.org.uk/paintings/paolo-uccello-the-battle-of-san-romano"
-   }
-  },
-  {
-   "id": "2026-12-brackett-nmaahc",
-   "date": "2026-12-03",
-   "topic": "black-figuration",
-   "level": 2,
-   "headline": "Shanita Brackett to lead the African American museum",
-   "summary": "Shanita Brackett, acting director since 2025, becomes director of the Smithsonian’s National Museum of African American History and Culture on 14 December.",
-   "question": "The Smithsonian’s African American history museum is in which city?",
-   "options": [
-    "Washington, DC",
-    "New York",
-    "Philadelphia",
-    "Atlanta"
-   ],
-   "answer": 0,
-   "explain": "The museum opened on the National Mall in Washington, DC, in 2016.",
-   "source": "https://hyperallergic.com/smithsonian-names-shanita-brackett-as-director-of-african-american-museum/",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/National_Museum_of_African_American_History_and_Culture_in_February_2020.jpg/960px-National_Museum_of_African_American_History_and_Culture_in_February_2020.jpg",
-    "photo": true,
-    "title": "National Museum of African American History and Culture, Washington, DC"
-   }
-  },
-  {
-   "id": "2026-12-turner-prize-date",
-   "date": "2026-12-03",
-   "topic": "tate",
-   "level": 2,
-   "headline": "Turner Prize winner to be named on 10 December",
-   "summary": "Simeon Barclay, Kira Freije, Marguerite Humeau and Tanoa Sasraku are shortlisted, and the winner is revealed in Middlesbrough on 10 December.",
-   "question": "The Turner Prize is named after which British painter?",
-   "options": [
-    "J. M. W. Turner",
-    "John Constable",
-    "Thomas Gainsborough",
-    "William Hogarth"
-   ],
-   "answer": 0,
-   "explain": "The prize, run by Tate, honours J. M. W. Turner, the painter of stormy seas and blazing light.",
-   "notes": {
-    "John Constable": "John Constable, Turner’s great rival, painted the Suffolk countryside, as in The Hay Wain.",
-    "Thomas Gainsborough": "Thomas Gainsborough was an 18th-century portrait and landscape painter from Suffolk.",
-    "William Hogarth": "William Hogarth painted satirical picture series such as A Rake’s Progress."
-   },
-   "source": "https://www.tate.org.uk/press/press-releases/turner-prize-2026-opens-in-middlesbrough",
-   "reveal": "temeraire"
   }
  ]
 }
