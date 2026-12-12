@@ -1,12 +1,12 @@
 {
  "week": "w/c 7 Dec 2026",
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "featuredTopics": [
-  "performance-art",
-  "national-gallery",
-  "van-gogh",
+  "marina-abramovic",
+  "rembrandt",
   "baroque",
-  "romanticism"
+  "romanticism",
+  "national-gallery"
  ],
  "items": [
   {
@@ -15,7 +15,7 @@
    "topic": "guggenheim",
    "level": 2,
    "headline": "Frank Gehry’s Guggenheim Abu Dhabi opens to visitors",
-   "summary": "Guggenheim Abu Dhabi, on Saadiyat Island, opens to the public on 11 December after an official opening on 8 December.",
+   "summary": "Guggenheim Abu Dhabi, on Saadiyat Island, opened to the public on 11 December after an official opening on 8 December.",
    "question": "Which architect designed Guggenheim Abu Dhabi?",
    "options": [
     "Frank Gehry",
@@ -104,6 +104,28 @@
    }
   },
   {
+   "id": "2026-12-rembrandt-study-sothebys",
+   "date": "2026-12-09",
+   "topic": "rembrandt",
+   "level": 2,
+   "headline": "Once-doubted Rembrandt study sells for £18.9m",
+   "summary": "Rembrandt’s Study of a Man with Dishevelled Hair, dated 1635 and long doubted by experts, sold at Sotheby’s in London on 9 December for about £18.9m.",
+   "question": "Rembrandt spent most of his career in which city?",
+   "options": [
+    "Amsterdam",
+    "Antwerp",
+    "Haarlem",
+    "Delft"
+   ],
+   "answer": 0,
+   "explain": "Born in Leiden, Rembrandt moved to Amsterdam in the early 1630s and lived there until he died in 1669.",
+   "notes": {
+    "Antwerp": "Antwerp, now in Belgium, was the home city of Rubens.",
+    "Haarlem": "Haarlem was the home city of the portrait painter Frans Hals."
+   },
+   "source": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036/study-of-a-man-with-dishevelled-hair-bust-length"
+  },
+  {
    "id": "2026-12-van-gogh-sao-paulo",
    "date": "2026-12-08",
    "topic": "van-gogh",
@@ -130,6 +152,28 @@
    }
   },
   {
+   "id": "2026-12-abramovic-balkan-erotic-epic",
+   "date": "2026-12-08",
+   "topic": "marina-abramovic",
+   "level": 2,
+   "headline": "Marina Abramović’s Balkan Erotic Epic in New York",
+   "summary": "Abramović’s four-hour performance, with more than 80 performers, runs at Park Avenue Armory in New York until 20 December.",
+   "question": "Marina Abramović grew up in which country that no longer exists?",
+   "options": [
+    "Yugoslavia",
+    "Czechoslovakia",
+    "East Germany",
+    "Soviet Union"
+   ],
+   "answer": 0,
+   "explain": "Abramović was born in Belgrade in 1946, and this new work draws on Balkan folk rituals and her Yugoslav childhood.",
+   "notes": {
+    "Czechoslovakia": "Czechoslovakia split into Czechia and Slovakia in 1993.",
+    "East Germany": "East Germany joined West Germany in 1990."
+   },
+   "source": "https://www.armoryonpark.org/season-events/2026-season/balkan-erotic-epic/"
+  },
+  {
    "id": "2026-12-banksy-michael-caine",
    "date": "2026-12-07",
    "topic": "popart",
@@ -145,6 +189,27 @@
    ],
    "answer": 0,
    "explain": "Banksy began painting walls in Bristol in the early 1990s and has never publicly confirmed who he is."
+  },
+  {
+   "id": "2026-12-geneva-micheli-ceiling",
+   "date": "2026-12-07",
+   "topic": "baroque",
+   "level": 3,
+   "headline": "Lost 1628 painted ceiling given to Geneva’s museum",
+   "summary": "A painted ceiling found in 2022 in Maison Micheli, a house in Geneva, has been given to the city’s Musée d’art et d’histoire, with part on show in 2027.",
+   "question": "Otto van Veen, whose 1608 book inspired the ceiling, taught which painter?",
+   "options": [
+    "Peter Paul Rubens",
+    "Rembrandt",
+    "Johannes Vermeer",
+    "Caravaggio"
+   ],
+   "answer": 0,
+   "explain": "Rubens trained with van Veen in Antwerp in the 1590s; the ceiling’s emblems follow van Veen’s book of love emblems.",
+   "notes": {
+    "Caravaggio": "Caravaggio worked in Italy and never trained in Antwerp."
+   },
+   "source": "https://www.ge.ch/document/maison-micheli-geneve-decor-exceptionnel-est-rendu-public"
   },
   {
    "id": "2026-12-reni-bologna-scratched",
@@ -189,54 +254,6 @@
    "source": "https://www.memphisartmuseum.org/"
   },
   {
-   "id": "2026-12-plantin-moretus-reopens",
-   "date": "2026-12-05",
-   "topic": "baroque",
-   "level": 2,
-   "headline": "Antwerp’s Plantin-Moretus Museum reopens",
-   "summary": "The Plantin-Moretus Museum in Antwerp, a Unesco World Heritage site, reopened on 5 December after a four-month renovation.",
-   "question": "Antwerp’s Plantin-Moretus Museum was once what?",
-   "options": [
-    "A printing house",
-    "A diamond workshop",
-    "A brewery",
-    "A royal palace"
-   ],
-   "answer": 0,
-   "explain": "Christophe Plantin ran his printing and publishing house here from 1576, and it still holds two of the oldest surviving printing presses.",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Plantin_antwerp_07.jpg/960px-Plantin_antwerp_07.jpg",
-    "photo": true,
-    "title": "The Plantin-Moretus Museum, Antwerp"
-   }
-  },
-  {
-   "id": "2026-12-orsay-40",
-   "date": "2026-12-05",
-   "topic": "impressionism",
-   "level": 2,
-   "headline": "Musée d’Orsay in Paris turns 40",
-   "summary": "The Musée d’Orsay in Paris, which opened to the public on 9 December 1986, marked its 40th birthday with a free weekend of concerts and talks.",
-   "question": "The Musée d’Orsay in Paris was built as what?",
-   "options": [
-    "A railway station",
-    "A royal palace",
-    "A covered market",
-    "A car factory"
-   ],
-   "answer": 0,
-   "explain": "The museum fills the former Gare d’Orsay, a grand railway station from 1900, and its great station clock still hangs in the main hall.",
-   "notes": {
-    "A royal palace": "That’s the Louvre, which was a royal palace before it became a museum."
-   },
-   "source": "https://www.musee-orsay.fr/en/program/whats-on/events/festive-free-anniversary-weekend",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Pary%C5%BC_orsay.JPG/960px-Pary%C5%BC_orsay.JPG",
-    "photo": true,
-    "title": "The main hall of the Musée d’Orsay, Paris"
-   }
-  },
-  {
    "id": "2026-12-murakami-sydney",
    "date": "2026-12-05",
    "topic": "takashi-murakami",
@@ -257,25 +274,6 @@
     "Neo-Geo": "Neo-Geo was a 1980s American trend for cool, geometric art about consumer culture."
    },
    "source": "https://www.nsw.gov.au/visiting-and-exploring-nsw/nsw-events/takashi-murakami"
-  },
-  {
-   "id": "2026-12-mehretu-art-basel-award",
-   "date": "2026-12-04",
-   "topic": "julie-mehretu",
-   "level": 2,
-   "headline": "Julie Mehretu wins an Art Basel Gold Award",
-   "summary": "Julie Mehretu, Howardena Pindell and film-maker Apichatpong Weerasethakul were among the winners named in Miami Beach on 3 December.",
-   "question": "Julie Mehretu was born in which country?",
-   "options": [
-    "Ethiopia",
-    "Nigeria",
-    "Kenya",
-    "Ghana"
-   ],
-   "answer": 0,
-   "explain": "Mehretu was born in Addis Ababa in 1970 and moved to the United States with her family in 1977.",
-   "source": "https://www.artbasel.com/stories/art-basel-miami-beach-gold-awardees-2026-howardena-pindell-apichatpong-weerasethakul-julie-mehretu",
-   "reveal": "mehretu-stadia-2"
   }
  ]
 }
