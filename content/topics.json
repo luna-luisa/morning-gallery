@@ -375,7 +375,8 @@
    "related": [
     "renaissance",
     "rococo",
-    "rembrandt"
+    "rembrandt",
+    "dirck-van-baburen"
    ],
    "intro": [
     {
@@ -554,6 +555,19 @@
      ],
      "correct": 3,
      "explain": "The Rijksmuseum owns four Vermeers, the fourth being Woman Reading a Letter. Girl with a Pearl Earring and View of Delft are at the Mauritshuis in The Hague, and The Art of Painting is in Vienna."
+    },
+    {
+     "id": "baroque-13",
+     "level": 3,
+     "q": "Why did painters around 1600 like thin copper sheets for small pictures?",
+     "options": [
+      "The smooth surface held very fine detail",
+      "Copper made paint dry instantly",
+      "Copper was cheaper than canvas",
+      "It made pictures glow in the dark"
+     ],
+     "explain": "Paint sits on the smooth metal without soaking in, so colours stay bright and crisp.",
+     "reveal": "none"
     }
    ],
    "as": "Baroque",
@@ -1184,7 +1198,8 @@
     "romanticism",
     "impressionism",
     "preraphaelites",
-    "giovanni-segantini"
+    "giovanni-segantini",
+    "jules-bastien-lepage"
    ],
    "intro": [
     {
@@ -1301,7 +1316,8 @@
     "postimpressionism",
     "auctions",
     "salman-toor",
-    "mary-cassatt"
+    "mary-cassatt",
+    "jules-bastien-lepage"
    ],
    "intro": [
     {
@@ -6006,6 +6022,43 @@
      ],
      "explain": "She made 13 new paintings for the Pittsburgh show.",
      "reveal": "lyb-razorbill"
+    },
+    {
+     "id": "lynette-yiadom-boakye-6",
+     "level": 3,
+     "q": "What are her poetic titles, like Razorbill, meant to do?",
+     "options": [
+      "Add another layer, not explain the picture",
+      "Name the real person shown",
+      "Give the date it was painted",
+      "Say who bought it"
+     ],
+     "explain": "She treats a title as one more part of the painting, like an extra brushstroke.",
+     "reveal": "lyb-razorbill"
+    },
+    {
+     "id": "lynette-yiadom-boakye-7",
+     "level": 4,
+     "q": "Where did Yiadom-Boakye study for her master's degree, finishing in 2003?",
+     "options": [
+      "Royal Academy Schools, London",
+      "Glasgow School of Art",
+      "Goldsmiths, London",
+      "Yale School of Art"
+     ],
+     "explain": "Before that she studied at Falmouth College of Arts in Cornwall."
+    },
+    {
+     "id": "lynette-yiadom-boakye-8",
+     "level": 4,
+     "q": "What was her 2020 survey show at Tate Britain in London called?",
+     "options": [
+      "Fly In League With The Night",
+      "Ways of Seeing",
+      "Soul of a Nation",
+      "The Painter of Modern Life"
+     ],
+     "explain": "It looked back over nearly 20 years of her painting."
     }
    ],
    "from": 1995,
@@ -7697,7 +7750,8 @@
    "related": [
     "baroque",
     "national-gallery",
-    "van-gogh"
+    "van-gogh",
+    "dirck-van-baburen"
    ],
    "intro": [
     {
@@ -9478,6 +9532,404 @@
    "to": 1751,
    "fade": false,
    "look": "calm, elegant portraits of colonial merchants and their wives in shining silks"
+  },
+  "dirck-van-baburen": {
+   "name": "Dirck van Baburen",
+   "kind": "artist",
+   "group": "next",
+   "movement": "baroque",
+   "era": "Baroque",
+   "year": 1622,
+   "span": "c.1595–1624",
+   "timeline": false,
+   "related": [
+    "baroque",
+    "rembrandt"
+   ],
+   "intro": [
+    {
+     "title": "Who was he?",
+     "text": "A Dutch painter (about 1595–1624) from Utrecht who worked for several years in Rome. He painted musicians, drinkers and Bible stories, with big figures seen up close and lit by strong light.",
+     "art": "bab-violin"
+    },
+    {
+     "title": "Part of the Baroque",
+     "text": "In Rome he took up Caravaggio's dramatic light and dark. Back in Utrecht in 1620, he, Hendrick ter Brugghen and Gerard van Honthorst made the style their own: they are known as the Utrecht Caravaggisti.",
+     "art": "bab-prometheus"
+    },
+    {
+     "title": "Look for",
+     "text": "Half-length figures pressed close to us, light falling sharply across faces and hands against a dark background, and musicians in feathered caps.",
+     "art": "bab-lute"
+    }
+   ],
+   "questions": [
+    {
+     "id": "dirck-van-baburen-1",
+     "level": 1,
+     "q": "Which Dutch city was Van Baburen's home base?",
+     "options": [
+      "Utrecht",
+      "Amsterdam",
+      "Delft",
+      "Haarlem"
+     ],
+     "explain": "His family moved there when he was young, and he trained there with the painter Paulus Moreelse.",
+     "reveal": "bab-lute"
+    },
+    {
+     "id": "dirck-van-baburen-2",
+     "level": 1,
+     "q": "Which Italian painter's dramatic light and dark shaped Van Baburen's style?",
+     "options": [
+      "Caravaggio",
+      "Botticelli",
+      "Raphael",
+      "Titian"
+     ],
+     "explain": "In Rome he befriended Bartolomeo Manfredi, a close follower of Caravaggio.",
+     "reveal": "bab-capture"
+    },
+    {
+     "id": "dirck-van-baburen-3",
+     "level": 1,
+     "q": "In which city did Van Baburen work for several years before 1620?",
+     "options": [
+      "Rome",
+      "Paris",
+      "London",
+      "Madrid"
+     ],
+     "explain": "He painted altarpieces there and worked for collectors such as Cardinal Scipione Borghese."
+    },
+    {
+     "id": "dirck-van-baburen-4",
+     "level": 1,
+     "q": "In which century did Van Baburen paint his pictures?",
+     "options": [
+      "The 1600s",
+      "The 1400s",
+      "The 1700s",
+      "The 1800s"
+     ],
+     "explain": "All his known paintings date from about 1615 to his death in 1624."
+    },
+    {
+     "id": "dirck-van-baburen-5",
+     "level": 1,
+     "q": "What did Van Baburen often paint after he came home to Utrecht?",
+     "options": [
+      "Musicians and drinkers",
+      "Seascapes",
+      "Mountain views",
+      "Vases of flowers"
+     ],
+     "explain": "He was among the first painters to make everyday musicians and card players a subject in their own right.",
+     "reveal": "bab-violin"
+    },
+    {
+     "id": "dirck-van-baburen-6",
+     "level": 2,
+     "q": "Van Baburen, Ter Brugghen and Van Honthorst are known together as what?",
+     "options": [
+      "The Utrecht Caravaggisti",
+      "The Hague School",
+      "The Pre-Raphaelites",
+      "The Nabis"
+     ],
+     "explain": "They brought Caravaggio's style from Rome to Utrecht around 1620."
+    },
+    {
+     "id": "dirck-van-baburen-7",
+     "level": 2,
+     "q": "Which Dutch painter showed Van Baburen's The Procuress hanging on the wall in two of his own pictures?",
+     "options": [
+      "Johannes Vermeer",
+      "Rembrandt",
+      "Frans Hals",
+      "Jan Steen"
+     ],
+     "explain": "A version belonged to Vermeer's mother-in-law. It appears in The Concert and in Woman Seated at a Virginal.",
+     "reveal": "bab-procuress"
+    },
+    {
+     "id": "dirck-van-baburen-8",
+     "level": 2,
+     "q": "In Van Baburen's painting, why is Prometheus being chained up?",
+     "options": [
+      "He stole fire from the gods",
+      "He killed a king",
+      "He looked back at his wife",
+      "He lost a singing contest"
+     ],
+     "explain": "He gave the stolen fire to humans. The painting is in the Rijksmuseum in Amsterdam.",
+     "art": "bab-prometheus"
+    },
+    {
+     "id": "dirck-van-baburen-9",
+     "level": 3,
+     "q": "Prometheus's upside-down pose borrows from which Caravaggio painting in Rome?",
+     "options": [
+      "The Conversion of Saint Paul",
+      "The Calling of Saint Matthew",
+      "The Supper at Emmaus",
+      "Judith Beheading Holofernes"
+     ],
+     "explain": "Van Baburen reused the fallen Saint Paul from Caravaggio's picture in Santa Maria del Popolo.",
+     "reveal": "bab-prometheus"
+    },
+    {
+     "id": "dirck-van-baburen-10",
+     "level": 3,
+     "q": "What was Van Baburen's nickname among the northern artists' club in Rome?",
+     "options": [
+      "Beer Fly",
+      "Little Moon",
+      "Red Hat",
+      "The Owl"
+     ],
+     "explain": "The club, the Bentvueghels, or \"Birds of a Feather\", gave its members nicknames."
+    },
+    {
+     "id": "dirck-van-baburen-11",
+     "level": 4,
+     "q": "For which Roman cardinal and collector did Van Baburen paint The Capture of Christ?",
+     "options": [
+      "Scipione Borghese",
+      "Francesco Barberini",
+      "Alessandro Farnese",
+      "Ippolito d'Este"
+     ],
+     "explain": "It is still in Rome, in the Borghese Gallery.",
+     "art": "bab-capture"
+    },
+    {
+     "id": "dirck-van-baburen-12",
+     "level": 4,
+     "q": "Roughly how old was Van Baburen when he died in 1624?",
+     "options": [
+      "About 29",
+      "About 45",
+      "About 60",
+      "About 75"
+     ],
+     "explain": "His career was short, so only a few of his paintings are known today."
+    },
+    {
+     "id": "dirck-van-baburen-13",
+     "level": 5,
+     "q": "Which Dutch forger copied The Procuress, perhaps as a prop for his fake Vermeers?",
+     "options": [
+      "Han van Meegeren",
+      "Tom Keating",
+      "Elmyr de Hory",
+      "Eric Hebborn"
+     ],
+     "explain": "Van Meegeren's fake Vermeers fooled experts until 1945. The others were forgers too, but not Dutch.",
+     "reveal": "bab-procuress"
+    }
+   ],
+   "from": 1615,
+   "to": 1624,
+   "fade": false,
+   "look": "musicians, drinkers and Bible scenes with big figures lit by strong light against dark backgrounds"
+  },
+  "jules-bastien-lepage": {
+   "name": "Jules Bastien-Lepage",
+   "kind": "artist",
+   "group": "next",
+   "movement": "realism",
+   "era": "Naturalism",
+   "year": 1878,
+   "span": "1848–1884",
+   "timeline": false,
+   "related": [
+    "realism",
+    "impressionism"
+   ],
+   "intro": [
+    {
+     "title": "Who was he?",
+     "text": "A French painter (1848–1884) from Damvillers, a village in north-east France. He became famous for large, truthful pictures of country people at work, painted out of doors.",
+     "art": "bl-haymaking"
+    },
+    {
+     "title": "Part of Realism",
+     "text": "He was the leading painter of Naturalism, a style that grew out of Realism: rural life painted in close, truthful detail. Artists from Britain to Australia followed his lead.",
+     "art": "bl-october"
+    },
+    {
+     "title": "Look for",
+     "text": "Faces and hands painted in sharp detail against softly brushed fields, and country children and workers shown just as they were, often in a quiet pause.",
+     "art": "bl-nothing-doing"
+    }
+   ],
+   "questions": [
+    {
+     "id": "jules-bastien-lepage-1",
+     "level": 1,
+     "q": "What did Bastien-Lepage paint above all?",
+     "options": [
+      "Country people at work",
+      "Battles at sea",
+      "Gods and goddesses",
+      "City nightlife"
+     ],
+     "explain": "His Haymaking, a hit at the 1878 Salon in Paris, made him the leader of the new Naturalist painters.",
+     "reveal": "bl-haymaking"
+    },
+    {
+     "id": "jules-bastien-lepage-2",
+     "level": 1,
+     "q": "In which country was Bastien-Lepage born?",
+     "options": [
+      "France",
+      "Belgium",
+      "Switzerland",
+      "Italy"
+     ],
+     "explain": "He grew up in Damvillers, a village in the Meuse, and kept going back there to paint."
+    },
+    {
+     "id": "jules-bastien-lepage-3",
+     "level": 1,
+     "q": "Which French heroine is the subject of his famous painting at the Metropolitan Museum of Art in New York?",
+     "options": [
+      "Joan of Arc",
+      "Marie Antoinette",
+      "Madame de Pompadour",
+      "Coco Chanel"
+     ],
+     "explain": "He showed it at the Paris Salon of 1880.",
+     "reveal": "none"
+    },
+    {
+     "id": "jules-bastien-lepage-4",
+     "level": 1,
+     "q": "In which century did Bastien-Lepage live?",
+     "options": [
+      "The 1800s",
+      "The 1600s",
+      "The 1700s",
+      "The 1900s"
+     ],
+     "explain": "He was born in 1848 and died in 1884."
+    },
+    {
+     "id": "jules-bastien-lepage-5",
+     "level": 1,
+     "q": "Where did Bastien-Lepage paint his country scenes?",
+     "options": [
+      "Outdoors, in the fields",
+      "In a theatre",
+      "On board ship",
+      "In a royal palace"
+     ],
+     "explain": "Working out of doors let him show real daylight on real farm workers.",
+     "reveal": "bl-october"
+    },
+    {
+     "id": "jules-bastien-lepage-6",
+     "level": 2,
+     "q": "What is the style he led, which grew out of Realism, called?",
+     "options": [
+      "Naturalism",
+      "Cubism",
+      "Rococo",
+      "Pointillism"
+     ],
+     "explain": "It shows everyday rural life in close, truthful detail.",
+     "reveal": "bl-fauvette"
+    },
+    {
+     "id": "jules-bastien-lepage-7",
+     "level": 2,
+     "q": "Which famous actress did Bastien-Lepage paint in 1879?",
+     "options": [
+      "Sarah Bernhardt",
+      "Marlene Dietrich",
+      "Greta Garbo",
+      "Audrey Hepburn"
+     ],
+     "explain": "The portrait won him the Legion of Honour."
+    },
+    {
+     "id": "jules-bastien-lepage-8",
+     "level": 2,
+     "q": "How old was Bastien-Lepage when he died in 1884?",
+     "options": [
+      "36",
+      "52",
+      "68",
+      "81"
+     ],
+     "explain": "His career was short but very successful."
+    },
+    {
+     "id": "jules-bastien-lepage-9",
+     "level": 3,
+     "q": "Who taught Bastien-Lepage at the École des Beaux-Arts in Paris?",
+     "options": [
+      "Alexandre Cabanel",
+      "Claude Monet",
+      "Gustave Courbet",
+      "Paul Cézanne"
+     ],
+     "explain": "Cabanel was one of the most successful academic painters of the day."
+    },
+    {
+     "id": "jules-bastien-lepage-10",
+     "level": 3,
+     "q": "Which prize did Bastien-Lepage try for twice without winning?",
+     "options": [
+      "The Prix de Rome",
+      "The Turner Prize",
+      "The Nobel Prize",
+      "The Golden Lion"
+     ],
+     "explain": "After missing out in 1875 and 1876 he turned from classical subjects to country life."
+    },
+    {
+     "id": "jules-bastien-lepage-11",
+     "level": 4,
+     "q": "Which English painter of farm workers was strongly influenced by Bastien-Lepage?",
+     "options": [
+      "George Clausen",
+      "John Constable",
+      "J. M. W. Turner",
+      "Thomas Gainsborough"
+     ],
+     "explain": "The Australian painter Tom Roberts was another follower."
+    },
+    {
+     "id": "jules-bastien-lepage-12",
+     "level": 5,
+     "q": "Which writer called his art a sweetened Impressionism, made to please the crowd?",
+     "options": [
+      "Émile Zola",
+      "Charles Dickens",
+      "Jane Austen",
+      "Lord Byron"
+     ],
+     "explain": "Zola meant it as a criticism: a softer, more polished take on the new painting."
+    },
+    {
+     "id": "jules-bastien-lepage-13",
+     "level": 5,
+     "q": "Which British royal did he paint in a small portrait shown at the Royal Academy in London in 1880?",
+     "options": [
+      "The Prince of Wales",
+      "Queen Anne",
+      "King Charles I",
+      "King Henry VIII"
+     ],
+     "explain": "The Prince of Wales later became King Edward VII."
+    }
+   ],
+   "from": 1870,
+   "to": 1884,
+   "fade": false,
+   "look": "country people painted outdoors, sharp faces against softly brushed fields"
   }
  }
 }

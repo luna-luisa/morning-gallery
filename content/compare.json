@@ -483,6 +483,112 @@
      "explain": "Pollock dripped and poured paint onto canvases laid on the floor. The others painted people, animals and places."
     }
    ]
+  },
+  {
+   "id": "realism-impressionism",
+   "title": "Realist or Impressionist?",
+   "topics": [
+    "realism",
+    "impressionism"
+   ],
+   "added": "2026-12-13",
+   "cards": [
+    {
+     "title": "Realism",
+     "sub": "About 1840s to 1870s, France",
+     "art": "gleaners",
+     "text": "Ordinary people and hard work, painted solidly and seriously, often in earthy browns and greens."
+    },
+    {
+     "title": "Impressionism",
+     "sub": "About 1870s and 1880s, France",
+     "art": "impression-sunrise",
+     "text": "Quick, visible dabs of bright colour that catch a passing moment of light and weather."
+    },
+    {
+     "title": "How to tell them apart",
+     "pair": [
+      "gleaners",
+      "parasol"
+     ],
+     "text": "Solid figures, a serious mood and every form finished? Realism. Loose, flickering brushstrokes and bright, changing light? Impressionism."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Which painter led Realism in France?",
+     "options": [
+      "Gustave Courbet",
+      "Claude Monet",
+      "Pierre-Auguste Renoir",
+      "Berthe Morisot"
+     ],
+     "explain": "Courbet painted workers and village life on the huge scale once kept for history paintings. The others were Impressionists."
+    },
+    {
+     "q": "What were the Impressionists most keen to capture?",
+     "options": [
+      "Passing effects of light and weather",
+      "The hard lives of the poor",
+      "Scenes from the Bible",
+      "Dreams and nightmares"
+     ],
+     "explain": "Realists like Millet and Courbet showed hard work and poverty; the Impressionists chased a fleeting moment of light."
+    }
+   ]
+  },
+  {
+   "id": "cubism-abstraction",
+   "title": "Cubist or Abstract?",
+   "topics": [
+    "cubism",
+    "abstraction"
+   ],
+   "added": "2026-12-13",
+   "cards": [
+    {
+     "title": "Cubism",
+     "sub": "About 1907 to the 1920s, Paris",
+     "art": "gris-breakfast",
+     "text": "Real things, such as guitars, bottles and faces, broken into flat, angled pieces and seen from several sides at once."
+    },
+    {
+     "title": "Abstract art",
+     "sub": "From about 1910, across Europe",
+     "art": "mondrian-rby",
+     "text": "No real-world subject at all: just shapes, lines and colours, arranged for their own sake."
+    },
+    {
+     "title": "How to tell them apart",
+     "pair": [
+      "gris-breakfast",
+      "mondrian-rby"
+     ],
+     "text": "Can you spot a bottle, a cup or a face among the pieces? Cubism. Nothing to recognise at all? Abstract art."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Which two artists invented Cubism?",
+     "options": [
+      "Pablo Picasso and Georges Braque",
+      "Wassily Kandinsky and Piet Mondrian",
+      "Claude Monet and Edgar Degas",
+      "Andy Warhol and Roy Lichtenstein"
+     ],
+     "explain": "They worked side by side in Paris from about 1908. Kandinsky and Mondrian were pioneers of abstract art."
+    },
+    {
+     "q": "In a Cubist painting, what can you usually still find?",
+     "options": [
+      "A real subject, like a guitar or a face",
+      "Nothing recognisable at all",
+      "A single flat colour",
+      "Drips of house paint"
+     ],
+     "explain": "Cubists broke real things into pieces; abstract artists left the real world behind."
+    }
+   ]
   }
  ]
 }
