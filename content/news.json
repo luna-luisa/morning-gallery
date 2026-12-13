@@ -1,14 +1,32 @@
 {
  "week": "w/c 7 Dec 2026",
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "featuredTopics": [
-  "marina-abramovic",
+  "guggenheim",
   "rembrandt",
-  "baroque",
   "romanticism",
+  "baroque",
   "national-gallery"
  ],
  "items": [
+  {
+   "id": "2026-12-modern-iran-vancouver",
+   "date": "2026-12-11",
+   "topic": "abstraction",
+   "level": 3,
+   "headline": "Vancouver show charts modern Iranian art, 1948 to 1978",
+   "summary": "The Vancouver Art Gallery has opened a show of more than 80 works by Iranian modernists, including Monir Shahroudy Farmanfarmaian and Parviz Tanavoli.",
+   "question": "Parviz Tanavoli’s Heech sculptures spell a Persian word meaning what?",
+   "options": [
+    "Nothing",
+    "Love",
+    "Light",
+    "Home"
+   ],
+   "answer": 0,
+   "explain": "Heech is Persian for nothing, and Tanavoli shaped the letters of the word into sculptures.",
+   "source": "https://www.vanartgallery.bc.ca/exhibitions/modern-iran/"
+  },
   {
    "id": "2026-12-guggenheim-abu-dhabi-opens",
    "date": "2026-12-11",
@@ -29,6 +47,23 @@
     "Jean Nouvel": "Jean Nouvel designed the Louvre Abu Dhabi, its neighbour on Saadiyat Island."
    },
    "source": "https://www.mediaoffice.abudhabi/en/crown-prince-news/khaled-bin-mohamed-bin-zayed-officially-opens-guggenheim-abu-dhabi-in-saadiyat-cultural-district/"
+  },
+  {
+   "id": "2026-12-mia-bouts-kandinsky-correa",
+   "date": "2026-12-10",
+   "topic": "baroque",
+   "level": 2,
+   "headline": "Minneapolis museum buys Bouts, Kandinsky and Juan Correa",
+   "summary": "The Minneapolis Institute of Art has added a Dieric Bouts Christ, an early Kandinsky landscape and its first painting by Juan Correa.",
+   "question": "Juan Correa, newly bought by a Minneapolis museum, was a leading painter in which city?",
+   "options": [
+    "Mexico City",
+    "Lima",
+    "Seville",
+    "Naples"
+   ],
+   "answer": 0,
+   "explain": "Correa was one of the leading painters of colonial Mexico City, and his Saint Paul on the Road to Damascus dates from about 1700."
   },
   {
    "id": "2026-12-simeon-barclay-turner-prize",
@@ -210,70 +245,6 @@
     "Caravaggio": "Caravaggio worked in Italy and never trained in Antwerp."
    },
    "source": "https://www.ge.ch/document/maison-micheli-geneve-decor-exceptionnel-est-rendu-public"
-  },
-  {
-   "id": "2026-12-reni-bologna-scratched",
-   "date": "2026-12-06",
-   "topic": "baroque",
-   "level": 3,
-   "headline": "Guido Reni painting scratched by a visitor in Bologna",
-   "summary": "A visitor scratched Guido Reni’s St Francis Consoled by a Musical Angel at the National Gallery of Bologna on 6 December, but it can be restored.",
-   "question": "Guido Reni painted his St Francis Consoled by a Musical Angel on what?",
-   "options": [
-    "Copper",
-    "Canvas",
-    "Glass",
-    "Ivory"
-   ],
-   "answer": 0,
-   "explain": "It is oil paint on a thin copper sheet, a smooth surface painters around 1600 liked for small, finely detailed pictures.",
-   "notes": {
-    "Canvas": "Canvas was the usual choice for larger paintings, but this one is painted on copper."
-   }
-  },
-  {
-   "id": "2026-12-memphis-art-museum",
-   "date": "2026-12-06",
-   "topic": "tate",
-   "level": 2,
-   "headline": "Memphis Art Museum opens on the Mississippi",
-   "summary": "The museum, founded in 1916 as the Memphis Brooks Museum of Art, opened its new riverside home in Memphis, Tennessee, on 6 December.",
-   "question": "Which architects designed the new Memphis Art Museum?",
-   "options": [
-    "Herzog & de Meuron",
-    "Zaha Hadid Architects",
-    "Foster + Partners",
-    "Renzo Piano Building Workshop"
-   ],
-   "answer": 0,
-   "explain": "The Swiss firm Herzog & de Meuron also turned a former power station on the Thames into Tate Modern in London.",
-   "notes": {
-    "Foster + Partners": "Norman Foster’s firm designed the glass-roofed Great Court at the British Museum in London.",
-    "Renzo Piano Building Workshop": "Renzo Piano designed the Centre Pompidou in Paris with Richard Rogers."
-   },
-   "source": "https://www.memphisartmuseum.org/"
-  },
-  {
-   "id": "2026-12-murakami-sydney",
-   "date": "2026-12-05",
-   "topic": "takashi-murakami",
-   "level": 2,
-   "headline": "Takashi Murakami’s first big Australian show opens",
-   "summary": "The Japanese artist’s first major Australian retrospective is at the Art Gallery of New South Wales in Sydney until 18 July 2027.",
-   "question": "Takashi Murakami named his flat, cartoon-like style what?",
-   "options": [
-    "Superflat",
-    "Pop Surrealism",
-    "Neo-Geo",
-    "Mono-ha"
-   ],
-   "answer": 0,
-   "explain": "Murakami coined Superflat around 2000 for art mixing anime, manga and older flat Japanese painting.",
-   "notes": {
-    "Mono-ha": "Mono-ha was a 1960s and 70s Japanese movement that arranged raw materials like stone and wood.",
-    "Neo-Geo": "Neo-Geo was a 1980s American trend for cool, geometric art about consumer culture."
-   },
-   "source": "https://www.nsw.gov.au/visiting-and-exploring-nsw/nsw-events/takashi-murakami"
   }
  ]
 }
