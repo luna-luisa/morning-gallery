@@ -1,14 +1,65 @@
 {
- "week": "w/c 7 Dec 2026",
- "updated": "2026-12-13",
+ "week": "w/c 14 Dec 2026",
+ "updated": "2026-12-14",
  "featuredTopics": [
   "guggenheim",
-  "rembrandt",
-  "romanticism",
-  "baroque",
-  "national-gallery"
+  "performance-art",
+  "installation-art",
+  "video-art",
+  "rembrandt"
  ],
  "items": [
+  {
+   "id": "2026-12-ngv-triennial-opens",
+   "date": "2026-12-13",
+   "topic": "installation-art",
+   "level": 2,
+   "headline": "Free NGV Triennial opens in Melbourne",
+   "summary": "The fourth NGV Triennial opened on 13 December at the National Gallery of Victoria in Melbourne, with nearly 100 artists from 35 countries.",
+   "question": "Which South African artist shows a 3.3-metre sculpture at the NGV Triennial?",
+   "options": [
+    "Zanele Muholi",
+    "Lubaina Himid",
+    "Kara Walker",
+    "Yayoi Kusama"
+   ],
+   "answer": 0,
+   "explain": "Zanele Muholi, best known for photography, shows Umkhuseli (The Protector), a sculpture more than three metres tall.",
+   "notes": {
+    "Lubaina Himid": "Lubaina Himid is a British painter born in Zanzibar, who won the Turner Prize in 2017.",
+    "Kara Walker": "Kara Walker is an American artist known for her black cut-paper silhouettes.",
+    "Yayoi Kusama": "Yayoi Kusama is a Japanese artist famous for her polka dots."
+   },
+   "source": "https://www.ngv.vic.gov.au/exhibition/triennial-2026/",
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/National_Gallery_of_Victoria_2024.jpg/960px-National_Gallery_of_Victoria_2024.jpg",
+    "photo": true,
+    "title": "NGV International, Melbourne"
+   }
+  },
+  {
+   "id": "2026-12-kent-monkman-acca",
+   "date": "2026-12-11",
+   "topic": "performance-art",
+   "level": 2,
+   "headline": "Kent Monkman’s first Australian solo show opens",
+   "summary": "The Australian Centre for Contemporary Art in Melbourne has opened Miss Chief’s Picture Show, Cree artist Kent Monkman’s first solo show in Australia, until 21 February.",
+   "question": "Who is Miss Chief Eagle Testickle in Kent Monkman’s art?",
+   "options": [
+    "His alter ego",
+    "His grandmother",
+    "His film producer",
+    "A Canadian politician"
+   ],
+   "answer": 0,
+   "explain": "Miss Chief is Monkman’s gender-fluid, time-travelling alter ego, who appears in his films and performances.",
+   "source": "https://acca.melbourne/exhibition/kent-monkman-miss-chiefs-picture-show/",
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Australian_Center_of_Contemporary_Art_%28ACCA%29-_Entrance.JPG/960px-Australian_Center_of_Contemporary_Art_%28ACCA%29-_Entrance.JPG",
+    "photo": true,
+    "title": "Australian Centre for Contemporary Art, Melbourne"
+   }
+  },
   {
    "id": "2026-12-modern-iran-vancouver",
    "date": "2026-12-11",
@@ -106,6 +157,27 @@
    }
   },
   {
+   "id": "2026-12-mark-leckey-venice-2028",
+   "date": "2026-12-09",
+   "topic": "video-art",
+   "level": 2,
+   "headline": "Mark Leckey to represent Britain in Venice in 2028",
+   "summary": "The British Council has chosen Mark Leckey, who won the Turner Prize in 2008, for the British Pavilion at the 2028 Venice Biennale.",
+   "question": "Mark Leckey’s breakthrough film Fiorucci Made Me Hardcore is about what?",
+   "options": [
+    "British club and dance scenes",
+    "Italian fashion shows",
+    "The Moon landings",
+    "Coal miners’ strikes"
+   ],
+   "answer": 0,
+   "explain": "Made in 1999 from found footage, it traces underground club and dance scenes in the UK from the 1970s to the 1990s.",
+   "notes": {
+    "Italian fashion shows": "Fiorucci is an Italian fashion label: it gives the film its title, but the film is about club culture."
+   },
+   "source": "https://venicebiennale.britishcouncil.org/about/press/mark-leckey-represent-uk-62nd-international-art-exhibition-%E2%80%93-la-biennale-di-venezia-2028"
+  },
+  {
    "id": "2026-12-turner-rome-sothebys",
    "date": "2026-12-09",
    "topic": "romanticism",
@@ -161,32 +233,6 @@
    "source": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036/study-of-a-man-with-dishevelled-hair-bust-length"
   },
   {
-   "id": "2026-12-van-gogh-sao-paulo",
-   "date": "2026-12-08",
-   "topic": "van-gogh",
-   "level": 2,
-   "headline": "São Paulo plans South America’s first Van Gogh show",
-   "summary": "The Museu de Arte de São Paulo will open Delirious Van Gogh in July 2027, the first solo museum show of his work in South America.",
-   "question": "Which country will host South America’s first solo Van Gogh museum show?",
-   "options": [
-    "Brazil",
-    "Argentina",
-    "Chile",
-    "Peru"
-   ],
-   "answer": 0,
-   "explain": "It will be at the Museu de Arte de São Paulo, which owns his A Walk at Twilight, painted at a hospital in Saint-Rémy-de-Provence, France.",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Van_Gogh_-_Passeio_ao_Crep%C3%BAsculo.jpg/960px-Van_Gogh_-_Passeio_ao_Crep%C3%BAsculo.jpg",
-    "artist": "Vincent van Gogh",
-    "title": "A Walk at Twilight",
-    "year": 1890,
-    "approx": true,
-    "place": "Museu de Arte de São Paulo",
-    "credit": "Wikimedia Commons"
-   }
-  },
-  {
    "id": "2026-12-abramovic-balkan-erotic-epic",
    "date": "2026-12-08",
    "topic": "marina-abramovic",
@@ -207,44 +253,6 @@
     "East Germany": "East Germany joined West Germany in 1990."
    },
    "source": "https://www.armoryonpark.org/season-events/2026-season/balkan-erotic-epic/"
-  },
-  {
-   "id": "2026-12-banksy-michael-caine",
-   "date": "2026-12-07",
-   "topic": "popart",
-   "level": 2,
-   "headline": "Banksy turns CCTV cameras into Michael Caine’s eyes",
-   "summary": "A new Banksy on Gwydyr House in Whitehall, London, adds a nose and smile under two security cameras to honour the actor, who died last week aged 93.",
-   "question": "Banksy first made his name as a graffiti artist in which city?",
-   "options": [
-    "Bristol",
-    "Manchester",
-    "Glasgow",
-    "Liverpool"
-   ],
-   "answer": 0,
-   "explain": "Banksy began painting walls in Bristol in the early 1990s and has never publicly confirmed who he is."
-  },
-  {
-   "id": "2026-12-geneva-micheli-ceiling",
-   "date": "2026-12-07",
-   "topic": "baroque",
-   "level": 3,
-   "headline": "Lost 1628 painted ceiling given to Geneva’s museum",
-   "summary": "A painted ceiling found in 2022 in Maison Micheli, a house in Geneva, has been given to the city’s Musée d’art et d’histoire, with part on show in 2027.",
-   "question": "Otto van Veen, whose 1608 book inspired the ceiling, taught which painter?",
-   "options": [
-    "Peter Paul Rubens",
-    "Rembrandt",
-    "Johannes Vermeer",
-    "Caravaggio"
-   ],
-   "answer": 0,
-   "explain": "Rubens trained with van Veen in Antwerp in the 1590s; the ceiling’s emblems follow van Veen’s book of love emblems.",
-   "notes": {
-    "Caravaggio": "Caravaggio worked in Italy and never trained in Antwerp."
-   },
-   "source": "https://www.ge.ch/document/maison-micheli-geneve-decor-exceptionnel-est-rendu-public"
   }
  ]
 }
