@@ -14,8 +14,16 @@ from PIL import Image
 KEY = os.environ.get("SUPABASE_SERVICE_KEY", "")
 if not KEY:
     print("No SUPABASE_SERVICE_KEY: skipping"); sys.exit(0)
-cfg = requests.get("https://teal-alligator-442575.hostingersite.com/morning-gallery/config.js", timeout=30).text
+# the project address and public key come from the live config.js; if Hostinger can't be reached,
+# fall back to the address already in thumbs.json and skip reading players' pictures this time (14 Dec 2026)
+cfg = ""
+for attempt in range(3):
+    try: cfg = requests.get("https://teal-alligator-442575.hostingersite.com/morning-gallery/config.js", timeout=30).text; break
+    except Exception as e: print("config.js not reachable:", str(e)[:80]); __import__("time").sleep(10)
 m = re.search(r"https://[a-z0-9]+\.supabase\.co", cfg)
+if not m:
+    try: m = re.search(r"https://[a-z0-9]+\.supabase\.co", json.load(open("content/thumbs.json")).get("base", ""))
+    except Exception: m = None
 if not m:
     print("Couldn't find the Supabase address in config.js: skipping"); sys.exit(0)
 URL = m.group(0)
@@ -40,7 +48,11 @@ want, loved = [], []
 # read the way the app does, with the public key from config.js (the service key isn't allowed to read the table)
 ak = re.search(r"SUPABASE_ANON_KEY\W+([A-Za-z0-9._-]{20,})", cfg)
 RH = {"apikey": ak.group(1), "Authorization": f"Bearer {ak.group(1)}"} if ak else H
-rows = requests.get(f"{URL}/rest/v1/kv", params={"select": "id,data", "id": "like.progress:*"}, headers=RH, timeout=60).json()
+try: rows = requests.get(f"{URL}/rest/v1/kv", params={"select": "id,data", "id": "like.progress:*"}, headers=RH, timeout=60).json() if ak else []
+except Exception as e: rows = []; print("couldn't read players' pictures:", str(e)[:80])
+if not rows:  # keep last time's copies of players' pictures rather than dropping them
+    try: want += list(json.load(open("content/thumbs.json")).get("map", {}).keys())
+    except Exception: pass
 for r in rows if isinstance(rows, list) else []:
     d = r.get("data") or {}
     if isinstance(d, str):

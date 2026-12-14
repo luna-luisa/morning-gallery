@@ -32,6 +32,7 @@ jobs:
       - name: Small copies of the pictures that must load fast (Supabase storage)
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        continue-on-error: true   # a hiccup here must never stop the picture check saving its results
         run: python tools/make_thumbs.py
       - name: Keep only the latest contact sheets, in the private sheets project
         if: ${{ env.SHEETS_TOKEN != '' }}
