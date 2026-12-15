@@ -1,14 +1,56 @@
 {
  "week": "w/c 14 Dec 2026",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "featuredTopics": [
   "guggenheim",
   "performance-art",
   "installation-art",
-  "video-art",
-  "rembrandt"
+  "surrealism",
+  "video-art"
  ],
  "items": [
+  {
+   "id": "2026-12-dali-bee-tiger-thyssen",
+   "date": "2026-12-15",
+   "topic": "surrealism",
+   "level": 2,
+   "headline": "Thyssen study reveals how Dalí painted his bee dream",
+   "summary": "Conservators at the Thyssen-Bornemisza Museum in Madrid have traced where Dalí found the images for his famous dream of a bee and a pomegranate.",
+   "question": "What did Dalí copy one of the tigers in his bee dream painting from?",
+   "options": [
+    "A circus poster",
+    "A Rubens hunting scene",
+    "A Japanese woodblock print",
+    "A film still"
+   ],
+   "answer": 0,
+   "explain": "The study found Dalí based one tiger on a Ringling Bros. and Barnum & Bailey circus poster, changing its stripes, fangs and fur.",
+   "notes": {
+    "A Japanese woodblock print": "Japanese woodblock prints inspired many earlier artists, such as Van Gogh and Monet."
+   },
+   "source": "https://www.museothyssen.org/en/collection/artists/dali-salvador/one-second-awakening-dream-provoked-flight-bee-around-pomegranate"
+  },
+  {
+   "id": "2026-12-prado-faydherbe-ivory",
+   "date": "2026-12-15",
+   "topic": "baroque",
+   "level": 3,
+   "headline": "Prado restores Faydherbe’s ivory dance of children with Pan",
+   "summary": "The Prado in Madrid has restored a 17th-century ivory relief by the Flemish sculptor Lucas Faydherbe, using 3D scans to remake five lost pieces.",
+   "question": "Sculptor Lucas Faydherbe trained under which painter in Antwerp?",
+   "options": [
+    "Peter Paul Rubens",
+    "Rembrandt",
+    "Jan van Eyck",
+    "Caravaggio"
+   ],
+   "answer": 0,
+   "explain": "Faydherbe studied under Rubens in Antwerp, and the relief’s dancing children echo Rubens’s Feast of Venus.",
+   "notes": {
+    "Rembrandt": "Rembrandt worked in Amsterdam, in the Dutch Republic, not in Flemish Antwerp.",
+    "Jan van Eyck": "Jan van Eyck died in 1441, nearly two centuries before Faydherbe was born."
+   }
+  },
   {
    "id": "2026-12-ngv-triennial-opens",
    "date": "2026-12-13",
@@ -134,7 +176,8 @@
    "explain": "Barclay grew up in Huddersfield in West Yorkshire, close to the M62, which crosses the Pennines.",
    "notes": {
     "M25": "The M25 is the motorway ring around London."
-   }
+   },
+   "source": "https://www.tate.org.uk/press/press-releases/simeon-barclay-wins-turner-prize-2026"
   },
   {
    "id": "2026-12-national-gallery-moucheron-procaccini",
@@ -157,6 +200,28 @@
    }
   },
   {
+   "id": "2026-12-altdorfer-rainbow-sothebys",
+   "date": "2026-12-09",
+   "topic": "renaissance",
+   "level": 3,
+   "headline": "Altdorfer’s rare rainbow landscape sells for over £5m",
+   "summary": "A small forest scene by Albrecht Altdorfer, one of the earliest pure landscapes in Western art, beat its estimate at Sotheby’s in London.",
+   "question": "Which German Renaissance painter’s rainbow forest scene sold for over £5m?",
+   "options": [
+    "Albrecht Altdorfer",
+    "Hans Holbein the Younger",
+    "Lucas Cranach the Elder",
+    "Matthias Grünewald"
+   ],
+   "answer": 0,
+   "explain": "Albrecht Altdorfer was among the first European painters to make landscape itself the subject of a picture.",
+   "notes": {
+    "Hans Holbein the Younger": "Hans Holbein the Younger is best known for his portraits at the court of Henry VIII.",
+    "Lucas Cranach the Elder": "Lucas Cranach the Elder was court painter in Saxony and a friend of Martin Luther."
+   },
+   "source": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036/a-thickly-wooded-landscape-with-a-rainbow-behind"
+  },
+  {
    "id": "2026-12-mark-leckey-venice-2028",
    "date": "2026-12-09",
    "topic": "video-art",
@@ -176,83 +241,6 @@
     "Italian fashion shows": "Fiorucci is an Italian fashion label: it gives the film its title, but the film is about club culture."
    },
    "source": "https://venicebiennale.britishcouncil.org/about/press/mark-leckey-represent-uk-62nd-international-art-exhibition-%E2%80%93-la-biennale-di-venezia-2028"
-  },
-  {
-   "id": "2026-12-turner-rome-sothebys",
-   "date": "2026-12-09",
-   "topic": "romanticism",
-   "level": 2,
-   "headline": "Turner’s view of Rome sells for £35m",
-   "summary": "J.M.W. Turner’s Rome, from Mount Aventine sold at Sotheby’s in London on 9 December for about £35m, below hopes of over £50m.",
-   "question": "Which British painter made Rome, from Mount Aventine?",
-   "options": [
-    "J.M.W. Turner",
-    "John Constable",
-    "Thomas Gainsborough",
-    "William Hogarth"
-   ],
-   "answer": 0,
-   "explain": "Turner painted it in the mid-1830s, and in pounds this sale beat the £30.3m it fetched at Sotheby’s in 2014.",
-   "notes": {
-    "John Constable": "Constable painted the English countryside and never travelled abroad.",
-    "Thomas Gainsborough": "Gainsborough, famous for portraits, died in 1788, long before this was painted.",
-    "William Hogarth": "Hogarth died in 1764 and is best known for satirical scenes of London life."
-   },
-   "source": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036/joseph-mallord-william-turner-rome-from-mount",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Rome%2C_From_Mount_Aventine.jpg/960px-Rome%2C_From_Mount_Aventine.jpg",
-    "artist": "J.M.W. Turner",
-    "title": "Rome, from Mount Aventine",
-    "year": 1835,
-    "approx": true,
-    "place": "Private collection",
-    "credit": "Wikimedia Commons",
-    "page": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036/joseph-mallord-william-turner-rome-from-mount"
-   }
-  },
-  {
-   "id": "2026-12-rembrandt-study-sothebys",
-   "date": "2026-12-09",
-   "topic": "rembrandt",
-   "level": 2,
-   "headline": "Once-doubted Rembrandt study sells for £18.9m",
-   "summary": "Rembrandt’s Study of a Man with Dishevelled Hair, dated 1635 and long doubted by experts, sold at Sotheby’s in London on 9 December for about £18.9m.",
-   "question": "Rembrandt spent most of his career in which city?",
-   "options": [
-    "Amsterdam",
-    "Antwerp",
-    "Haarlem",
-    "Delft"
-   ],
-   "answer": 0,
-   "explain": "Born in Leiden, Rembrandt moved to Amsterdam in the early 1630s and lived there until he died in 1669.",
-   "notes": {
-    "Antwerp": "Antwerp, now in Belgium, was the home city of Rubens.",
-    "Haarlem": "Haarlem was the home city of the portrait painter Frans Hals."
-   },
-   "source": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036/study-of-a-man-with-dishevelled-hair-bust-length"
-  },
-  {
-   "id": "2026-12-abramovic-balkan-erotic-epic",
-   "date": "2026-12-08",
-   "topic": "marina-abramovic",
-   "level": 2,
-   "headline": "Marina Abramović’s Balkan Erotic Epic in New York",
-   "summary": "Abramović’s four-hour performance, with more than 80 performers, runs at Park Avenue Armory in New York until 20 December.",
-   "question": "Marina Abramović grew up in which country that no longer exists?",
-   "options": [
-    "Yugoslavia",
-    "Czechoslovakia",
-    "East Germany",
-    "Soviet Union"
-   ],
-   "answer": 0,
-   "explain": "Abramović was born in Belgrade in 1946, and this new work draws on Balkan folk rituals and her Yugoslav childhood.",
-   "notes": {
-    "Czechoslovakia": "Czechoslovakia split into Czechia and Slovakia in 1993.",
-    "East Germany": "East Germany joined West Germany in 1990."
-   },
-   "source": "https://www.armoryonpark.org/season-events/2026-season/balkan-erotic-epic/"
   }
  ]
 }
