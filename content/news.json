@@ -1,14 +1,83 @@
 {
  "week": "w/c 14 Dec 2026",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "featuredTopics": [
-  "guggenheim",
-  "performance-art",
-  "installation-art",
+  "renaissance",
+  "rococo",
+  "abstraction",
   "surrealism",
-  "video-art"
+  "performance-art"
  ],
  "items": [
+  {
+   "id": "2026-12-accademia-michelangelo-symbolism",
+   "date": "2026-12-15",
+   "topic": "renaissance",
+   "level": 2,
+   "headline": "Florence show traces Michelangelo’s pull on the Symbolists",
+   "summary": "The Galleria dell’Accademia in Florence has opened a show of about 50 works by Rodin, Burne-Jones and others inspired by Michelangelo, until 2 May 2027.",
+   "question": "Which Michelangelo statue is the Galleria dell’Accademia in Florence famous for?",
+   "options": [
+    "David",
+    "Pietà",
+    "Moses",
+    "Bacchus"
+   ],
+   "answer": 0,
+   "explain": "Michelangelo finished his marble David in 1504, and it has stood in the Accademia since 1873.",
+   "notes": {
+    "Pietà": "Michelangelo’s Pietà is in St Peter’s Basilica in Rome.",
+    "Moses": "Michelangelo’s Moses sits on the tomb of Pope Julius II in Rome.",
+    "Bacchus": "Michelangelo’s Bacchus is in Florence too, but at the Bargello museum."
+   },
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/%27David%27_by_Michelangelo_Fir_JBU004.jpg/960px-%27David%27_by_Michelangelo_Fir_JBU004.jpg",
+    "artist": "Michelangelo",
+    "title": "David",
+    "year": 1504,
+    "place": "Galleria dell’Accademia, Florence",
+    "credit": "Wikimedia Commons"
+   }
+  },
+  {
+   "id": "2026-12-wallace-watteau-2027",
+   "date": "2026-12-15",
+   "topic": "rococo",
+   "level": 2,
+   "headline": "Wallace Collection to open 2027 with a big Watteau show",
+   "summary": "The Wallace Collection in London will start 2027 with more than 50 paintings and drawings by Antoine Watteau, including a loan from the Louvre in Paris.",
+   "question": "Antoine Watteau is famous for paintings of what?",
+   "options": [
+    "Elegant parties in parks",
+    "Stormy seas",
+    "Battle scenes",
+    "City views of Venice"
+   ],
+   "answer": 0,
+   "explain": "Watteau made famous the fête galante: dreamy scenes of elegant couples relaxing in parkland, like his Pilgrimage to Cythera, lent by the Louvre.",
+   "notes": {
+    "City views of Venice": "City views of Venice were the speciality of Canaletto."
+   },
+   "reveal": "cythera"
+  },
+  {
+   "id": "2026-12-vera-molnar-ropac",
+   "date": "2026-12-15",
+   "topic": "abstraction",
+   "level": 2,
+   "headline": "Vera Molnar’s computer art comes to a London gallery",
+   "summary": "Thaddaeus Ropac in London will show historic works by the Hungarian-born artist Vera Molnar, some never shown before, from 8 January to 9 March 2027.",
+   "question": "Vera Molnar was a pioneer of art made with what?",
+   "options": [
+    "Computers",
+    "Neon lights",
+    "Found objects",
+    "Woven textiles"
+   ],
+   "answer": 0,
+   "explain": "Molnar first used a computer at a research lab in 1968, drawing simple geometric shapes with a small dose of chance.",
+   "source": "https://ropac.net/exhibitions/819-vera-molnar-1-disorder/"
+  },
   {
    "id": "2026-12-dali-bee-tiger-thyssen",
    "date": "2026-12-15",
@@ -198,49 +267,6 @@
    "notes": {
     "Amsterdam": "Amsterdam is where de Moucheron was born in 1667, not the city in this painting."
    }
-  },
-  {
-   "id": "2026-12-altdorfer-rainbow-sothebys",
-   "date": "2026-12-09",
-   "topic": "renaissance",
-   "level": 3,
-   "headline": "Altdorfer’s rare rainbow landscape sells for over £5m",
-   "summary": "A small forest scene by Albrecht Altdorfer, one of the earliest pure landscapes in Western art, beat its estimate at Sotheby’s in London.",
-   "question": "Which German Renaissance painter’s rainbow forest scene sold for over £5m?",
-   "options": [
-    "Albrecht Altdorfer",
-    "Hans Holbein the Younger",
-    "Lucas Cranach the Elder",
-    "Matthias Grünewald"
-   ],
-   "answer": 0,
-   "explain": "Albrecht Altdorfer was among the first European painters to make landscape itself the subject of a picture.",
-   "notes": {
-    "Hans Holbein the Younger": "Hans Holbein the Younger is best known for his portraits at the court of Henry VIII.",
-    "Lucas Cranach the Elder": "Lucas Cranach the Elder was court painter in Saxony and a friend of Martin Luther."
-   },
-   "source": "https://www.sothebys.com/en/buy/auction/2026/old-master-19th-century-paintings-evening-auction-l26036/a-thickly-wooded-landscape-with-a-rainbow-behind"
-  },
-  {
-   "id": "2026-12-mark-leckey-venice-2028",
-   "date": "2026-12-09",
-   "topic": "video-art",
-   "level": 2,
-   "headline": "Mark Leckey to represent Britain in Venice in 2028",
-   "summary": "The British Council has chosen Mark Leckey, who won the Turner Prize in 2008, for the British Pavilion at the 2028 Venice Biennale.",
-   "question": "Mark Leckey’s breakthrough film Fiorucci Made Me Hardcore is about what?",
-   "options": [
-    "British club and dance scenes",
-    "Italian fashion shows",
-    "The Moon landings",
-    "Coal miners’ strikes"
-   ],
-   "answer": 0,
-   "explain": "Made in 1999 from found footage, it traces underground club and dance scenes in the UK from the 1970s to the 1990s.",
-   "notes": {
-    "Italian fashion shows": "Fiorucci is an Italian fashion label: it gives the film its title, but the film is about club culture."
-   },
-   "source": "https://venicebiennale.britishcouncil.org/about/press/mark-leckey-represent-uk-62nd-international-art-exhibition-%E2%80%93-la-biennale-di-venezia-2028"
   }
  ]
 }
