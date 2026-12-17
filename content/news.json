@@ -1,14 +1,60 @@
 {
  "week": "w/c 14 Dec 2026",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "featuredTopics": [
-  "renaissance",
-  "rococo",
+  "lubaina-himid",
   "abstraction",
-  "surrealism",
-  "performance-art"
+  "rococo",
+  "performance-art",
+  "renaissance"
  ],
  "items": [
+  {
+   "id": "2026-12-himid-stawarska-paris",
+   "date": "2026-12-14",
+   "topic": "lubaina-himid",
+   "level": 2,
+   "headline": "Lubaina Himid installation attacked in a Paris chapel",
+   "summary": "A Christian activist group damaged Waiting Together, Lubaina Himid and Magda Stawarska’s installation of 100 painted chairs in a Paris hospital chapel; it has been restored.",
+   "question": "In 2017 Lubaina Himid became the first Black woman to win which prize?",
+   "options": [
+    "Turner Prize",
+    "Archibald Prize",
+    "Pulitzer Prize",
+    "Stirling Prize"
+   ],
+   "answer": 0,
+   "explain": "Himid won Britain’s Turner Prize in 2017, the first Black woman to do so.",
+   "notes": {
+    "Archibald Prize": "The Archibald Prize is Australia’s best-known prize for portrait painting.",
+    "Pulitzer Prize": "The Pulitzer Prizes are American awards for journalism, books and music.",
+    "Stirling Prize": "The Stirling Prize is Britain’s top award for architecture."
+   },
+   "source": "https://hyperallergic.com/christian-extremists-vandalize-lubaina-himid-and-magda-stawarska-installation-in-paris/"
+  },
+  {
+   "id": "2026-12-matthew-wong-louisiana",
+   "date": "2026-12-15",
+   "topic": "van-gogh",
+   "level": 2,
+   "headline": "Matthew Wong’s interiors head to Denmark’s Louisiana",
+   "summary": "The Louisiana Museum of Modern Art in Humlebæk, Denmark, will show more than 30 works by the Canadian painter Matthew Wong (1984 to 2019) from 15 January.",
+   "question": "Self-taught painter Matthew Wong was born in which city?",
+   "options": [
+    "Toronto",
+    "Sydney",
+    "Lagos",
+    "Mumbai"
+   ],
+   "answer": 0,
+   "explain": "Wong was born in Toronto and grew up between Canada and Hong Kong; in 2024 the Van Gogh Museum in Amsterdam showed him beside Van Gogh, his great inspiration.",
+   "source": "https://louisiana.dk/en/exhibition/matthew-wong/",
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Outside_Louisiana_Museum_of_Modern_Art.jpg/960px-Outside_Louisiana_Museum_of_Modern_Art.jpg",
+    "photo": true,
+    "title": "Louisiana Museum of Modern Art, Humlebæk"
+   }
+  },
   {
    "id": "2026-12-accademia-michelangelo-symbolism",
    "date": "2026-12-15",
@@ -211,23 +257,6 @@
    "source": "https://www.mediaoffice.abudhabi/en/crown-prince-news/khaled-bin-mohamed-bin-zayed-officially-opens-guggenheim-abu-dhabi-in-saadiyat-cultural-district/"
   },
   {
-   "id": "2026-12-mia-bouts-kandinsky-correa",
-   "date": "2026-12-10",
-   "topic": "baroque",
-   "level": 2,
-   "headline": "Minneapolis museum buys Bouts, Kandinsky and Juan Correa",
-   "summary": "The Minneapolis Institute of Art has added a Dieric Bouts Christ, an early Kandinsky landscape and its first painting by Juan Correa.",
-   "question": "Juan Correa, newly bought by a Minneapolis museum, was a leading painter in which city?",
-   "options": [
-    "Mexico City",
-    "Lima",
-    "Seville",
-    "Naples"
-   ],
-   "answer": 0,
-   "explain": "Correa was one of the leading painters of colonial Mexico City, and his Saint Paul on the Road to Damascus dates from about 1700."
-  },
-  {
    "id": "2026-12-simeon-barclay-turner-prize",
    "date": "2026-12-10",
    "topic": "performance-art",
@@ -247,26 +276,6 @@
     "M25": "The M25 is the motorway ring around London."
    },
    "source": "https://www.tate.org.uk/press/press-releases/simeon-barclay-wins-turner-prize-2026"
-  },
-  {
-   "id": "2026-12-national-gallery-moucheron-procaccini",
-   "date": "2026-12-10",
-   "topic": "national-gallery",
-   "level": 3,
-   "headline": "National Gallery gets first Procaccini and de Moucheron",
-   "summary": "The National Gallery in London has added its first works by Camillo Procaccini and Isaac de Moucheron, including a view of the Vatican from about 1710 to 1720.",
-   "question": "Isaac de Moucheron’s new National Gallery painting shows which city?",
-   "options": [
-    "Rome",
-    "Venice",
-    "Paris",
-    "Amsterdam"
-   ],
-   "answer": 0,
-   "explain": "It looks south across the Vatican in Rome, one of eight known views of the city by this Amsterdam-born painter.",
-   "notes": {
-    "Amsterdam": "Amsterdam is where de Moucheron was born in 1667, not the city in this painting."
-   }
   }
  ]
 }
