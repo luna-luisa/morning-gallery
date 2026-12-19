@@ -1,6 +1,6 @@
 {
  "week": "w/c 14 Dec 2026",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "featuredTopics": [
   "popart",
   "lubaina-himid",
@@ -9,6 +9,51 @@
   "rococo"
  ],
  "items": [
+  {
+   "id": "2026-12-beatriz-zamora-lost-works",
+   "date": "2026-12-17",
+   "topic": "abstraction",
+   "level": 2,
+   "headline": "Beatriz Zamora’s lost black paintings resurface",
+   "summary": "Ten black paintings from the late 1970s by the Mexican artist Beatriz Zamora, long thought lost, are on public show for the first time, in New York.",
+   "question": "Beatriz Zamora made her own black pigments from what?",
+   "options": [
+    "Sand, dust and charcoal",
+    "Squid ink",
+    "Crushed beetles",
+    "Burnt bread"
+   ],
+   "answer": 0,
+   "explain": "Zamora gave up brushes in 1973 and made her own pigments from sand, dust, charcoal and obsidian, working only in black from 1977.",
+   "notes": {
+    "Squid ink": "Squid and cuttlefish ink gives sepia, a brown ink once used by artists for drawing.",
+    "Crushed beetles": "Crushed cochineal insects give a deep red dye, long prized in Mexico."
+   },
+   "source": "https://news.artnet.com/art-world/beatriz-zamora-management-2846481"
+  },
+  {
+   "id": "2026-12-mmca-korean-artists-paris",
+   "date": "2026-12-17",
+   "topic": "abstraction",
+   "level": 2,
+   "headline": "Seoul show follows Korean artists who found Paris",
+   "summary": "The National Museum of Modern and Contemporary Art’s Deoksugung branch in Seoul has opened a show of 170 works by Korean artists in France from the 1950s to the 1970s, until 9 May 2027.",
+   "question": "When did Lee Chong-woo, an early Korean painter in Paris, go to France?",
+   "options": [
+    "1925",
+    "1965",
+    "1885",
+    "1995"
+   ],
+   "answer": 0,
+   "explain": "Lee Chong-woo went to France in 1925, under Japanese colonial rule, decades before the post-war artists at the heart of the show.",
+   "source": "https://news.artnet.com/artnet-bulletin/donald-kaufman-cafe-des-artistes-bulletin-dec-18-2851010",
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Deoksugung_Palace_20240409_045.jpg/960px-Deoksugung_Palace_20240409_045.jpg",
+    "photo": true,
+    "title": "Deoksugung Palace, Seoul"
+   }
+  },
   {
    "id": "2026-12-banksy-newport-balloon",
    "date": "2026-12-16",
@@ -32,7 +77,7 @@
    "topic": "popart",
    "level": 2,
    "headline": "New Yorkers help finish Roy Lichtenstein’s last mural",
-   "summary": "About 500 New Yorkers were invited to add the dots to Roy Lichtenstein’s unfinished design for a Las Vegas hotel mural, on show in New York from 18 December.",
+   "summary": "About 500 New Yorkers were invited to add the dots to Roy Lichtenstein’s unfinished design for a Las Vegas hotel mural, now on show in New York.",
    "question": "What are the printed dots Lichtenstein borrowed from comics called?",
    "options": [
     "Ben-Day dots",
@@ -238,47 +283,6 @@
     "photo": true,
     "title": "NGV International, Melbourne"
    }
-  },
-  {
-   "id": "2026-12-kent-monkman-acca",
-   "date": "2026-12-11",
-   "topic": "performance-art",
-   "level": 2,
-   "headline": "Kent Monkman’s first Australian solo show opens",
-   "summary": "The Australian Centre for Contemporary Art in Melbourne has opened Miss Chief’s Picture Show, Cree artist Kent Monkman’s first solo show in Australia, until 21 February.",
-   "question": "Who is Miss Chief Eagle Testickle in Kent Monkman’s art?",
-   "options": [
-    "His alter ego",
-    "His grandmother",
-    "His film producer",
-    "A Canadian politician"
-   ],
-   "answer": 0,
-   "explain": "Miss Chief is Monkman’s gender-fluid, time-travelling alter ego, who appears in his films and performances.",
-   "source": "https://acca.melbourne/exhibition/kent-monkman-miss-chiefs-picture-show/",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Australian_Center_of_Contemporary_Art_%28ACCA%29-_Entrance.JPG/960px-Australian_Center_of_Contemporary_Art_%28ACCA%29-_Entrance.JPG",
-    "photo": true,
-    "title": "Australian Centre for Contemporary Art, Melbourne"
-   }
-  },
-  {
-   "id": "2026-12-modern-iran-vancouver",
-   "date": "2026-12-11",
-   "topic": "abstraction",
-   "level": 3,
-   "headline": "Vancouver show charts modern Iranian art, 1948 to 1978",
-   "summary": "The Vancouver Art Gallery has opened a show of more than 80 works by Iranian modernists, including Monir Shahroudy Farmanfarmaian and Parviz Tanavoli.",
-   "question": "Parviz Tanavoli’s Heech sculptures spell a Persian word meaning what?",
-   "options": [
-    "Nothing",
-    "Love",
-    "Light",
-    "Home"
-   ],
-   "answer": 0,
-   "explain": "Heech is Persian for nothing, and Tanavoli shaped the letters of the word into sculptures.",
-   "source": "https://www.vanartgallery.bc.ca/exhibitions/modern-iran/"
   }
  ]
 }
