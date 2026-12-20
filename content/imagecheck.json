@@ -1,13 +1,6 @@
 {
  "checked": "2026-12-20",
- "broken": {
-  "water-lilies": "HTTP 403",
-  "hoitsu": "HTTP 403",
-  "udnie": "HTTP 403",
-  "contrast-forms": "HTTP 403",
-  "mondrian-1913": "HTTP 403",
-  "shipwreck": "HTTP 403"
- },
+ "broken": {},
  "hw": {
   "mona-lisa": 1.491,
   "last-supper": 0.5,
@@ -60,6 +53,7 @@
   "dejeuner": 0.777,
   "impression-sunrise": 0.776,
   "parasol": 1.242,
+  "water-lilies": 0.658,
   "moulin-galette": 0.743,
   "boating-party": 0.741,
   "rainy-day": 0.758,
@@ -80,6 +74,7 @@
   "red-fuji": 0.69,
   "plum-park": 1.47,
   "sudden-shower": 1.46,
+  "hoitsu": 0.457,
   "kiss": 1.003,
   "lederer": 1.384,
   "woman-hat": 1.361,
@@ -88,11 +83,14 @@
   "saturn": 1.837,
   "demoiselles": 1.036,
   "nude-staircase": 1.649,
+  "udnie": 1.0,
+  "contrast-forms": 1.263,
   "composition-vii": 0.664,
   "black-square": 1.0,
   "white-on-white": 1.0,
   "broadway": 1.002,
   "mondrian-rby": 1.014,
+  "mondrian-1913": 0.915,
   "lhooq": 1.291,
   "interchange": 1.132,
   "soup-cans": 0.581,
@@ -104,6 +102,7 @@
   "charleston": 0.766,
   "guggenheim-venice": 0.728,
   "grand-palais": 0.666,
+  "shipwreck": 0.69,
   "ophelia": 0.69,
   "lady-shalott": 0.76,
   "proserpine": 2.21,
@@ -348,6 +347,16 @@
   "feke-self": 1.151,
   "feke-waldo": 1.609,
   "feke-woman": 1.261,
-  "feke-hopkinson": 1.252
+  "feke-hopkinson": 1.252,
+  "jbl-wolff": 1.183,
+  "jbl-haymaking": 0.924,
+  "jbl-joan": 0.905,
+  "jbl-october": 0.924,
+  "jbl-pas-meche": 1.538,
+  "jbl-fauvette": 1.332,
+  "bab-violin": 1.19,
+  "bab-flute": 1.309,
+  "bab-capture": 1.287,
+  "bab-prometheus": 1.105
  }
 }
