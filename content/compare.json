@@ -589,6 +589,112 @@
      "explain": "Cubists broke real things into pieces; abstract artists left the real world behind."
     }
    ]
+  },
+  {
+   "id": "romanticism-realism",
+   "title": "Romantic or Realist?",
+   "topics": [
+    "romanticism",
+    "realism"
+   ],
+   "added": "2026-12-20",
+   "cards": [
+    {
+     "title": "Romanticism",
+     "sub": "Late 1700s to about 1850, across Europe",
+     "art": "liberty",
+     "text": "Big feelings and drama: heroic or terrifying scenes, stormy skies and nature at its wildest."
+    },
+    {
+     "title": "Realism",
+     "sub": "From the mid-1800s, starting in France",
+     "art": "gleaners",
+     "text": "Ordinary people at everyday work, painted plainly, without drama or flattery."
+    },
+    {
+     "title": "How to tell them apart",
+     "pair": [
+      "liberty",
+      "gleaners"
+     ],
+     "text": "Drama, heroes and stormy emotion? Romantic. Plain, everyday working life, calmly observed? Realist."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Who painted The Gleaners (1857), three women picking up leftover grain?",
+     "options": [
+      "Jean-François Millet",
+      "Eugène Delacroix",
+      "J.M.W. Turner",
+      "Henry Fuseli"
+     ],
+     "explain": "Millet painted the hard lives of farm workers. Delacroix, Turner and Fuseli were Romantics."
+    },
+    {
+     "q": "What were Realist painters mainly after?",
+     "options": [
+      "Ordinary life, shown as it really was",
+      "Wild, terrifying nature",
+      "Heroic scenes full of emotion",
+      "Dreams and nightmares"
+     ],
+     "explain": "Romantics chased drama and strong feeling. From the mid-1800s, Realists turned to everyday people and work."
+    }
+   ]
+  },
+  {
+   "id": "abexp-popart",
+   "title": "Abstract Expressionism or Pop Art?",
+   "topics": [
+    "abexp",
+    "popart"
+   ],
+   "added": "2026-12-20",
+   "cards": [
+    {
+     "title": "Abstract Expressionism",
+     "sub": "1940s and 1950s, New York",
+     "art": "summertime",
+     "text": "Huge canvases with nothing to recognise: energetic drips and brushstrokes, or calm fields of colour."
+    },
+    {
+     "title": "Pop Art",
+     "sub": "From the mid-to-late 1950s, Britain and the US",
+     "art": "soup-cans",
+     "text": "Everyday things from shops, comics, adverts and celebrity culture, often in flat, bright colour."
+    },
+    {
+     "title": "How to tell them apart",
+     "pair": [
+      "summertime",
+      "soup-cans"
+     ],
+     "text": "Just paint and gesture, nothing to recognise? Abstract Expressionism. Something you could buy, read or see on TV? Pop Art."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Which artist made his name dripping and pouring paint onto canvas laid on the floor?",
+     "options": [
+      "Jackson Pollock",
+      "Andy Warhol",
+      "Roy Lichtenstein",
+      "David Hockney"
+     ],
+     "explain": "Pollock was a leading Abstract Expressionist. Warhol, Lichtenstein and Hockney are known for Pop Art."
+    },
+    {
+     "q": "Where did Pop artists find much of their imagery?",
+     "options": [
+      "Adverts, comics and everyday products",
+      "Their own inner feelings",
+      "Ancient myths and legends",
+      "Pure shapes and colours"
+     ],
+     "explain": "Pop Art turned away from the personal, inward-looking art of Abstract Expressionism to the mass culture all around."
+    }
+   ]
   }
  ]
 }

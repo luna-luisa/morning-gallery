@@ -375,7 +375,8 @@
    "related": [
     "renaissance",
     "rococo",
-    "rembrandt"
+    "rembrandt",
+    "dirck-van-baburen"
    ],
    "intro": [
     {
@@ -1184,7 +1185,8 @@
     "romanticism",
     "impressionism",
     "preraphaelites",
-    "giovanni-segantini"
+    "giovanni-segantini",
+    "jules-bastien-lepage"
    ],
    "intro": [
     {
@@ -1301,7 +1303,8 @@
     "postimpressionism",
     "auctions",
     "salman-toor",
-    "mary-cassatt"
+    "mary-cassatt",
+    "jules-bastien-lepage"
    ],
    "intro": [
     {
@@ -7709,7 +7712,8 @@
    "related": [
     "baroque",
     "national-gallery",
-    "van-gogh"
+    "van-gogh",
+    "dirck-van-baburen"
    ],
    "intro": [
     {
@@ -9490,6 +9494,405 @@
    "to": 1751,
    "fade": false,
    "look": "calm, elegant portraits of colonial merchants and their wives in shining silks"
+  },
+  "jules-bastien-lepage": {
+   "name": "Jules Bastien-Lepage",
+   "kind": "artist",
+   "group": "next",
+   "movement": "realism",
+   "era": "Naturalism",
+   "year": 1878,
+   "span": "1848–1884",
+   "timeline": false,
+   "related": [
+    "realism",
+    "impressionism"
+   ],
+   "intro": [
+    {
+     "title": "Who was he?",
+     "text": "A French painter (1848–1884) from the village of Damvillers in north-east France. He painted its farm workers, and famous Parisians too, before dying at just 36.",
+     "art": "jbl-wolff"
+    },
+    {
+     "title": "Leader of Naturalism",
+     "text": "Naturalism grew out of Realism: true-to-life scenes of country people, often painted outdoors. Painters from Britain to Australia followed his lead.",
+     "art": "jbl-haymaking"
+    },
+    {
+     "title": "Look for",
+     "text": "Real, unflattered country people, their faces in sharp detail. Even his Joan of Arc is a country girl in her parents' garden.",
+     "art": "jbl-joan"
+    }
+   ],
+   "questions": [
+    {
+     "id": "jbl-1",
+     "level": 1,
+     "q": "What made Jules Bastien-Lepage famous?",
+     "options": [
+      "Scenes of country people at work",
+      "Ballet dancers",
+      "Battles at sea",
+      "Views of Venice"
+     ],
+     "explain": "Scenes of farm workers from his home village made his name in the late 1870s.",
+     "reveal": "jbl-haymaking"
+    },
+    {
+     "id": "jbl-2",
+     "level": 1,
+     "q": "Which country was Jules Bastien-Lepage from?",
+     "options": [
+      "France",
+      "Belgium",
+      "Italy",
+      "Spain"
+     ],
+     "explain": "He was born in Damvillers, in north-east France, and trained in Paris."
+    },
+    {
+     "id": "jbl-3",
+     "level": 1,
+     "q": "In which century did Bastien-Lepage paint?",
+     "options": [
+      "The 1800s",
+      "The 1600s",
+      "The 1700s",
+      "The 1900s"
+     ],
+     "explain": "He lived from 1848 to 1884."
+    },
+    {
+     "id": "jbl-4",
+     "level": 1,
+     "q": "Which French heroine did Bastien-Lepage paint visited by saints in her parents' garden?",
+     "options": [
+      "Joan of Arc",
+      "Marie Antoinette",
+      "Queen Victoria",
+      "Florence Nightingale"
+     ],
+     "explain": "His Joan of Arc was shown at the Paris Salon of 1880.",
+     "reveal": "jbl-joan"
+    },
+    {
+     "id": "jbl-5",
+     "level": 1,
+     "q": "Which famous actress did Bastien-Lepage paint in 1879?",
+     "options": [
+      "Sarah Bernhardt",
+      "Greta Garbo",
+      "Marilyn Monroe",
+      "Vivien Leigh"
+     ],
+     "explain": "The portrait won him the Legion of Honour.",
+     "reveal": "none"
+    },
+    {
+     "id": "jbl-6",
+     "level": 2,
+     "q": "Bastien-Lepage led which style, which grew out of Realism?",
+     "options": [
+      "Naturalism",
+      "Cubism",
+      "Surrealism",
+      "Pop Art"
+     ],
+     "explain": "Naturalism developed in France alongside Impressionism, with true-to-life country scenes."
+    },
+    {
+     "id": "jbl-7",
+     "level": 2,
+     "q": "Haymaking, the painting that made his name in 1878, now hangs in which Paris museum?",
+     "options": [
+      "Musée d'Orsay, Paris",
+      "Louvre, Paris",
+      "Centre Pompidou, Paris",
+      "Musée Picasso, Paris"
+     ],
+     "explain": "It was praised by critics and the public alike at the Salon of 1878.",
+     "reveal": "jbl-haymaking"
+    },
+    {
+     "id": "jbl-8",
+     "level": 3,
+     "q": "Which French novelist called his art a sweetened, crowd-pleasing version of Impressionism?",
+     "options": [
+      "Émile Zola",
+      "Marcel Proust",
+      "Albert Camus",
+      "Jules Verne"
+     ],
+     "explain": "Zola wrote a lot about art, and championed painters like Manet."
+    },
+    {
+     "id": "jbl-9",
+     "level": 3,
+     "q": "Which British painter was strongly influenced by Bastien-Lepage's country scenes?",
+     "options": [
+      "George Clausen",
+      "J.M.W. Turner",
+      "William Hogarth",
+      "Francis Bacon"
+     ],
+     "explain": "Clausen painted English farm workers in the same way. Tom Roberts in Australia was influenced too."
+    },
+    {
+     "id": "jbl-10",
+     "level": 4,
+     "q": "Who taught Bastien-Lepage at the École des Beaux-Arts in Paris?",
+     "options": [
+      "Alexandre Cabanel",
+      "Claude Monet",
+      "Paul Cézanne",
+      "Jacques-Louis David"
+     ],
+     "explain": "Cabanel was a leading academic painter. Bastien-Lepage won first place for drawing but often worked alone."
+    },
+    {
+     "id": "jbl-11",
+     "level": 4,
+     "q": "Bastien-Lepage came second in 1875 for which famous French art prize?",
+     "options": [
+      "The Prix de Rome",
+      "The Turner Prize",
+      "The Nobel Prize",
+      "The Golden Lion"
+     ],
+     "explain": "After failing again in 1876 he turned from classical subjects to country life."
+    },
+    {
+     "id": "jbl-12",
+     "level": 5,
+     "q": "Which sculptor made the statue of Bastien-Lepage on his monument in Damvillers?",
+     "options": [
+      "Auguste Rodin",
+      "Antonio Canova",
+      "Henry Moore",
+      "Michelangelo"
+     ],
+     "explain": "Rodin shows him with palette and brush. The monument was designed by his brother Émile.",
+     "reveal": "none"
+    },
+    {
+     "id": "jbl-13",
+     "level": 5,
+     "q": "A museum devoted to Bastien-Lepage is in which French town?",
+     "options": [
+      "Montmédy",
+      "Giverny",
+      "Arles",
+      "Pont-Aven"
+     ],
+     "explain": "The museum is in Montmédy, in north-east France, the part of France where he was born."
+    }
+   ],
+   "from": 1874,
+   "to": 1884,
+   "fade": false,
+   "look": "country people painted from life, their faces in sharp detail",
+   "preview": true
+  },
+  "dirck-van-baburen": {
+   "name": "Dirck van Baburen",
+   "kind": "artist",
+   "group": "next",
+   "movement": "baroque",
+   "era": "Baroque",
+   "year": 1622,
+   "span": "about 1595–1624",
+   "timeline": false,
+   "related": [
+    "baroque",
+    "rembrandt"
+   ],
+   "intro": [
+    {
+     "title": "Who was he?",
+     "text": "A Dutch painter (about 1595–1624) from Utrecht. He worked in Rome as a young man, then came home to paint musicians and drinkers, before dying young in 1624.",
+     "art": "bab-violin"
+    },
+    {
+     "title": "Part of the Baroque",
+     "text": "In Rome he took up Caravaggio's dramatic light. Back in Utrecht he, Hendrick ter Brugghen and Gerard van Honthorst brought it north: they are known as the Utrecht Caravaggisti.",
+     "art": "bab-capture"
+    },
+    {
+     "title": "Look for",
+     "text": "Strong light against deep shadow, and big figures pushed right up close to us, sometimes at startling angles.",
+     "art": "bab-prometheus"
+    }
+   ],
+   "questions": [
+    {
+     "id": "bab-1",
+     "level": 1,
+     "q": "Dirck van Baburen grew up and worked in which Dutch city?",
+     "options": [
+      "Utrecht",
+      "Antwerp",
+      "London",
+      "Seville"
+     ],
+     "explain": "His family moved there when he was young, and he died there in 1624."
+    },
+    {
+     "id": "bab-2",
+     "level": 1,
+     "q": "Whose dramatic light did Baburen take up while working in Rome?",
+     "options": [
+      "Caravaggio",
+      "Botticelli",
+      "Canaletto",
+      "Modigliani"
+     ],
+     "explain": "He befriended Bartolomeo Manfredi, a close follower of Caravaggio."
+    },
+    {
+     "id": "bab-3",
+     "level": 1,
+     "q": "Baburen spent several years working in which city?",
+     "options": [
+      "Rome",
+      "Paris",
+      "London",
+      "Vienna"
+     ],
+     "explain": "He went there between 1612 and 1615 and came home to Utrecht in 1620."
+    },
+    {
+     "id": "bab-4",
+     "level": 1,
+     "q": "Baburen was among the first to paint which everyday subjects?",
+     "options": [
+      "Musicians and card players",
+      "Ice skaters",
+      "Ballet dancers",
+      "Factory workers"
+     ],
+     "explain": "He painted several musicians, many of them probably including himself.",
+     "reveal": "bab-flute"
+    },
+    {
+     "id": "bab-5",
+     "level": 1,
+     "q": "In which century did Baburen paint?",
+     "options": [
+      "The 1600s",
+      "The 1400s",
+      "The 1800s",
+      "The 1900s"
+     ],
+     "explain": "His career ran from about 1615 to 1624."
+    },
+    {
+     "id": "bab-6",
+     "level": 2,
+     "q": "One of Baburen's paintings hangs in the background of two works by which Dutch master?",
+     "options": [
+      "Johannes Vermeer",
+      "Claude Monet",
+      "Salvador Dalí",
+      "Andy Warhol"
+     ],
+     "explain": "His Procuress (or a copy) belonged to Vermeer's mother-in-law. It appears in The Concert and Woman Seated at a Virginal.",
+     "reveal": "none"
+    },
+    {
+     "id": "bab-7",
+     "level": 4,
+     "q": "In about 1629, which Dutch poet and statesman named Baburen as one of the important Dutch painters of his day?",
+     "options": [
+      "Constantijn Huygens",
+      "William Shakespeare",
+      "Napoleon Bonaparte",
+      "Winston Churchill"
+     ],
+     "explain": "Huygens was a leading figure of the Dutch Golden Age."
+    },
+    {
+     "id": "bab-8",
+     "level": 3,
+     "q": "Which two of these, with Baburen, led the Utrecht Caravaggisti?",
+     "options": [
+      "Hendrick ter Brugghen",
+      "Gerard van Honthorst",
+      "Rembrandt",
+      "Johannes Vermeer",
+      "Frans Hals"
+     ],
+     "correct": 2,
+     "explain": "Together they brought Caravaggio's style to Utrecht. Rembrandt, Vermeer and Hals worked in other Dutch cities."
+    },
+    {
+     "id": "bab-9",
+     "level": 3,
+     "q": "In Baburen's 1623 painting, why is Prometheus being chained up?",
+     "options": [
+      "He stole fire from the gods",
+      "He opened a forbidden box",
+      "He killed Medusa",
+      "He flew too close to the sun"
+     ],
+     "explain": "He gave fire to mortals. The box was Pandora's, and Icarus flew too close to the sun.",
+     "reveal": "bab-prometheus"
+    },
+    {
+     "id": "bab-10",
+     "level": 3,
+     "q": "Which Dutch museum owns Baburen's Prometheus Being Chained by Vulcan?",
+     "options": [
+      "Rijksmuseum, Amsterdam",
+      "Van Gogh Museum, Amsterdam",
+      "Mauritshuis, The Hague",
+      "Kröller-Müller Museum, Otterlo"
+     ],
+     "explain": "Baburen borrowed the fallen pose from Caravaggio's Conversion of Saint Paul in Rome.",
+     "reveal": "bab-prometheus"
+    },
+    {
+     "id": "bab-11",
+     "level": 4,
+     "q": "Who was Baburen's teacher in Utrecht?",
+     "options": [
+      "Paulus Moreelse",
+      "Rembrandt",
+      "Peter Paul Rubens",
+      "Albrecht Dürer"
+     ],
+     "explain": "Records of the Utrecht painters' guild list him as Moreelse's pupil in 1611."
+    },
+    {
+     "id": "bab-12",
+     "level": 5,
+     "q": "In Rome, Baburen joined a club of Dutch and Flemish artists. What did they call themselves?",
+     "options": [
+      "The Bentvueghels ('Birds of a Feather')",
+      "The Pre-Raphaelites",
+      "The Nabis",
+      "The Brücke"
+     ],
+     "explain": "He was one of its earliest members."
+    },
+    {
+     "id": "bab-13",
+     "level": 5,
+     "q": "What was Baburen's nickname in that club?",
+     "options": [
+      "Beer Fly",
+      "Golden Brush",
+      "Night Owl",
+      "Little Caravaggio"
+     ],
+     "explain": "Biervlieg in Dutch: someone who drinks a lot."
+    }
+   ],
+   "from": 1615,
+   "to": 1624,
+   "fade": false,
+   "look": "musicians, drinkers and Bible scenes lit by strong light against deep shadow",
+   "preview": true
   }
  }
 }
