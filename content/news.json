@@ -1,12 +1,12 @@
 {
  "week": "w/c 14 Dec 2026",
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "featuredTopics": [
-  "popart",
-  "lubaina-himid",
-  "superflat",
   "abstraction",
-  "rococo"
+  "popart",
+  "marina-abramovic",
+  "installation-art",
+  "superflat"
  ],
  "items": [
   {
@@ -55,6 +55,29 @@
    }
   },
   {
+   "id": "2026-12-manga-museum-shows",
+   "date": "2026-12-17",
+   "topic": "superflat",
+   "level": 2,
+   "headline": "Manga and anime win over the big museums",
+   "summary": "Manga shows in Tokyo, Hong Kong and New York are drawing crowds, and the Brooklyn Museum’s show passed 22,000 visitors in about a month.",
+   "question": "Shojo manga, celebrated in a Tokyo show, was made mainly for whom?",
+   "options": [
+    "Girls",
+    "Businessmen",
+    "Soldiers",
+    "Monks"
+   ],
+   "answer": 0,
+   "explain": "Shojo means young girl in Japanese: these comics were made mainly for girls and young women.",
+   "source": "https://www.nact.jp/english/exhibition_special/2026/shojomanga/",
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/The_National_Art_Center_%2C_Tokyo_-_panoramio_%281%29.jpg/960px-The_National_Art_Center_%2C_Tokyo_-_panoramio_%281%29.jpg",
+    "photo": true,
+    "title": "The National Art Center, Tokyo"
+   }
+  },
+  {
    "id": "2026-12-banksy-newport-balloon",
    "date": "2026-12-16",
    "topic": "popart",
@@ -98,50 +121,50 @@
    }
   },
   {
-   "id": "2026-12-manga-museum-shows",
-   "date": "2026-12-17",
-   "topic": "superflat",
+   "id": "2026-12-abramovic-turns-80",
+   "date": "2026-12-15",
+   "topic": "marina-abramovic",
    "level": 2,
-   "headline": "Manga and anime win over the big museums",
-   "summary": "Manga shows in Tokyo, Hong Kong and New York are drawing crowds, and the Brooklyn Museum’s show passed 22,000 visitors in about a month.",
-   "question": "Shojo manga, celebrated in a Tokyo show, was made mainly for whom?",
+   "headline": "Marina Abramović celebrates turning 80 in New York",
+   "summary": "Marina Abramović has turned 80, celebrating at the Park Avenue Armory in New York, where her sold-out Balkan Erotic Epic closes on 20 December.",
+   "question": "Which work saw Marina Abramović sit silently facing visitors at MoMA in New York?",
    "options": [
-    "Girls",
-    "Businessmen",
-    "Soldiers",
-    "Monks"
+    "The Artist Is Present",
+    "The Weather Project",
+    "Shoot",
+    "Rhythm 0"
    ],
    "answer": 0,
-   "explain": "Shojo means young girl in Japanese: these comics were made mainly for girls and young women.",
-   "source": "https://www.nact.jp/english/exhibition_special/2026/shojomanga/",
+   "explain": "In The Artist Is Present, in 2010, she sat silently for more than 700 hours in all while visitors took turns sitting opposite her.",
+   "notes": {
+    "The Weather Project": "The Weather Project was Olafur Eliasson’s giant artificial sun in Tate Modern’s Turbine Hall in London, in 2003.",
+    "Shoot": "In Shoot, in 1971, the American artist Chris Burden had a friend shoot him in the arm.",
+    "Rhythm 0": "Rhythm 0 was Abramović’s 1974 performance in Naples, where visitors could use 72 objects on her."
+   },
+   "source": "https://news.artnet.com/art-world/marina-abramovic-80th-birthday-birthday-party-2848795",
    "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/The_National_Art_Center_%2C_Tokyo_-_panoramio_%281%29.jpg/960px-The_National_Art_Center_%2C_Tokyo_-_panoramio_%281%29.jpg",
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Seventh_Regiment_Armory_-_Park_Avenue_Armory_-_Front_%2848377217362%29.jpg/960px-Seventh_Regiment_Armory_-_Park_Avenue_Armory_-_Front_%2848377217362%29.jpg",
     "photo": true,
-    "title": "The National Art Center, Tokyo"
+    "title": "Park Avenue Armory, New York"
    }
   },
   {
-   "id": "2026-12-himid-stawarska-paris",
-   "date": "2026-12-14",
-   "topic": "lubaina-himid",
+   "id": "2026-12-judy-chicago-sunset-squares",
+   "date": "2026-12-15",
+   "topic": "installation-art",
    "level": 2,
-   "headline": "Lubaina Himid installation attacked in a Paris chapel",
-   "summary": "A Christian activist group damaged Waiting Together, Lubaina Himid and Magda Stawarska’s installation of 100 painted chairs in a Paris hospital chapel; it has been restored.",
-   "question": "In 2017 Lubaina Himid became the first Black woman to win which prize?",
+   "headline": "San Francisco weighs a gift of a 1965 Judy Chicago sculpture",
+   "summary": "San Francisco’s Arts Commission is considering a $1.3 million gift of Judy Chicago’s 1965 sculpture Sunset Squares for Embarcadero Plaza.",
+   "question": "Judy Chicago’s famous work The Dinner Party is a table of what shape?",
    "options": [
-    "Turner Prize",
-    "Archibald Prize",
-    "Pulitzer Prize",
-    "Stirling Prize"
+    "Triangle",
+    "Circle",
+    "Cross",
+    "Star"
    ],
    "answer": 0,
-   "explain": "Himid won Britain’s Turner Prize in 2017, the first Black woman to do so.",
-   "notes": {
-    "Archibald Prize": "The Archibald Prize is Australia’s best-known prize for portrait painting.",
-    "Pulitzer Prize": "The Pulitzer Prizes are American awards for journalism, books and music.",
-    "Stirling Prize": "The Stirling Prize is Britain’s top award for architecture."
-   },
-   "source": "https://hyperallergic.com/christian-extremists-vandalize-lubaina-himid-and-magda-stawarska-installation-in-paris/"
+   "explain": "The Dinner Party is a triangular table with 39 place settings honouring women from history, on show at the Brooklyn Museum in New York.",
+   "source": "https://news.artnet.com/artnet-bulletin/judy-chicago-bulletin-dec-15-2849486"
   },
   {
    "id": "2026-12-matthew-wong-louisiana",
@@ -255,34 +278,6 @@
     "A Japanese woodblock print": "Japanese woodblock prints inspired many earlier artists, such as Van Gogh and Monet."
    },
    "source": "https://www.museothyssen.org/en/collection/artists/dali-salvador/one-second-awakening-dream-provoked-flight-bee-around-pomegranate"
-  },
-  {
-   "id": "2026-12-ngv-triennial-opens",
-   "date": "2026-12-13",
-   "topic": "installation-art",
-   "level": 2,
-   "headline": "Free NGV Triennial opens in Melbourne",
-   "summary": "The fourth NGV Triennial opened on 13 December at the National Gallery of Victoria in Melbourne, with nearly 100 artists from 35 countries.",
-   "question": "Which South African artist shows a 3.3-metre sculpture at the NGV Triennial?",
-   "options": [
-    "Zanele Muholi",
-    "Lubaina Himid",
-    "Kara Walker",
-    "Yayoi Kusama"
-   ],
-   "answer": 0,
-   "explain": "Zanele Muholi, best known for photography, shows Umkhuseli (The Protector), a sculpture more than three metres tall.",
-   "notes": {
-    "Lubaina Himid": "Lubaina Himid is a British painter born in Zanzibar, who won the Turner Prize in 2017.",
-    "Kara Walker": "Kara Walker is an American artist known for her black cut-paper silhouettes.",
-    "Yayoi Kusama": "Yayoi Kusama is a Japanese artist famous for her polka dots."
-   },
-   "source": "https://www.ngv.vic.gov.au/exhibition/triennial-2026/",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/National_Gallery_of_Victoria_2024.jpg/960px-National_Gallery_of_Victoria_2024.jpg",
-    "photo": true,
-    "title": "NGV International, Melbourne"
-   }
   }
  ]
 }
