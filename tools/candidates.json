@@ -1,69 +1,58 @@
 {
- "Octave Tassaert": [
+ "Jules Bastien-Lepage": [
   {
-   "artist": "Octave Tassaert",
-   "title": "Destitute Mother and Child in Winter",
-   "year": 1845,
-   "date": "c. 1850",
+   "artist": "Jules Bastien-Lepage",
+   "title": "Marie Samary of the Odéon Theater",
+   "year": 1876,
+   "date": "c. 1881",
    "medium": "oil on canvas",
    "kind": "Painting",
-   "img": "https://openaccess-cdn.clevelandart.org/2013.257/2013.257_web.jpg",
-   "page": "https://clevelandart.org/art/2013.257",
+   "img": "https://openaccess-cdn.clevelandart.org/2010.25/2010.25_web.jpg",
+   "page": "https://clevelandart.org/art/2010.25",
    "place": "Cleveland Museum of Art",
    "credit": "Cleveland Museum of Art (CC0)",
-   "hw": 1.337
+   "hw": 1.164
   },
   {
-   "artist": "Octave Tassaert",
-   "title": "Heaven and Hell",
-   "year": 1845,
-   "date": "c. 1850",
-   "medium": "oil on fabric",
+   "artist": "Jules Bastien-Lepage",
+   "title": "Albert Wolff in His Study",
+   "year": 1881,
+   "date": "1881",
+   "medium": "oil on panel",
    "kind": "Painting",
-   "img": "https://openaccess-cdn.clevelandart.org/1980.287/1980.287_web.jpg",
-   "page": "https://clevelandart.org/art/1980.287",
+   "img": "https://openaccess-cdn.clevelandart.org/2010.22/2010.22_web.jpg",
+   "page": "https://clevelandart.org/art/2010.22",
    "place": "Cleveland Museum of Art",
    "credit": "Cleveland Museum of Art (CC0)",
-   "hw": 1.443
+   "hw": 1.183
   },
   {
-   "artist": "Octave Tassaert",
-   "title": "The Bourgeois' Kitchen",
-   "year": 1854,
-   "date": "1854",
-   "medium": "oil on fabric",
+   "artist": "Jules Bastien-Lepage",
+   "title": "Retour des champs",
+   "year": 1878,
+   "date": "1878",
+   "medium": "etching",
+   "kind": "Print",
+   "img": "https://openaccess-cdn.clevelandart.org/1921.974/1921.974_web.jpg",
+   "page": "https://clevelandart.org/art/1921.974",
+   "place": "Cleveland Museum of Art",
+   "credit": "Cleveland Museum of Art (CC0)",
+   "hw": 1.409
+  }
+ ],
+ "Dirck van Baburen": [
+  {
+   "artist": "Dirck van Baburen",
+   "title": "Violin Player with a Wine Glass",
+   "year": 1623,
+   "date": "1623",
+   "medium": "Oil on canvas",
    "kind": "Painting",
-   "img": "https://openaccess-cdn.clevelandart.org/1980.286/1980.286_web.jpg",
-   "page": "https://clevelandart.org/art/1980.286",
+   "img": "https://openaccess-cdn.clevelandart.org/2018.25/2018.25_web.jpg",
+   "page": "https://clevelandart.org/art/2018.25",
    "place": "Cleveland Museum of Art",
    "credit": "Cleveland Museum of Art (CC0)",
-   "hw": 1.235
-  },
-  {
-   "artist": "Octave Tassaert",
-   "title": "Portrait of a Young Woman",
-   "year": 1849,
-   "date": "c. 1854–1858",
-   "medium": "black chalk with touches of colored chalk",
-   "kind": "Drawing",
-   "img": "https://openaccess-cdn.clevelandart.org/2009.121/2009.121_web.jpg",
-   "page": "https://clevelandart.org/art/2009.121",
-   "place": "Cleveland Museum of Art",
-   "credit": "Cleveland Museum of Art (CC0)",
-   "hw": 1.349
-  },
-  {
-   "artist": "Octave Tassaert",
-   "title": "Nymphe et Faune",
-   "year": 1800,
-   "date": "1800s",
-   "medium": "red chalk heightened with white chalk on off-white wove paper, pasted down.",
-   "kind": "Drawing",
-   "img": "https://openaccess-cdn.clevelandart.org/2009.302/2009.302_web.jpg",
-   "page": "https://clevelandart.org/art/2009.302",
-   "place": "Cleveland Museum of Art",
-   "credit": "Cleveland Museum of Art (CC0)",
-   "hw": 1.341
+   "hw": 1.19
   }
  ]
 }
