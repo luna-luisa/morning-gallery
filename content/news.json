@@ -1,14 +1,95 @@
 {
- "week": "w/c 14 Dec 2026",
- "updated": "2026-12-20",
+ "week": "w/c 21 Dec 2026",
+ "updated": "2026-12-21",
  "featuredTopics": [
   "abstraction",
   "popart",
   "marina-abramovic",
-  "installation-art",
-  "superflat"
+  "superflat",
+  "cubism"
  ],
  "items": [
+  {
+   "id": "2026-12-van-gogh-funeral-photo",
+   "date": "2026-12-18",
+   "topic": "van-gogh",
+   "level": 2,
+   "headline": "Photo from the day of Van Gogh’s funeral identified",
+   "summary": "A photograph found in a Swiss library shows nine artists sitting on the grass on 30 July 1890, the day Van Gogh was buried.",
+   "question": "In which village near Paris was Van Gogh buried?",
+   "options": [
+    "Auvers-sur-Oise",
+    "Giverny",
+    "Barbizon",
+    "Argenteuil"
+   ],
+   "answer": 0,
+   "explain": "Van Gogh’s final months, in Auvers-sur-Oise, were among his most productive, and he painted Farms near Auvers there.",
+   "notes": {
+    "Giverny": "Giverny is where Claude Monet made his garden and painted his water lilies.",
+    "Barbizon": "Barbizon, by the forest of Fontainebleau, drew landscape painters such as Théodore Rousseau.",
+    "Argenteuil": "Argenteuil, a short train ride from Paris, was Monet’s home in the 1870s."
+   },
+   "reveal": "auvers"
+  },
+  {
+   "id": "2026-12-estorick-director-leaves",
+   "date": "2026-12-18",
+   "topic": "cubism",
+   "level": 2,
+   "headline": "Estorick Collection’s director leaves after almost 30 years",
+   "summary": "Roberta Cremoncini is leaving the Estorick Collection in London, home to modern Italian art and a fine group of Futurist works.",
+   "question": "What did Italy’s Futurist artists celebrate?",
+   "options": [
+    "Speed and machines",
+    "Country life",
+    "Ancient ruins",
+    "Religious faith"
+   ],
+   "answer": 0,
+   "explain": "Futurism began in 1909, and its artists wanted to capture the speed, technology and energy of modern life.",
+   "notes": {
+    "Ancient ruins": "The Futurists wanted to free Italy from its past, and compared its museums to cemeteries."
+   }
+  },
+  {
+   "id": "2026-12-pereira-museum-fragments",
+   "date": "2026-12-18",
+   "topic": "abstraction",
+   "level": 3,
+   "headline": "Quake-hit Colombian museum sells its rubble as art",
+   "summary": "The Pereira Art Museum in Colombia, shut since an earthquake in August, is selling pieces of its damaged building to help pay for repairs.",
+   "question": "Olga de Amaral, a Colombian artist with work at the museum, is famous for what?",
+   "options": [
+    "Woven textiles with gold",
+    "Marble busts",
+    "Neon signs",
+    "Street photography"
+   ],
+   "answer": 0,
+   "explain": "Born in Bogotá in 1932, Olga de Amaral weaves large abstract textiles, often covered in gold leaf."
+  },
+  {
+   "id": "2026-12-damer-shock-dog",
+   "date": "2026-12-16",
+   "topic": "british18c",
+   "level": 3,
+   "headline": "Anne Seymour Damer’s Shock Dog stays in Britain",
+   "summary": "Strawberry Hill House in London has bought Shock Dog, a life-sized terracotta dog made in 1795 by the sculptor Anne Seymour Damer, and will show it from late January.",
+   "question": "Which writer, Anne Seymour Damer’s godfather, created Strawberry Hill House?",
+   "options": [
+    "Horace Walpole",
+    "Jane Austen",
+    "Charles Dickens",
+    "Samuel Johnson"
+   ],
+   "answer": 0,
+   "explain": "Horace Walpole turned Strawberry Hill into a fairy-tale Gothic villa, and after he died in 1797 it was Damer’s home and studio for over a decade.",
+   "notes": {
+    "Charles Dickens": "Charles Dickens was born in 1812, long after Strawberry Hill was built."
+   },
+   "source": "https://www.strawberryhillhouse.org.uk/shock-dog/"
+  },
   {
    "id": "2026-12-beatriz-zamora-lost-works",
    "date": "2026-12-17",
@@ -126,7 +207,7 @@
    "topic": "marina-abramovic",
    "level": 2,
    "headline": "Marina Abramović celebrates turning 80 in New York",
-   "summary": "Marina Abramović has turned 80, celebrating at the Park Avenue Armory in New York, where her sold-out Balkan Erotic Epic closes on 20 December.",
+   "summary": "Marina Abramović has turned 80, celebrating at the Park Avenue Armory in New York, where her sold-out Balkan Erotic Epic closed on 20 December.",
    "question": "Which work saw Marina Abramović sit silently facing visitors at MoMA in New York?",
    "options": [
     "The Artist Is Present",
@@ -188,96 +269,6 @@
     "photo": true,
     "title": "Louisiana Museum of Modern Art, Humlebæk"
    }
-  },
-  {
-   "id": "2026-12-accademia-michelangelo-symbolism",
-   "date": "2026-12-15",
-   "topic": "renaissance",
-   "level": 2,
-   "headline": "Florence show traces Michelangelo’s pull on the Symbolists",
-   "summary": "The Galleria dell’Accademia in Florence has opened a show of about 50 works by Rodin, Burne-Jones and others inspired by Michelangelo, until 2 May 2027.",
-   "question": "Which Michelangelo statue is the Galleria dell’Accademia in Florence famous for?",
-   "options": [
-    "David",
-    "Pietà",
-    "Moses",
-    "Bacchus"
-   ],
-   "answer": 0,
-   "explain": "Michelangelo finished his marble David in 1504, and it has stood in the Accademia since 1873.",
-   "notes": {
-    "Pietà": "Michelangelo’s Pietà is in St Peter’s Basilica in Rome.",
-    "Moses": "Michelangelo’s Moses sits on the tomb of Pope Julius II in Rome.",
-    "Bacchus": "Michelangelo’s Bacchus is in Florence too, but at the Bargello museum."
-   },
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/%27David%27_by_Michelangelo_Fir_JBU004.jpg/960px-%27David%27_by_Michelangelo_Fir_JBU004.jpg",
-    "artist": "Michelangelo",
-    "title": "David",
-    "year": 1504,
-    "place": "Galleria dell’Accademia, Florence",
-    "credit": "Wikimedia Commons"
-   }
-  },
-  {
-   "id": "2026-12-wallace-watteau-2027",
-   "date": "2026-12-15",
-   "topic": "rococo",
-   "level": 2,
-   "headline": "Wallace Collection to open 2027 with a big Watteau show",
-   "summary": "The Wallace Collection in London will start 2027 with more than 50 paintings and drawings by Antoine Watteau, including a loan from the Louvre in Paris.",
-   "question": "Antoine Watteau is famous for paintings of what?",
-   "options": [
-    "Elegant parties in parks",
-    "Stormy seas",
-    "Battle scenes",
-    "City views of Venice"
-   ],
-   "answer": 0,
-   "explain": "Watteau made famous the fête galante: dreamy scenes of elegant couples relaxing in parkland, like his Pilgrimage to Cythera, lent by the Louvre.",
-   "notes": {
-    "City views of Venice": "City views of Venice were the speciality of Canaletto."
-   },
-   "reveal": "cythera"
-  },
-  {
-   "id": "2026-12-vera-molnar-ropac",
-   "date": "2026-12-15",
-   "topic": "abstraction",
-   "level": 2,
-   "headline": "Vera Molnar’s computer art comes to a London gallery",
-   "summary": "Thaddaeus Ropac in London will show historic works by the Hungarian-born artist Vera Molnar, some never shown before, from 8 January to 9 March 2027.",
-   "question": "Vera Molnar was a pioneer of art made with what?",
-   "options": [
-    "Computers",
-    "Neon lights",
-    "Found objects",
-    "Woven textiles"
-   ],
-   "answer": 0,
-   "explain": "Molnar first used a computer at a research lab in 1968, drawing simple geometric shapes with a small dose of chance.",
-   "source": "https://ropac.net/exhibitions/819-vera-molnar-1-disorder/"
-  },
-  {
-   "id": "2026-12-dali-bee-tiger-thyssen",
-   "date": "2026-12-15",
-   "topic": "surrealism",
-   "level": 2,
-   "headline": "Thyssen study reveals how Dalí painted his bee dream",
-   "summary": "Conservators at the Thyssen-Bornemisza Museum in Madrid have traced where Dalí found the images for his famous dream of a bee and a pomegranate.",
-   "question": "What did Dalí copy one of the tigers in his bee dream painting from?",
-   "options": [
-    "A circus poster",
-    "A Rubens hunting scene",
-    "A Japanese woodblock print",
-    "A film still"
-   ],
-   "answer": 0,
-   "explain": "The study found Dalí based one tiger on a Ringling Bros. and Barnum & Bailey circus poster, changing its stripes, fangs and fur.",
-   "notes": {
-    "A Japanese woodblock print": "Japanese woodblock prints inspired many earlier artists, such as Van Gogh and Monet."
-   },
-   "source": "https://www.museothyssen.org/en/collection/artists/dali-salvador/one-second-awakening-dream-provoked-flight-bee-around-pomegranate"
   }
  ]
 }
