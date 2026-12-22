@@ -1,14 +1,81 @@
 {
  "week": "w/c 21 Dec 2026",
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "featuredTopics": [
+  "preraphaelites",
+  "renaissance",
+  "van-gogh",
   "abstraction",
-  "popart",
-  "marina-abramovic",
-  "superflat",
-  "cubism"
+  "popart"
  ],
  "items": [
+  {
+   "id": "2026-12-rossetti-fitzwilliam-copy",
+   "date": "2026-12-21",
+   "topic": "preraphaelites",
+   "level": 2,
+   "headline": "Fitzwilliam’s Rossetti ‘copy’ is the real thing",
+   "summary": "The Fitzwilliam Museum in Cambridge now says an 1863 painting, long thought to be a copy by another artist, was painted by Dante Gabriel Rossetti himself.",
+   "question": "Rossetti’s other version of this Helen of Troy hangs in which museum?",
+   "options": [
+    "Hamburger Kunsthalle",
+    "Tate Britain",
+    "Walker Art Gallery, Liverpool",
+    "Musée d'Orsay, Paris"
+   ],
+   "answer": 0,
+   "explain": "Rossetti’s Helen of Troy of 1863 is in the Hamburger Kunsthalle in Germany, and the Cambridge painting is now seen as his own work too.",
+   "notes": {
+    "Tate Britain": "Tate Britain in London has other Rossetti women, such as Proserpine and Beata Beatrix."
+   },
+   "source": "https://news.artnet.com/artnet-bulletin/rossetti-fitzwilliam-museum-2851708"
+  },
+  {
+   "id": "2026-12-vanni-sienese-panels",
+   "date": "2026-12-20",
+   "topic": "auctions",
+   "level": 3,
+   "headline": "Andrea Vanni panels, nearly sold for €200, go to Christie’s",
+   "summary": "Two small panels offered in Germany as 19th-century works for about €200 each are now credited to the 14th-century painter Andrea Vanni, and Christie’s will sell them in New York in February.",
+   "question": "Andrea Vanni, painter of the rediscovered panels, worked mainly in which city?",
+   "options": [
+    "Siena",
+    "Venice",
+    "Naples",
+    "Milan"
+   ],
+   "answer": 0,
+   "explain": "Andrea Vanni was a 14th-century painter from Siena, and these panels were seized in the Nazi era from the Jewish collector Harry Fuld Jr. and sold in 1943.",
+   "notes": {
+    "Venice": "Venice’s great age of painting came later, with Bellini and Titian in the 1400s and 1500s."
+   },
+   "source": "https://news.artnet.com/artnet-bulletin/rossetti-fitzwilliam-museum-2851708"
+  },
+  {
+   "id": "2026-12-sistine-white-film",
+   "date": "2026-12-20",
+   "topic": "renaissance",
+   "level": 2,
+   "headline": "White film returns to the Sistine Chapel’s frescoes",
+   "summary": "A whitish film has been spotted on 15th-century frescoes in the Sistine Chapel in Vatican City, months after a similar film was cleaned off Michelangelo’s Last Judgement.",
+   "question": "What caused the white film cleaned off the Last Judgement this year?",
+   "options": [
+    "Visitors’ sweat",
+    "Candle smoke",
+    "Sea salt",
+    "Volcanic dust"
+   ],
+   "answer": 0,
+   "explain": "Lactic acid from visitors’ sweat reacted with calcium to form the film, which restorers lifted off with Japanese paper and distilled water.",
+   "notes": {
+    "Candle smoke": "Candle soot and old layers of glue and varnish darkened Michelangelo’s frescoes until a big restoration from 1980 to 1994."
+   },
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/8/82/Sistina-interno.jpg",
+    "photo": true,
+    "title": "The Sistine Chapel, Vatican City"
+   }
+  },
   {
    "id": "2026-12-van-gogh-funeral-photo",
    "date": "2026-12-18",
@@ -199,75 +266,6 @@
     "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Moynihan_Train_Hall_interior%2C_Dec_27_2022.jpg/960px-Moynihan_Train_Hall_interior%2C_Dec_27_2022.jpg",
     "photo": true,
     "title": "Moynihan Train Hall, New York"
-   }
-  },
-  {
-   "id": "2026-12-abramovic-turns-80",
-   "date": "2026-12-15",
-   "topic": "marina-abramovic",
-   "level": 2,
-   "headline": "Marina Abramović celebrates turning 80 in New York",
-   "summary": "Marina Abramović has turned 80, celebrating at the Park Avenue Armory in New York, where her sold-out Balkan Erotic Epic closed on 20 December.",
-   "question": "Which work saw Marina Abramović sit silently facing visitors at MoMA in New York?",
-   "options": [
-    "The Artist Is Present",
-    "The Weather Project",
-    "Shoot",
-    "Rhythm 0"
-   ],
-   "answer": 0,
-   "explain": "In The Artist Is Present, in 2010, she sat silently for more than 700 hours in all while visitors took turns sitting opposite her.",
-   "notes": {
-    "The Weather Project": "The Weather Project was Olafur Eliasson’s giant artificial sun in Tate Modern’s Turbine Hall in London, in 2003.",
-    "Shoot": "In Shoot, in 1971, the American artist Chris Burden had a friend shoot him in the arm.",
-    "Rhythm 0": "Rhythm 0 was Abramović’s 1974 performance in Naples, where visitors could use 72 objects on her."
-   },
-   "source": "https://news.artnet.com/art-world/marina-abramovic-80th-birthday-birthday-party-2848795",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Seventh_Regiment_Armory_-_Park_Avenue_Armory_-_Front_%2848377217362%29.jpg/960px-Seventh_Regiment_Armory_-_Park_Avenue_Armory_-_Front_%2848377217362%29.jpg",
-    "photo": true,
-    "title": "Park Avenue Armory, New York"
-   }
-  },
-  {
-   "id": "2026-12-judy-chicago-sunset-squares",
-   "date": "2026-12-15",
-   "topic": "installation-art",
-   "level": 2,
-   "headline": "San Francisco weighs a gift of a 1965 Judy Chicago sculpture",
-   "summary": "San Francisco’s Arts Commission is considering a $1.3 million gift of Judy Chicago’s 1965 sculpture Sunset Squares for Embarcadero Plaza.",
-   "question": "Judy Chicago’s famous work The Dinner Party is a table of what shape?",
-   "options": [
-    "Triangle",
-    "Circle",
-    "Cross",
-    "Star"
-   ],
-   "answer": 0,
-   "explain": "The Dinner Party is a triangular table with 39 place settings honouring women from history, on show at the Brooklyn Museum in New York.",
-   "source": "https://news.artnet.com/artnet-bulletin/judy-chicago-bulletin-dec-15-2849486"
-  },
-  {
-   "id": "2026-12-matthew-wong-louisiana",
-   "date": "2026-12-15",
-   "topic": "van-gogh",
-   "level": 2,
-   "headline": "Matthew Wong’s interiors head to Denmark’s Louisiana",
-   "summary": "The Louisiana Museum of Modern Art in Humlebæk, Denmark, will show more than 30 works by the Canadian painter Matthew Wong (1984 to 2019) from 15 January.",
-   "question": "Self-taught painter Matthew Wong was born in which city?",
-   "options": [
-    "Toronto",
-    "Sydney",
-    "Lagos",
-    "Mumbai"
-   ],
-   "answer": 0,
-   "explain": "Wong was born in Toronto and grew up between Canada and Hong Kong; in 2024 the Van Gogh Museum in Amsterdam showed him beside Van Gogh, his great inspiration.",
-   "source": "https://louisiana.dk/en/exhibition/matthew-wong/",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Outside_Louisiana_Museum_of_Modern_Art.jpg/960px-Outside_Louisiana_Museum_of_Modern_Art.jpg",
-    "photo": true,
-    "title": "Louisiana Museum of Modern Art, Humlebæk"
    }
   }
  ]
