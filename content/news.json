@@ -1,14 +1,32 @@
 {
  "week": "w/c 21 Dec 2026",
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "featuredTopics": [
   "preraphaelites",
   "renaissance",
-  "van-gogh",
+  "baroque",
   "abstraction",
   "popart"
  ],
  "items": [
+  {
+   "id": "2026-12-rubaiya-qatar-tabassum-boat",
+   "date": "2026-12-21",
+   "topic": "installation-art",
+   "level": 2,
+   "headline": "Marina Tabassum boat sails into Qatar’s new art festival",
+   "summary": "Rubaiya Qatar, a new art event held every four years, has more than 120 artists at venues across Doha until 30 April 2027.",
+   "question": "Marina Tabassum’s boat in Doha shows pots from a shipwreck off which country?",
+   "options": [
+    "Indonesia",
+    "Norway",
+    "Peru",
+    "Ireland"
+   ],
+   "answer": 0,
+   "explain": "The Cirebon shipwreck, found off Java in Indonesia, carried 10th-century ceramics, and the Bangladeshi architect rings her boat with finds from it.",
+   "source": "https://news.artnet.com/art-world/rubaiya-quadrennial-2842536"
+  },
   {
    "id": "2026-12-rossetti-fitzwilliam-copy",
    "date": "2026-12-21",
@@ -77,6 +95,45 @@
    }
   },
   {
+   "id": "2026-12-sweerts-skull-export-bar",
+   "date": "2026-12-18",
+   "topic": "baroque",
+   "level": 2,
+   "headline": "Michael Sweerts self-portrait barred from leaving UK",
+   "summary": "The UK has paused the export of a self-portrait of about 1660 by the Flemish painter Michael Sweerts until 17 March 2027, so a UK buyer can try to match its £5 million price.",
+   "question": "What does Michael Sweerts pose with in his self-portrait now barred from export?",
+   "options": [
+    "A skull",
+    "A violin",
+    "A palette",
+    "A wine glass"
+   ],
+   "answer": 0,
+   "explain": "Sweerts poses with a skull, a classic reminder that life is short, in what is thought to be his earliest known self-portrait.",
+   "notes": {
+    "A palette": "Many artists show themselves with a palette and brushes, but here Sweerts chose a reminder of death instead."
+   },
+   "source": "https://www.gov.uk/government/news/rare-self-portrait-of-baroque-painter-placed-under-export-bar-by-minister"
+  },
+  {
+   "id": "2026-12-singapore-pop-after-pop",
+   "date": "2026-12-18",
+   "topic": "popart",
+   "level": 2,
+   "headline": "Singapore Pop show puts Manit’s Pink Man beside Warhol",
+   "summary": "Pop after Pop at National Gallery Singapore shows over 200 works by more than 100 artists, setting Southeast Asian artists beside Warhol and Lichtenstein, until 4 April 2027.",
+   "question": "Manit Sriwanichpoom, creator of Pink Man in Singapore’s Pop show, is from which country?",
+   "options": [
+    "Thailand",
+    "Japan",
+    "Brazil",
+    "Nigeria"
+   ],
+   "answer": 0,
+   "explain": "Manit Sriwanichpoom is a Thai artist whose Pink Man, in a shocking-pink suit pushing a pink shopping trolley, mocks shopping culture.",
+   "source": "https://www.nationalgallery.sg/sg/en/exhibitions/Pop-after-Pop-Art-around-Us.html"
+  },
+  {
    "id": "2026-12-van-gogh-funeral-photo",
    "date": "2026-12-18",
    "topic": "van-gogh",
@@ -135,27 +192,6 @@
    ],
    "answer": 0,
    "explain": "Born in Bogotá in 1932, Olga de Amaral weaves large abstract textiles, often covered in gold leaf."
-  },
-  {
-   "id": "2026-12-damer-shock-dog",
-   "date": "2026-12-16",
-   "topic": "british18c",
-   "level": 3,
-   "headline": "Anne Seymour Damer’s Shock Dog stays in Britain",
-   "summary": "Strawberry Hill House in London has bought Shock Dog, a life-sized terracotta dog made in 1795 by the sculptor Anne Seymour Damer, and will show it from late January.",
-   "question": "Which writer, Anne Seymour Damer’s godfather, created Strawberry Hill House?",
-   "options": [
-    "Horace Walpole",
-    "Jane Austen",
-    "Charles Dickens",
-    "Samuel Johnson"
-   ],
-   "answer": 0,
-   "explain": "Horace Walpole turned Strawberry Hill into a fairy-tale Gothic villa, and after he died in 1797 it was Damer’s home and studio for over a decade.",
-   "notes": {
-    "Charles Dickens": "Charles Dickens was born in 1812, long after Strawberry Hill was built."
-   },
-   "source": "https://www.strawberryhillhouse.org.uk/shock-dog/"
   },
   {
    "id": "2026-12-beatriz-zamora-lost-works",
@@ -223,49 +259,6 @@
     "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/The_National_Art_Center_%2C_Tokyo_-_panoramio_%281%29.jpg/960px-The_National_Art_Center_%2C_Tokyo_-_panoramio_%281%29.jpg",
     "photo": true,
     "title": "The National Art Center, Tokyo"
-   }
-  },
-  {
-   "id": "2026-12-banksy-newport-balloon",
-   "date": "2026-12-16",
-   "topic": "popart",
-   "level": 2,
-   "headline": "Banksy confirms his balloon mural in Newport, Wales",
-   "summary": "Banksy has confirmed that a mural on a phone and vape shop in Newport, south Wales, which appeared in November, is his work.",
-   "question": "Banksy’s new Newport mural shows a hot air balloon crashing into what?",
-   "options": [
-    "Electricity pylons",
-    "A church spire",
-    "A lighthouse",
-    "A castle tower"
-   ],
-   "answer": 0,
-   "explain": "The mural shows a yellow hot air balloon caught between two electricity pylons, and Banksy confirmed it on Instagram."
-  },
-  {
-   "id": "2026-12-lichtenstein-last-mural",
-   "date": "2026-12-16",
-   "topic": "popart",
-   "level": 2,
-   "headline": "New Yorkers help finish Roy Lichtenstein’s last mural",
-   "summary": "About 500 New Yorkers were invited to add the dots to Roy Lichtenstein’s unfinished design for a Las Vegas hotel mural, now on show in New York.",
-   "question": "What are the printed dots Lichtenstein borrowed from comics called?",
-   "options": [
-    "Ben-Day dots",
-    "Pointillist dots",
-    "Polka dots",
-    "Braille dots"
-   ],
-   "answer": 0,
-   "explain": "Ben-Day dots, named after the printer Benjamin Day, gave cheap printed comics their colour, and Lichtenstein painted them by hand.",
-   "notes": {
-    "Pointillist dots": "Pointillism is painting in small dots of pure colour, made famous by Georges Seurat in the 1880s.",
-    "Braille dots": "Braille is a system of raised dots that blind people read by touch."
-   },
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Moynihan_Train_Hall_interior%2C_Dec_27_2022.jpg/960px-Moynihan_Train_Hall_interior%2C_Dec_27_2022.jpg",
-    "photo": true,
-    "title": "Moynihan Train Hall, New York"
    }
   }
  ]
