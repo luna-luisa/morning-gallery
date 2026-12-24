@@ -1,14 +1,35 @@
 {
  "week": "w/c 21 Dec 2026",
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "featuredTopics": [
+  "auctions",
+  "cubism",
   "preraphaelites",
   "renaissance",
-  "baroque",
-  "abstraction",
-  "popart"
+  "abstraction"
  ],
  "items": [
+  {
+   "id": "2026-12-austen-letter-caroline",
+   "date": "2026-12-21",
+   "topic": "auctions",
+   "level": 2,
+   "headline": "Jane Austen letter fetches £166,400 at Sotheby’s",
+   "summary": "A letter Jane Austen wrote praising a funny story by a young relative sold at Sotheby’s in London for more than double its low estimate.",
+   "question": "Jane Austen’s letter, sold at Sotheby’s in London, was written to whom?",
+   "options": [
+    "Her niece Caroline",
+    "Her sister Cassandra",
+    "Her brother Henry",
+    "Her publisher John Murray"
+   ],
+   "answer": 0,
+   "explain": "Austen wrote to her niece Caroline in July 1815, praising a comic story the girl had written.",
+   "notes": {
+    "Her sister Cassandra": "Cassandra was Jane’s older sister, and more of Austen’s surviving letters are to her than to anyone else."
+   },
+   "source": "https://news.artnet.com/art-world/jane-austen-auction-letters-sothebys-2851851"
+  },
   {
    "id": "2026-12-rubaiya-qatar-tabassum-boat",
    "date": "2026-12-21",
@@ -95,6 +116,27 @@
    }
   },
   {
+   "id": "2026-12-picasso-chateau-fakes",
+   "date": "2026-12-18",
+   "topic": "cubism",
+   "level": 2,
+   "headline": "Picasso show in a French château was almost all fakes",
+   "summary": "Belgian police seized up to 6,500 suspected fake artworks, and experts say nearly every work in a Picasso show at a French château was forged.",
+   "question": "A Picasso show found to be nearly all fakes was in which French region?",
+   "options": [
+    "Brittany",
+    "Provence",
+    "Normandy",
+    "Burgundy"
+   ],
+   "answer": 0,
+   "explain": "The show ran from May to November 2026 at the Château de Kérouzéré in Brittany, in north-west France.",
+   "notes": {
+    "Provence": "Picasso spent his last years in the south of France, at Mougins near Cannes."
+   },
+   "source": "https://news.artnet.com/artnet-bulletin/rossetti-fitzwilliam-museum-2851708"
+  },
+  {
    "id": "2026-12-sweerts-skull-export-bar",
    "date": "2026-12-18",
    "topic": "baroque",
@@ -157,26 +199,6 @@
    "reveal": "auvers"
   },
   {
-   "id": "2026-12-estorick-director-leaves",
-   "date": "2026-12-18",
-   "topic": "cubism",
-   "level": 2,
-   "headline": "Estorick Collection’s director leaves after almost 30 years",
-   "summary": "Roberta Cremoncini is leaving the Estorick Collection in London, home to modern Italian art and a fine group of Futurist works.",
-   "question": "What did Italy’s Futurist artists celebrate?",
-   "options": [
-    "Speed and machines",
-    "Country life",
-    "Ancient ruins",
-    "Religious faith"
-   ],
-   "answer": 0,
-   "explain": "Futurism began in 1909, and its artists wanted to capture the speed, technology and energy of modern life.",
-   "notes": {
-    "Ancient ruins": "The Futurists wanted to free Italy from its past, and compared its museums to cemeteries."
-   }
-  },
-  {
    "id": "2026-12-pereira-museum-fragments",
    "date": "2026-12-18",
    "topic": "abstraction",
@@ -214,29 +236,6 @@
     "Crushed beetles": "Crushed cochineal insects give a deep red dye, long prized in Mexico."
    },
    "source": "https://news.artnet.com/art-world/beatriz-zamora-management-2846481"
-  },
-  {
-   "id": "2026-12-mmca-korean-artists-paris",
-   "date": "2026-12-17",
-   "topic": "abstraction",
-   "level": 2,
-   "headline": "Seoul show follows Korean artists who found Paris",
-   "summary": "The National Museum of Modern and Contemporary Art’s Deoksugung branch in Seoul has opened a show of 170 works by Korean artists in France from the 1950s to the 1970s, until 9 May 2027.",
-   "question": "When did Lee Chong-woo, an early Korean painter in Paris, go to France?",
-   "options": [
-    "1925",
-    "1965",
-    "1885",
-    "1995"
-   ],
-   "answer": 0,
-   "explain": "Lee Chong-woo went to France in 1925, under Japanese colonial rule, decades before the post-war artists at the heart of the show.",
-   "source": "https://news.artnet.com/artnet-bulletin/donald-kaufman-cafe-des-artistes-bulletin-dec-18-2851010",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Deoksugung_Palace_20240409_045.jpg/960px-Deoksugung_Palace_20240409_045.jpg",
-    "photo": true,
-    "title": "Deoksugung Palace, Seoul"
-   }
   },
   {
    "id": "2026-12-manga-museum-shows",
