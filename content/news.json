@@ -1,6 +1,6 @@
 {
  "week": "w/c 21 Dec 2026",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "featuredTopics": [
   "auctions",
   "cubism",
@@ -9,6 +9,45 @@
   "abstraction"
  ],
  "items": [
+  {
+   "id": "2026-12-raza-zamine-astaguru",
+   "date": "2026-12-22",
+   "topic": "auctions",
+   "level": 2,
+   "headline": "S.H. Raza’s Zamine leads Indian art sale with 8 records",
+   "summary": "A sale of modern Indian art by AstaGuru, an auction house in Mumbai, made about ₹171.5 crore and set eight artist records, with S.H. Raza’s Zamine the top lot.",
+   "question": "S.H. Raza, whose Zamine topped the sale, spent about 60 years in which country?",
+   "options": [
+    "France",
+    "Japan",
+    "Brazil",
+    "Egypt"
+   ],
+   "answer": 0,
+   "explain": "Raza moved from India to France in 1950 and lived there for about 60 years, painting works built around the bindu, a dot or circle.",
+   "source": "https://www.astaguru.com/auctions/results"
+  },
+  {
+   "id": "2026-12-mieza-aristotle-mosaic",
+   "date": "2026-12-21",
+   "topic": "renaissance",
+   "level": 2,
+   "headline": "Huge mosaic found where Aristotle taught Alexander",
+   "summary": "Archaeologists at Mieza in northern Greece have uncovered a pebble mosaic of about 150 square metres, full of flowers, at the school where Aristotle taught the young Alexander the Great.",
+   "question": "Raphael’s School of Athens puts Aristotle at its centre beside whom?",
+   "options": [
+    "Plato",
+    "Homer",
+    "Virgil",
+    "Dante"
+   ],
+   "answer": 0,
+   "explain": "Raphael painted Aristotle walking beside his teacher Plato at the heart of The School of Athens, a fresco in the Vatican.",
+   "notes": {
+    "Homer": "Raphael painted the poet Homer in another fresco, the Parnassus, in the same Vatican room."
+   },
+   "reveal": "school-athens"
+  },
   {
    "id": "2026-12-austen-letter-caroline",
    "date": "2026-12-21",
@@ -214,51 +253,6 @@
    ],
    "answer": 0,
    "explain": "Born in Bogotá in 1932, Olga de Amaral weaves large abstract textiles, often covered in gold leaf."
-  },
-  {
-   "id": "2026-12-beatriz-zamora-lost-works",
-   "date": "2026-12-17",
-   "topic": "abstraction",
-   "level": 2,
-   "headline": "Beatriz Zamora’s lost black paintings resurface",
-   "summary": "Ten black paintings from the late 1970s by the Mexican artist Beatriz Zamora, long thought lost, are on public show for the first time, in New York.",
-   "question": "Beatriz Zamora made her own black pigments from what?",
-   "options": [
-    "Sand, dust and charcoal",
-    "Squid ink",
-    "Crushed beetles",
-    "Burnt bread"
-   ],
-   "answer": 0,
-   "explain": "Zamora gave up brushes in 1973 and made her own pigments from sand, dust, charcoal and obsidian, working only in black from 1977.",
-   "notes": {
-    "Squid ink": "Squid and cuttlefish ink gives sepia, a brown ink once used by artists for drawing.",
-    "Crushed beetles": "Crushed cochineal insects give a deep red dye, long prized in Mexico."
-   },
-   "source": "https://news.artnet.com/art-world/beatriz-zamora-management-2846481"
-  },
-  {
-   "id": "2026-12-manga-museum-shows",
-   "date": "2026-12-17",
-   "topic": "superflat",
-   "level": 2,
-   "headline": "Manga and anime win over the big museums",
-   "summary": "Manga shows in Tokyo, Hong Kong and New York are drawing crowds, and the Brooklyn Museum’s show passed 22,000 visitors in about a month.",
-   "question": "Shojo manga, celebrated in a Tokyo show, was made mainly for whom?",
-   "options": [
-    "Girls",
-    "Businessmen",
-    "Soldiers",
-    "Monks"
-   ],
-   "answer": 0,
-   "explain": "Shojo means young girl in Japanese: these comics were made mainly for girls and young women.",
-   "source": "https://www.nact.jp/english/exhibition_special/2026/shojomanga/",
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/The_National_Art_Center_%2C_Tokyo_-_panoramio_%281%29.jpg/960px-The_National_Art_Center_%2C_Tokyo_-_panoramio_%281%29.jpg",
-    "photo": true,
-    "title": "The National Art Center, Tokyo"
-   }
   }
  ]
 }

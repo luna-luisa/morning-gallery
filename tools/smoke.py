@@ -91,6 +91,7 @@ def main():
                 for sel in ("#go", "#nxt", "#check", "#next"):  # intro, "Not sure" (works for every kind of question), next
                     if pg.locator(sel + ":visible").count(): pg.click(sel); wait(700); break
                 else:
+                    if "Hanging" in text(): wait(1500); continue  # a picture is still loading
                     break  # nothing left to press: the results screen
             return text()
         def coffee():

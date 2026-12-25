@@ -2,7 +2,7 @@
 "use strict";
 /* points bill, quick fire of 10, levelling in the summary, timeline zoom and smoother sheet are live for everyone (25 Nov) */
 const NEWX = true;
-const BUILD_AT = "10 Dec, 07:41"; // shown as a small footnote on the Me page
+const BUILD_AT = "25 Dec, 05:56"; // shown as a small footnote on the Me page
 const CFG = window.MG_CONFIG || {};
 const LEVELS = ["Visitor", "Regular", "Enthusiast", "Connoisseur", "Curator"];
 const GROUPS = [["start", "Start here"], ["now", "Art now"], ["next", "Next steps"], ["specialist", "Specialist"]];
@@ -802,7 +802,7 @@ async function next(delta){
   const tok = ++loadingToken, raw = S.q[S.i];
   const slow = setTimeout(() => { if (tok === loadingToken) view.innerHTML = `<p class="muted hang">Hanging the next picture…</p>`; }, 300);
   let q = await prepare(raw);
-  for (let tries = 0; !q && raw.section !== "news" && tries < 4; tries++){
+  for (let tries = 0; !q && S && raw.section !== "news" && tries < 4; tries++){
     const alt = topicSet(raw.topic || topicOfDay().topic, 6, new Set(S.q.map(x => x.key)))[tries];
     if (!alt) break; q = await prepare(Object.assign({}, alt, {section: raw.section}));
   }
