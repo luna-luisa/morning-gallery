@@ -1,14 +1,70 @@
 {
  "week": "w/c 21 Dec 2026",
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "featuredTopics": [
   "auctions",
-  "cubism",
-  "preraphaelites",
   "renaissance",
-  "abstraction"
+  "baroque",
+  "romanticism",
+  "preraphaelites"
  ],
  "items": [
+  {
+   "id": "2026-12-rubens-decius-mus-vienna",
+   "date": "2026-12-24",
+   "topic": "baroque",
+   "level": 2,
+   "headline": "Rubens’s restored Decius Mus paintings reunited in Vienna",
+   "summary": "All eight of Rubens’s newly restored Decius Mus paintings go on show together at the Liechtenstein Garden Palace in Vienna from 29 January 2027.",
+   "question": "Rubens painted his Decius Mus series as designs for what?",
+   "options": [
+    "Tapestries",
+    "Stained glass windows",
+    "Ceiling frescoes",
+    "Book illustrations"
+   ],
+   "answer": 0,
+   "explain": "The eight paintings of 1616 to 1617 were designs for large wall tapestries telling the story of the Roman general Decius Mus.",
+   "notes": {
+    "Ceiling frescoes": "Rubens did paint a famous ceiling, at the Banqueting House in London, but in oil on canvas rather than as a fresco."
+   },
+   "source": "https://www.palaisliechtenstein.com/en/news/news-details/238/special-exhibition-2027destined-for-grandeurdecius-mus-and-the-battle-at-mount-vesuvius.html"
+  },
+  {
+   "id": "2026-12-turner-temple-jupiter",
+   "date": "2026-12-24",
+   "topic": "romanticism",
+   "level": 3,
+   "headline": "Turner’s Greek temple painting leads Sotheby’s at up to $20m",
+   "summary": "Turner’s The Temple of Jupiter Panellenius, Restored has the highest estimate, $15 to $20 million, in Sotheby’s Old Masters sale in New York on 4 February.",
+   "question": "The Greek temple in Turner’s painting stands on which island?",
+   "options": [
+    "Aegina",
+    "Crete",
+    "Rhodes",
+    "Corfu"
+   ],
+   "answer": 0,
+   "explain": "The temple stands on Aegina, an island near Athens, and Turner imagined it rebuilt in its prime; today it is known as the Temple of Aphaia."
+  },
+  {
+   "id": "2026-12-oertel-rock-of-ages",
+   "date": "2026-12-23",
+   "topic": "art-fairs",
+   "level": 2,
+   "headline": "Johannes Oertel’s 1867 Rock of Ages resurfaces",
+   "summary": "An 1867 Rock of Ages by Johannes Oertel, which the dealer says is the earliest large version of a 19th-century hit image, will be offered for $350,000 at the Winter Show in New York in January.",
+   "question": "Johannes Oertel’s Rock of Ages shows a woman clinging to what?",
+   "options": [
+    "A stone cross",
+    "A ship’s mast",
+    "An anchor",
+    "A lighthouse"
+   ],
+   "answer": 0,
+   "explain": "Oertel painted a woman holding on to a stone cross in a stormy sea, an image that spread widely in prints, and this version may be on public view for the first time in about 160 years.",
+   "source": "https://news.artnet.com/art-world/rock-of-ages-painting-winter-show-2852462"
+  },
   {
    "id": "2026-12-raza-zamine-astaguru",
    "date": "2026-12-22",
@@ -126,8 +182,7 @@
    "explain": "Andrea Vanni was a 14th-century painter from Siena, and these panels were seized in the Nazi era from the Jewish collector Harry Fuld Jr. and sold in 1943.",
    "notes": {
     "Venice": "Venice’s great age of painting came later, with Bellini and Titian in the 1400s and 1500s."
-   },
-   "source": "https://news.artnet.com/artnet-bulletin/rossetti-fitzwilliam-museum-2851708"
+   }
   },
   {
    "id": "2026-12-sistine-white-film",
@@ -153,106 +208,6 @@
     "photo": true,
     "title": "The Sistine Chapel, Vatican City"
    }
-  },
-  {
-   "id": "2026-12-picasso-chateau-fakes",
-   "date": "2026-12-18",
-   "topic": "cubism",
-   "level": 2,
-   "headline": "Picasso show in a French château was almost all fakes",
-   "summary": "Belgian police seized up to 6,500 suspected fake artworks, and experts say nearly every work in a Picasso show at a French château was forged.",
-   "question": "A Picasso show found to be nearly all fakes was in which French region?",
-   "options": [
-    "Brittany",
-    "Provence",
-    "Normandy",
-    "Burgundy"
-   ],
-   "answer": 0,
-   "explain": "The show ran from May to November 2026 at the Château de Kérouzéré in Brittany, in north-west France.",
-   "notes": {
-    "Provence": "Picasso spent his last years in the south of France, at Mougins near Cannes."
-   },
-   "source": "https://news.artnet.com/artnet-bulletin/rossetti-fitzwilliam-museum-2851708"
-  },
-  {
-   "id": "2026-12-sweerts-skull-export-bar",
-   "date": "2026-12-18",
-   "topic": "baroque",
-   "level": 2,
-   "headline": "Michael Sweerts self-portrait barred from leaving UK",
-   "summary": "The UK has paused the export of a self-portrait of about 1660 by the Flemish painter Michael Sweerts until 17 March 2027, so a UK buyer can try to match its £5 million price.",
-   "question": "What does Michael Sweerts pose with in his self-portrait now barred from export?",
-   "options": [
-    "A skull",
-    "A violin",
-    "A palette",
-    "A wine glass"
-   ],
-   "answer": 0,
-   "explain": "Sweerts poses with a skull, a classic reminder that life is short, in what is thought to be his earliest known self-portrait.",
-   "notes": {
-    "A palette": "Many artists show themselves with a palette and brushes, but here Sweerts chose a reminder of death instead."
-   },
-   "source": "https://www.gov.uk/government/news/rare-self-portrait-of-baroque-painter-placed-under-export-bar-by-minister"
-  },
-  {
-   "id": "2026-12-singapore-pop-after-pop",
-   "date": "2026-12-18",
-   "topic": "popart",
-   "level": 2,
-   "headline": "Singapore Pop show puts Manit’s Pink Man beside Warhol",
-   "summary": "Pop after Pop at National Gallery Singapore shows over 200 works by more than 100 artists, setting Southeast Asian artists beside Warhol and Lichtenstein, until 4 April 2027.",
-   "question": "Manit Sriwanichpoom, creator of Pink Man in Singapore’s Pop show, is from which country?",
-   "options": [
-    "Thailand",
-    "Japan",
-    "Brazil",
-    "Nigeria"
-   ],
-   "answer": 0,
-   "explain": "Manit Sriwanichpoom is a Thai artist whose Pink Man, in a shocking-pink suit pushing a pink shopping trolley, mocks shopping culture.",
-   "source": "https://www.nationalgallery.sg/sg/en/exhibitions/Pop-after-Pop-Art-around-Us.html"
-  },
-  {
-   "id": "2026-12-van-gogh-funeral-photo",
-   "date": "2026-12-18",
-   "topic": "van-gogh",
-   "level": 2,
-   "headline": "Photo from the day of Van Gogh’s funeral identified",
-   "summary": "A photograph found in a Swiss library shows nine artists sitting on the grass on 30 July 1890, the day Van Gogh was buried.",
-   "question": "In which village near Paris was Van Gogh buried?",
-   "options": [
-    "Auvers-sur-Oise",
-    "Giverny",
-    "Barbizon",
-    "Argenteuil"
-   ],
-   "answer": 0,
-   "explain": "Van Gogh’s final months, in Auvers-sur-Oise, were among his most productive, and he painted Farms near Auvers there.",
-   "notes": {
-    "Giverny": "Giverny is where Claude Monet made his garden and painted his water lilies.",
-    "Barbizon": "Barbizon, by the forest of Fontainebleau, drew landscape painters such as Théodore Rousseau.",
-    "Argenteuil": "Argenteuil, a short train ride from Paris, was Monet’s home in the 1870s."
-   },
-   "reveal": "auvers"
-  },
-  {
-   "id": "2026-12-pereira-museum-fragments",
-   "date": "2026-12-18",
-   "topic": "abstraction",
-   "level": 3,
-   "headline": "Quake-hit Colombian museum sells its rubble as art",
-   "summary": "The Pereira Art Museum in Colombia, shut since an earthquake in August, is selling pieces of its damaged building to help pay for repairs.",
-   "question": "Olga de Amaral, a Colombian artist with work at the museum, is famous for what?",
-   "options": [
-    "Woven textiles with gold",
-    "Marble busts",
-    "Neon signs",
-    "Street photography"
-   ],
-   "answer": 0,
-   "explain": "Born in Bogotá in 1932, Olga de Amaral weaves large abstract textiles, often covered in gold leaf."
   }
  ]
 }
