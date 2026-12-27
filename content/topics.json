@@ -2081,7 +2081,8 @@
     "fauvism",
     "vienna-1900",
     "abstraction",
-    "kandinsky"
+    "kandinsky",
+    "georg-baselitz"
    ],
    "intro": [
     {
@@ -3270,7 +3271,8 @@
    "related": [
     "popart",
     "modern-british",
-    "auctions"
+    "auctions",
+    "gillian-wearing"
    ],
    "intro": [
     {
@@ -5619,7 +5621,8 @@
    "related": [
     "popart",
     "abstraction",
-    "auctions"
+    "auctions",
+    "georg-baselitz"
    ],
    "intro": [
     {
@@ -9891,6 +9894,421 @@
    "to": 1624,
    "fade": false,
    "look": "musicians, drinkers and Bible scenes lit by strong light against deep shadow"
+  },
+  "georg-baselitz": {
+   "name": "Georg Baselitz",
+   "kind": "artist",
+   "group": "now",
+   "movement": "expressionism",
+   "era": "Neo-Expressionism",
+   "year": 1969,
+   "span": "1938–2026",
+   "timeline": false,
+   "related": [
+    "expressionism",
+    "gerhard-richter",
+    "capitalist-realism"
+   ],
+   "from": 1962,
+   "to": 2026,
+   "fade": false,
+   "look": "big, roughly painted figures, often turned upside down",
+   "intro": [
+    {
+     "title": "Who was he?",
+     "text": "A German painter and sculptor (1938–2026), born Hans-Georg Kern in a village in Saxony. He grew up in East Germany, moved to West Berlin to study, and named himself after his home village, Deutschbaselitz.",
+     "art": "baselitz-large-head"
+    },
+    {
+     "title": "Part of Neo-Expressionism",
+     "text": "He brought back the raw, emotional figure painting of the German Expressionists, which the Nazis had attacked. His wounded, ragged Heroes of 1965 to 1966 are seen as a starting point of Neo-Expressionism.",
+     "art": "baselitz-rebel"
+    },
+    {
+     "title": "Look for",
+     "text": "Figures turned upside down, which he did from 1969 so you look at the paint itself, not the story. Thick, rough brushwork and bold colour.",
+     "art": "baselitz-adieu"
+    }
+   ],
+   "questions": [
+    {
+     "id": "baselitz-1",
+     "level": 1,
+     "q": "What is Georg Baselitz best known for doing in his paintings?",
+     "options": [
+      "Painting his subjects upside down",
+      "Cutting holes in the canvas",
+      "Gluing on newspaper",
+      "Painting only tiny miniatures"
+     ],
+     "explain": "He began in 1969, to make people look at the painting rather than what it shows.",
+     "reveal": "baselitz-adieu"
+    },
+    {
+     "id": "baselitz-2",
+     "level": 1,
+     "q": "Which country was Georg Baselitz from?",
+     "options": [
+      "Germany",
+      "Spain",
+      "Sweden",
+      "the Netherlands"
+     ],
+     "explain": "He was born in 1938 in Saxony, in what became East Germany, and later moved to the West."
+    },
+    {
+     "id": "baselitz-3",
+     "level": 1,
+     "q": "Where did Georg Baselitz get his name?",
+     "options": [
+      "From the village where he was born",
+      "From a character in a novel",
+      "From his art teacher",
+      "From a river in Berlin"
+     ],
+     "explain": "He was born Hans-Georg Kern in Deutschbaselitz and took the name Baselitz in 1961."
+    },
+    {
+     "id": "baselitz-4",
+     "level": 1,
+     "q": "What kind of art is Georg Baselitz mostly known for?",
+     "options": [
+      "Rough, expressive paintings of figures",
+      "Neat geometric abstraction",
+      "Comic-strip Pop Art",
+      "Delicate watercolour landscapes"
+     ],
+     "explain": "His big figures are painted with heavy, raw brushwork.",
+     "reveal": "baselitz-rebel"
+    },
+    {
+     "id": "baselitz-5",
+     "level": 1,
+     "q": "In about which year did Baselitz start painting subjects upside down?",
+     "options": [
+      "1969",
+      "1869",
+      "1919",
+      "2009"
+     ],
+     "explain": "His first upside-down picture was The Wood on Its Head, from 1969."
+    },
+    {
+     "id": "baselitz-6",
+     "level": 2,
+     "q": "Why did police seize two paintings from Baselitz's first solo show, in West Berlin in 1963?",
+     "options": [
+      "They were judged indecent",
+      "They were stolen",
+      "They were forgeries",
+      "They were unfinished"
+     ],
+     "explain": "The case dragged on until 1965, and the scandal made his name.",
+     "reveal": "none"
+    },
+    {
+     "id": "baselitz-7",
+     "level": 2,
+     "q": "Baselitz's wounded, ragged figures of 1965 to 1966, such as Rebel, are known as which series?",
+     "options": [
+      "The Heroes",
+      "The Bathers",
+      "The Water Lilies",
+      "The Haystacks"
+     ],
+     "explain": "Rebel, painted in 1965, is now at Tate in London.",
+     "reveal": "baselitz-rebel"
+    },
+    {
+     "id": "baselitz-8",
+     "level": 2,
+     "q": "Which movement is Georg Baselitz linked with?",
+     "options": [
+      "Neo-Expressionism",
+      "Impressionism",
+      "Cubism",
+      "Rococo"
+     ],
+     "explain": "Neo-Expressionism brought back raw, emotional painting of figures."
+    },
+    {
+     "id": "baselitz-9",
+     "level": 3,
+     "q": "Baselitz was thrown out of art school in which city, before moving to the West?",
+     "options": [
+      "East Berlin",
+      "Paris",
+      "Vienna",
+      "Rome"
+     ],
+     "explain": "He then went on studying in West Berlin."
+    },
+    {
+     "id": "baselitz-10",
+     "level": 3,
+     "q": "Which artist represented West Germany with Baselitz at the 1980 Venice Biennale?",
+     "options": [
+      "Anselm Kiefer",
+      "Andy Warhol",
+      "Damien Hirst",
+      "David Hockney"
+     ],
+     "explain": "Both were young German painters dealing with their country's past."
+    },
+    {
+     "id": "baselitz-11",
+     "level": 4,
+     "q": "What did Baselitz's first upside-down painting, from 1969, show?",
+     "options": [
+      "A wood",
+      "His wife",
+      "An eagle",
+      "Himself"
+     ],
+     "explain": "It is called The Wood on Its Head, and was based on a painting by an older German artist.",
+     "reveal": "none"
+    },
+    {
+     "id": "baselitz-12",
+     "level": 4,
+     "q": "Baselitz's carved wooden figure at the 1980 Venice Biennale caused a row. What did its raised arm look like?",
+     "options": [
+      "A Nazi salute",
+      "A boxer's punch",
+      "A wave goodbye",
+      "A swimmer's stroke"
+     ],
+     "explain": "The work was called Model for a Sculpture.",
+     "reveal": "none"
+    },
+    {
+     "id": "baselitz-13",
+     "level": 5,
+     "q": "In 2015 Georg Baselitz became a citizen of which country, where he had lived since 2013?",
+     "options": [
+      "Austria",
+      "Switzerland",
+      "Italy",
+      "France"
+     ],
+     "explain": "He lived in Salzburg and took Austrian citizenship with his wife. He died in April 2026, aged 88."
+    },
+    {
+     "id": "baselitz-14",
+     "level": 5,
+     "q": "Which major Japanese arts prize did Baselitz win in 2004?",
+     "options": [
+      "The Praemium Imperiale",
+      "The Pritzker Prize",
+      "The Turner Prize",
+      "The Booker Prize"
+     ],
+     "explain": "It is awarded by the Japan Art Association."
+    }
+   ]
+  },
+  "gillian-wearing": {
+   "name": "Gillian Wearing",
+   "kind": "artist",
+   "group": "now",
+   "movement": "yba",
+   "era": "Young British Artists",
+   "year": 1997,
+   "span": "born 1963",
+   "timeline": false,
+   "related": [
+    "yba",
+    "cindy-sherman",
+    "steve-mcqueen"
+   ],
+   "from": 1992,
+   "to": 2026,
+   "fade": true,
+   "look": "photos and videos of ordinary people revealing their private thoughts, often behind signs or masks",
+   "intro": [
+    {
+     "title": "Who is she?",
+     "text": "A British artist, born in Birmingham in 1963. She studied at Goldsmiths in London and uses photos and video to show what ordinary people really think and feel.",
+     "art": "wearing-country"
+    },
+    {
+     "title": "Part of the YBAs",
+     "text": "She was one of the Young British Artists of the 1990s and won the Turner Prize in 1997. Her early Signs series made her name.",
+     "art": "wearing-connected"
+    },
+    {
+     "title": "Look for",
+     "text": "Strangers holding signs with their own words, or people hidden behind masks, telling the truth about themselves.",
+     "art": "wearing-confess"
+    }
+   ],
+   "questions": [
+    {
+     "id": "wearing-1",
+     "level": 1,
+     "q": "In her early 1990s Signs series, what did Gillian Wearing ask strangers to do?",
+     "options": [
+      "Write what was on their mind and hold it up",
+      "Dance in front of her camera",
+      "Paint her portrait",
+      "Swap clothes with her"
+     ],
+     "explain": "She stopped people on London streets and photographed them holding their own words.",
+     "reveal": "wearing-signed-on"
+    },
+    {
+     "id": "wearing-2",
+     "level": 1,
+     "q": "Which prize did Gillian Wearing win in 1997?",
+     "options": [
+      "The Turner Prize",
+      "The Booker Prize",
+      "The Nobel Prize",
+      "An Oscar"
+     ],
+     "explain": "Her winning show included 60 Minutes Silence, a video of people dressed as police officers.",
+     "reveal": "none"
+    },
+    {
+     "id": "wearing-3",
+     "level": 1,
+     "q": "In which British city was Gillian Wearing born?",
+     "options": [
+      "Birmingham",
+      "Glasgow",
+      "Liverpool",
+      "Cardiff"
+     ],
+     "explain": "She was born there in 1963 and later studied in London."
+    },
+    {
+     "id": "wearing-4",
+     "level": 1,
+     "q": "What does Gillian Wearing mostly work with?",
+     "options": [
+      "Photography and video",
+      "Oil paint on canvas",
+      "Carved marble",
+      "Stained glass"
+     ],
+     "explain": "Her photos and films show real people's private thoughts.",
+     "reveal": "wearing-country"
+    },
+    {
+     "id": "wearing-5",
+     "level": 1,
+     "q": "Wearing's statue of the campaigner Millicent Fawcett stands in which London square?",
+     "options": [
+      "Parliament Square",
+      "Trafalgar Square",
+      "Leicester Square",
+      "Russell Square"
+     ],
+     "explain": "Unveiled in 2018, it was the first statue of a woman in Parliament Square.",
+     "reveal": "none"
+    },
+    {
+     "id": "wearing-6",
+     "level": 2,
+     "q": "Which 1990s art group was Gillian Wearing part of?",
+     "options": [
+      "The Young British Artists",
+      "The Pre-Raphaelites",
+      "The Bloomsbury Group",
+      "The Surrealists"
+     ],
+     "explain": "Others in the group included Damien Hirst, Tracey Emin and Sarah Lucas."
+    },
+    {
+     "id": "wearing-7",
+     "level": 2,
+     "q": "In Confess All On Video (1994), how did the people confessing hide who they were?",
+     "options": [
+      "They wore masks and disguises",
+      "They turned their backs",
+      "They sat in the dark",
+      "They spoke through a puppet"
+     ],
+     "explain": "Hidden behind masks, they spoke openly to camera.",
+     "reveal": "wearing-confess"
+    },
+    {
+     "id": "wearing-8",
+     "level": 2,
+     "q": "What does her Turner Prize video 60 Minutes Silence (1996) show?",
+     "options": [
+      "People dressed as police officers, keeping still for a group portrait",
+      "An empty room",
+      "A ticking clock",
+      "Waves on a beach"
+     ],
+     "explain": "At first it looks like a photo, until small movements give it away.",
+     "reveal": "none"
+    },
+    {
+     "id": "wearing-9",
+     "level": 3,
+     "q": "Which London art school did Gillian Wearing graduate from in 1990?",
+     "options": [
+      "Goldsmiths",
+      "The Royal College of Art",
+      "The Slade",
+      "Central Saint Martins"
+     ],
+     "explain": "Goldsmiths was where many of the Young British Artists studied."
+    },
+    {
+     "id": "wearing-10",
+     "level": 3,
+     "q": "In her Album series (2003 to 2006), whose faces did Wearing recreate with masks?",
+     "options": [
+      "Her own family's",
+      "Film stars'",
+      "Kings and queens of England",
+      "Politicians'"
+     ],
+     "explain": "She recreated old family photos, wearing realistic masks of her relatives and her younger self.",
+     "reveal": "none"
+    },
+    {
+     "id": "wearing-11",
+     "level": 4,
+     "q": "How did Wearing find the people for Confess All On Video?",
+     "options": [
+      "Through an advert in Time Out magazine",
+      "Through a TV talent show",
+      "By knocking on doors",
+      "Through her students"
+     ],
+     "explain": "The advert's words became the work's long title.",
+     "reveal": "wearing-confess"
+    },
+    {
+     "id": "wearing-12",
+     "level": 4,
+     "q": "The Guggenheim in New York gave Wearing her first North American retrospective in 2021 to 2022. What was it called?",
+     "options": [
+      "Wearing Masks",
+      "Signs of the Times",
+      "Ordinary People",
+      "Confessions"
+     ],
+     "explain": "It ran from November 2021 to April 2022."
+    },
+    {
+     "id": "wearing-13",
+     "level": 5,
+     "q": "Wearing's bronze sculpture A Real Birmingham Family (2014) stands outside which building?",
+     "options": [
+      "The Library of Birmingham",
+      "Birmingham New Street station",
+      "Birmingham Cathedral",
+      "Villa Park"
+     ],
+     "explain": "It shows a real local family, chosen to reflect families today.",
+     "reveal": "none"
+    }
+   ]
   }
  }
 }

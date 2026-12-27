@@ -695,6 +695,112 @@
      "explain": "Pop Art turned away from the personal, inward-looking art of Abstract Expressionism to the mass culture all around."
     }
    ]
+  },
+  {
+   "id": "postimpressionism-fauvism",
+   "title": "Post-Impressionist or Fauvist?",
+   "topics": [
+    "postimpressionism",
+    "fauvism"
+   ],
+   "added": "2026-12-27",
+   "cards": [
+    {
+     "title": "Post-Impressionism",
+     "sub": "About 1886 to 1905, France",
+     "art": "cafe-terrace",
+     "text": "Van Gogh, Cézanne, Seurat and Gauguin each went their own way after Impressionism: swirling brushwork, solid simple shapes or tiny dots of colour."
+    },
+    {
+     "title": "Fauvism",
+     "sub": "About 1905 to 1908, France",
+     "art": "matisse-derain",
+     "text": "Matisse, Derain and friends pushed colour further still: pure, bright colour that ignores what things really look like, laid on in bold patches."
+    },
+    {
+     "title": "How to tell them apart",
+     "pair": [
+      "cafe-terrace",
+      "matisse-derain"
+     ],
+     "text": "Strong colour that still mostly follows nature? Post-Impressionist. A green face or a red tree, colour chosen just for its punch? Fauvist."
+    }
+   ],
+   "questions": [
+    {
+     "q": "A 1905 portrait with a bright green stripe down the middle of the face. Which is it?",
+     "options": [
+      "Fauvist",
+      "Post-Impressionist",
+      "Renaissance",
+      "Rococo"
+     ],
+     "explain": "Matisse's portrait of his wife, The Green Stripe, is one of the best-known Fauvist pictures."
+    },
+    {
+     "q": "Which painter was a Post-Impressionist, not a Fauve?",
+     "options": [
+      "Paul Cézanne",
+      "Henri Matisse",
+      "André Derain",
+      "Maurice de Vlaminck"
+     ],
+     "explain": "Cézanne died in 1906. The young Fauves admired him."
+    }
+   ]
+  },
+  {
+   "id": "renaissance-preraphaelites",
+   "title": "Renaissance or Pre-Raphaelite?",
+   "topics": [
+    "renaissance",
+    "preraphaelites"
+   ],
+   "added": "2026-12-27",
+   "cards": [
+    {
+     "title": "The Renaissance",
+     "sub": "About 1400 to 1600, Italy and beyond",
+     "art": "school-athens",
+     "text": "Artists revived the ideas of ancient Greece and Rome: calm, balanced pictures with deep, convincing space and soft, natural light."
+    },
+    {
+     "title": "Pre-Raphaelites",
+     "sub": "From 1848, England",
+     "art": "ophelia",
+     "text": "Young Victorian painters who looked back to art before Raphael: sharp detail everywhere, bright jewel-like colour and scenes from poems and legends."
+    },
+    {
+     "title": "How to tell them apart",
+     "pair": [
+      "school-athens",
+      "ophelia"
+     ],
+     "text": "Grand, balanced space that pulls you deep into the picture? Renaissance. Every leaf and flower sharp, in bright colour, often a scene from a poem? Pre-Raphaelite."
+    }
+   ],
+   "questions": [
+    {
+     "q": "The Pre-Raphaelites took their name from their love of art made before which Renaissance painter?",
+     "options": [
+      "Raphael",
+      "Michelangelo",
+      "Leonardo da Vinci",
+      "Titian"
+     ],
+     "explain": "They admired the bright, detailed art made before his time."
+    },
+    {
+     "q": "When was the Pre-Raphaelite Brotherhood founded?",
+     "options": [
+      "The 1800s",
+      "The 1400s",
+      "The 1500s",
+      "The 1600s"
+     ],
+     "explain": "It was founded in London in 1848, about 300 years after the High Renaissance."
+    }
+   ]
   }
  ]
 }
