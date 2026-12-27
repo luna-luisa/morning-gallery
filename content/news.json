@@ -1,14 +1,81 @@
 {
  "week": "w/c 21 Dec 2026",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "featuredTopics": [
   "auctions",
   "renaissance",
   "baroque",
-  "romanticism",
-  "preraphaelites"
+  "cubism",
+  "abstraction"
  ],
  "items": [
+  {
+   "id": "2026-12-miami-jail-mocaad",
+   "date": "2026-12-24",
+   "topic": "black-figuration",
+   "level": 2,
+   "headline": "Old Miami jail to become African diaspora art museum",
+   "summary": "Miami-Dade County has handed a former women’s jail in Overtown to Miami MoCAAD, a planned museum of contemporary art from the African diaspora.",
+   "question": "Miami’s new museum of African diaspora art will fill a former what?",
+   "options": [
+    "Women’s jail",
+    "Railway station",
+    "Power station",
+    "Cinema"
+   ],
+   "answer": 0,
+   "explain": "The county gave the museum the deed to a women’s detention centre in Overtown that was used from 1978 to 2012, and architect Zena Howard is leading the conversion.",
+   "notes": {
+    "Power station": "Tate Modern in London is the famous museum in a former power station."
+   },
+   "source": "https://hyperallergic.com/former-miami-jail-to-become-museum-for-african-diasporic-art/"
+  },
+  {
+   "id": "2026-12-guernica-zero-euros",
+   "date": "2026-12-23",
+   "topic": "cubism",
+   "level": 2,
+   "headline": "Picasso’s Guernica valued at €0 by the Reina Sofía",
+   "summary": "The Reina Sofía museum in Madrid has listed Picasso’s Guernica at €0 in its inventory, saying its value cannot be worked out.",
+   "question": "Picasso’s Guernica was a response to the bombing of a town in which country?",
+   "options": [
+    "Spain",
+    "France",
+    "Italy",
+    "Portugal"
+   ],
+   "answer": 0,
+   "explain": "Guernica responds to the 1937 bombing of the Basque town of Guernica in the Spanish Civil War, and Picasso painted it that year for Spain’s pavilion at the World’s Fair in Paris.",
+   "notes": {
+    "France": "Picasso lived in Paris and painted Guernica in his studio there, but the town that was bombed is in Spain."
+   },
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/en/7/74/PicassoGuernica.jpg",
+    "artist": "Pablo Picasso",
+    "title": "Guernica",
+    "year": 1937,
+    "place": "Reina Sofía, Madrid",
+    "credit": "Wikipedia",
+    "page": "https://www.museoreinasofia.es/en/collection/artwork/guernica-0"
+   }
+  },
+  {
+   "id": "2026-12-nice-mamac-reopens",
+   "date": "2026-12-22",
+   "topic": "abstraction",
+   "level": 2,
+   "headline": "Nice’s MAMAC reopens with Yves Klein facing Morris Louis",
+   "summary": "MAMAC, the modern art museum in Nice, has reopened six of its nine rooms after nearly three years shut, with Yves Klein and Morris Louis in the first room.",
+   "question": "Yves Klein, born in Nice, gave his name to a shade of which colour?",
+   "options": [
+    "Blue",
+    "Red",
+    "Yellow",
+    "Green"
+   ],
+   "answer": 0,
+   "explain": "Klein registered the recipe for his deep ultramarine, International Klein Blue, in 1960 and used it for many single-colour paintings."
+  },
   {
    "id": "2026-12-rubens-decius-mus-vienna",
    "date": "2026-12-24",
@@ -163,26 +230,6 @@
     "Tate Britain": "Tate Britain in London has other Rossetti women, such as Proserpine and Beata Beatrix."
    },
    "source": "https://news.artnet.com/artnet-bulletin/rossetti-fitzwilliam-museum-2851708"
-  },
-  {
-   "id": "2026-12-vanni-sienese-panels",
-   "date": "2026-12-20",
-   "topic": "auctions",
-   "level": 3,
-   "headline": "Andrea Vanni panels, nearly sold for €200, go to Christie’s",
-   "summary": "Two small panels offered in Germany as 19th-century works for about €200 each are now credited to the 14th-century painter Andrea Vanni, and Christie’s will sell them in New York in February.",
-   "question": "Andrea Vanni, painter of the rediscovered panels, worked mainly in which city?",
-   "options": [
-    "Siena",
-    "Venice",
-    "Naples",
-    "Milan"
-   ],
-   "answer": 0,
-   "explain": "Andrea Vanni was a 14th-century painter from Siena, and these panels were seized in the Nazi era from the Jewish collector Harry Fuld Jr. and sold in 1943.",
-   "notes": {
-    "Venice": "Venice’s great age of painting came later, with Bellini and Titian in the 1400s and 1500s."
-   }
   },
   {
    "id": "2026-12-sistine-white-film",
