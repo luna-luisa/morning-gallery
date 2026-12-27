@@ -168,10 +168,6 @@
   "schiele-physalis": 0.81,
   "kirchner-potsdamer-platz": 1.357,
   "kirchner-soldier": 1.156,
-  "kirchner-street-dresden": 0.754,
-  "marc-blue-horse": 1.339,
-  "gris-breakfast": 1.364,
-  "slodki-cabaret-voltaire-poster": 1.623,
   "saatchi-gallery-chelsea": 0.666,
   "gordon-square-plaques": 1.333,
   "fry-plaque-fitzroy-square": 0.75,
@@ -358,6 +354,16 @@
   "bab-violin": 1.19,
   "bab-flute": 1.309,
   "bab-capture": 1.287,
-  "bab-prometheus": 1.105
+  "bab-prometheus": 1.105,
+  "baselitz-rebel": 1.254,
+  "baselitz-adieu": 0.833,
+  "baselitz-folkdance": 1.004,
+  "baselitz-eagle": 1.362,
+  "baselitz-large-head": 1.159,
+  "baselitz-no-title-1995": 1.573,
+  "wearing-confess": 1.505,
+  "wearing-country": 1.515,
+  "wearing-connected": 1.509,
+  "wearing-signed-on": 1.506
  }
 }

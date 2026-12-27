@@ -5148,7 +5148,13 @@
    "looksLike": [
     "expressionism"
    ],
-   "confuse": "Georg Baselitz painted this in 1965, decades after German Expressionism. He brought its raw style back, which is why he is called a Neo-Expressionist."
+   "confuse": "Georg Baselitz painted this in 1965, decades after German Expressionism. He brought its raw style back, which is why he is called a Neo-Expressionist.",
+   "crop": [
+    0.04,
+    0.005,
+    0.876,
+    1
+   ]
   },
   {
    "id": "baselitz-adieu",
@@ -5198,7 +5204,13 @@
    "hw": 1.362,
    "solo": true,
    "era": "Neo-Expressionism",
-   "hook": "A woodcut. Baselitz made prints and sculpture as well as paintings."
+   "hook": "A woodcut. Baselitz made prints and sculpture as well as paintings.",
+   "crop": [
+    0.056,
+    0.051,
+    0.944,
+    0.899
+   ]
   },
   {
    "id": "baselitz-large-head",
