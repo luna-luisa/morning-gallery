@@ -1,14 +1,35 @@
 {
- "week": "w/c 21 Dec 2026",
- "updated": "2026-12-27",
+ "week": "w/c 28 Dec 2026",
+ "updated": "2026-12-28",
  "featuredTopics": [
   "auctions",
-  "renaissance",
-  "baroque",
   "cubism",
-  "abstraction"
+  "baroque",
+  "installation-art",
+  "preraphaelites"
  ],
  "items": [
+  {
+   "id": "2026-12-bangkok-kunsthalle-pansera",
+   "date": "2026-12-24",
+   "topic": "installation-art",
+   "level": 2,
+   "headline": "Stefano Rabolli Pansera to leave Bangkok Kunsthalle",
+   "summary": "The founding director of the Bangkok Kunsthalle and the Khao Yai Art Forest, a sculpture park in Thailand, will step down as planned in February 2027.",
+   "question": "The Bangkok Kunsthalle opened in 2024 in a former what?",
+   "options": [
+    "Printing warehouse",
+    "Railway station",
+    "Royal palace",
+    "Rice mill"
+   ],
+   "answer": 0,
+   "explain": "The art centre took over the old printing house of the firm Thai Wattana Panich in Bangkok’s Chinatown.",
+   "notes": {
+    "Railway station": "The Musée d’Orsay in Paris is the famous museum in a former railway station."
+   },
+   "source": "https://news.artnet.com/art-world/stefano-rabolli-pansera-bangkok-kunsthalle-2852502"
+  },
   {
    "id": "2026-12-miami-jail-mocaad",
    "date": "2026-12-24",
@@ -230,31 +251,6 @@
     "Tate Britain": "Tate Britain in London has other Rossetti women, such as Proserpine and Beata Beatrix."
    },
    "source": "https://news.artnet.com/artnet-bulletin/rossetti-fitzwilliam-museum-2851708"
-  },
-  {
-   "id": "2026-12-sistine-white-film",
-   "date": "2026-12-20",
-   "topic": "renaissance",
-   "level": 2,
-   "headline": "White film returns to the Sistine Chapel’s frescoes",
-   "summary": "A whitish film has been spotted on 15th-century frescoes in the Sistine Chapel in Vatican City, months after a similar film was cleaned off Michelangelo’s Last Judgement.",
-   "question": "What caused the white film cleaned off the Last Judgement this year?",
-   "options": [
-    "Visitors’ sweat",
-    "Candle smoke",
-    "Sea salt",
-    "Volcanic dust"
-   ],
-   "answer": 0,
-   "explain": "Lactic acid from visitors’ sweat reacted with calcium to form the film, which restorers lifted off with Japanese paper and distilled water.",
-   "notes": {
-    "Candle smoke": "Candle soot and old layers of glue and varnish darkened Michelangelo’s frescoes until a big restoration from 1980 to 1994."
-   },
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/commons/8/82/Sistina-interno.jpg",
-    "photo": true,
-    "title": "The Sistine Chapel, Vatican City"
-   }
   }
  ]
 }
