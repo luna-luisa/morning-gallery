@@ -1,14 +1,37 @@
 {
  "week": "w/c 28 Dec 2026",
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "featuredTopics": [
-  "auctions",
+  "tate",
   "cubism",
   "baroque",
-  "installation-art",
-  "preraphaelites"
+  "auctions",
+  "installation-art"
  ],
  "items": [
+  {
+   "id": "2026-12-tate-liverpool-2027",
+   "date": "2026-12-28",
+   "topic": "tate",
+   "level": 2,
+   "headline": "Tate Liverpool reopens in 2027 with surrealism and Burman",
+   "summary": "Tate Liverpool reopens in autumn 2027 after a £30 million revamp, with a show on surrealism and the stage and a Chila Kumari Singh Burman retrospective.",
+   "question": "Chila Kumari Singh Burman once lit up Tate Britain in London with what?",
+   "options": [
+    "Neon lights",
+    "Candles",
+    "Fireworks",
+    "Projected films"
+   ],
+   "answer": 0,
+   "explain": "In 2020 she covered the front of Tate Britain with neon, unveiled in time for Diwali, the festival of light.",
+   "source": "https://www.tate.org.uk/press/press-releases/tate-liverpool-to-reopen-in-autumn-2027-with-landmark-surrealism-exhibition",
+   "reveal": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Tate_Liverpool_-_geograph.org.uk_-_903501.jpg",
+    "photo": true,
+    "title": "Tate Liverpool"
+   }
+  },
   {
    "id": "2026-12-bangkok-kunsthalle-pansera",
    "date": "2026-12-24",
@@ -170,87 +193,6 @@
    "answer": 0,
    "explain": "Raza moved from India to France in 1950 and lived there for about 60 years, painting works built around the bindu, a dot or circle.",
    "source": "https://www.astaguru.com/auctions/results"
-  },
-  {
-   "id": "2026-12-mieza-aristotle-mosaic",
-   "date": "2026-12-21",
-   "topic": "renaissance",
-   "level": 2,
-   "headline": "Huge mosaic found where Aristotle taught Alexander",
-   "summary": "Archaeologists at Mieza in northern Greece have uncovered a pebble mosaic of about 150 square metres, full of flowers, at the school where Aristotle taught the young Alexander the Great.",
-   "question": "Raphael’s School of Athens puts Aristotle at its centre beside whom?",
-   "options": [
-    "Plato",
-    "Homer",
-    "Virgil",
-    "Dante"
-   ],
-   "answer": 0,
-   "explain": "Raphael painted Aristotle walking beside his teacher Plato at the heart of The School of Athens, a fresco in the Vatican.",
-   "notes": {
-    "Homer": "Raphael painted the poet Homer in another fresco, the Parnassus, in the same Vatican room."
-   },
-   "reveal": "school-athens"
-  },
-  {
-   "id": "2026-12-austen-letter-caroline",
-   "date": "2026-12-21",
-   "topic": "auctions",
-   "level": 2,
-   "headline": "Jane Austen letter fetches £166,400 at Sotheby’s",
-   "summary": "A letter Jane Austen wrote praising a funny story by a young relative sold at Sotheby’s in London for more than double its low estimate.",
-   "question": "Jane Austen’s letter, sold at Sotheby’s in London, was written to whom?",
-   "options": [
-    "Her niece Caroline",
-    "Her sister Cassandra",
-    "Her brother Henry",
-    "Her publisher John Murray"
-   ],
-   "answer": 0,
-   "explain": "Austen wrote to her niece Caroline in July 1815, praising a comic story the girl had written.",
-   "notes": {
-    "Her sister Cassandra": "Cassandra was Jane’s older sister, and more of Austen’s surviving letters are to her than to anyone else."
-   },
-   "source": "https://news.artnet.com/art-world/jane-austen-auction-letters-sothebys-2851851"
-  },
-  {
-   "id": "2026-12-rubaiya-qatar-tabassum-boat",
-   "date": "2026-12-21",
-   "topic": "installation-art",
-   "level": 2,
-   "headline": "Marina Tabassum boat sails into Qatar’s new art festival",
-   "summary": "Rubaiya Qatar, a new art event held every four years, has more than 120 artists at venues across Doha until 30 April 2027.",
-   "question": "Marina Tabassum’s boat in Doha shows pots from a shipwreck off which country?",
-   "options": [
-    "Indonesia",
-    "Norway",
-    "Peru",
-    "Ireland"
-   ],
-   "answer": 0,
-   "explain": "The Cirebon shipwreck, found off Java in Indonesia, carried 10th-century ceramics, and the Bangladeshi architect rings her boat with finds from it.",
-   "source": "https://news.artnet.com/art-world/rubaiya-quadrennial-2842536"
-  },
-  {
-   "id": "2026-12-rossetti-fitzwilliam-copy",
-   "date": "2026-12-21",
-   "topic": "preraphaelites",
-   "level": 2,
-   "headline": "Fitzwilliam’s Rossetti ‘copy’ is the real thing",
-   "summary": "The Fitzwilliam Museum in Cambridge now says an 1863 painting, long thought to be a copy by another artist, was painted by Dante Gabriel Rossetti himself.",
-   "question": "Rossetti’s other version of this Helen of Troy hangs in which museum?",
-   "options": [
-    "Hamburger Kunsthalle",
-    "Tate Britain",
-    "Walker Art Gallery, Liverpool",
-    "Musée d'Orsay, Paris"
-   ],
-   "answer": 0,
-   "explain": "Rossetti’s Helen of Troy of 1863 is in the Hamburger Kunsthalle in Germany, and the Cambridge painting is now seen as his own work too.",
-   "notes": {
-    "Tate Britain": "Tate Britain in London has other Rossetti women, such as Proserpine and Beata Beatrix."
-   },
-   "source": "https://news.artnet.com/artnet-bulletin/rossetti-fitzwilliam-museum-2851708"
   }
  ]
 }
