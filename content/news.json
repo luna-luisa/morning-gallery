@@ -1,14 +1,31 @@
 {
  "week": "w/c 28 Dec 2026",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "featuredTopics": [
   "tate",
+  "abstraction",
   "cubism",
   "baroque",
-  "auctions",
-  "installation-art"
+  "romanticism"
  ],
  "items": [
+  {
+   "id": "2026-12-hassan-al-mulla",
+   "date": "2026-12-27",
+   "topic": "abstraction",
+   "level": 3,
+   "headline": "Qatari painter Hassan Al Mulla dies at 75",
+   "summary": "Hassan Al Mulla, a pioneer of modern painting in Qatar who mixed local heritage with abstraction, has died aged 75.",
+   "question": "Qatari painter Hassan Al Mulla trained at an art college in which city?",
+   "options": [
+    "Baghdad",
+    "Cairo",
+    "Paris",
+    "London"
+   ],
+   "answer": 0,
+   "explain": "Al Mulla studied fine art at the University of Baghdad from 1972 to 1975, and in 1980 helped found Qatar’s Fine Arts Society."
+  },
   {
    "id": "2026-12-tate-liverpool-2027",
    "date": "2026-12-28",
@@ -30,6 +47,26 @@
     "img": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Tate_Liverpool_-_geograph.org.uk_-_903501.jpg",
     "photo": true,
     "title": "Tate Liverpool"
+   }
+  },
+  {
+   "id": "2026-12-david-manzur",
+   "date": "2026-12-24",
+   "topic": "abstraction",
+   "level": 3,
+   "headline": "Colombian painter David Manzur dies at 97",
+   "summary": "David Manzur, one of Colombia’s best-known painters, has died aged 97 in the town of Barichara.",
+   "question": "In the United States, David Manzur was assistant to which sculptor?",
+   "options": [
+    "Naum Gabo",
+    "Auguste Rodin",
+    "Henry Moore",
+    "Constantin Brâncuși"
+   ],
+   "answer": 0,
+   "explain": "Manzur assisted Naum Gabo, a pioneer of Constructivism, and made abstract works from wood, thread and wire before returning to painting saints and horses.",
+   "notes": {
+    "Auguste Rodin": "Rodin died in 1917, twelve years before Manzur was born."
    }
   },
   {
@@ -104,23 +141,6 @@
    }
   },
   {
-   "id": "2026-12-nice-mamac-reopens",
-   "date": "2026-12-22",
-   "topic": "abstraction",
-   "level": 2,
-   "headline": "Nice’s MAMAC reopens with Yves Klein facing Morris Louis",
-   "summary": "MAMAC, the modern art museum in Nice, has reopened six of its nine rooms after nearly three years shut, with Yves Klein and Morris Louis in the first room.",
-   "question": "Yves Klein, born in Nice, gave his name to a shade of which colour?",
-   "options": [
-    "Blue",
-    "Red",
-    "Yellow",
-    "Green"
-   ],
-   "answer": 0,
-   "explain": "Klein registered the recipe for his deep ultramarine, International Klein Blue, in 1960 and used it for many single-colour paintings."
-  },
-  {
    "id": "2026-12-rubens-decius-mus-vienna",
    "date": "2026-12-24",
    "topic": "baroque",
@@ -175,24 +195,6 @@
    "answer": 0,
    "explain": "Oertel painted a woman holding on to a stone cross in a stormy sea, an image that spread widely in prints, and this version may be on public view for the first time in about 160 years.",
    "source": "https://news.artnet.com/art-world/rock-of-ages-painting-winter-show-2852462"
-  },
-  {
-   "id": "2026-12-raza-zamine-astaguru",
-   "date": "2026-12-22",
-   "topic": "auctions",
-   "level": 2,
-   "headline": "S.H. Raza’s Zamine leads Indian art sale with 8 records",
-   "summary": "A sale of modern Indian art by AstaGuru, an auction house in Mumbai, made about ₹171.5 crore and set eight artist records, with S.H. Raza’s Zamine the top lot.",
-   "question": "S.H. Raza, whose Zamine topped the sale, spent about 60 years in which country?",
-   "options": [
-    "France",
-    "Japan",
-    "Brazil",
-    "Egypt"
-   ],
-   "answer": 0,
-   "explain": "Raza moved from India to France in 1950 and lived there for about 60 years, painting works built around the bindu, a dot or circle.",
-   "source": "https://www.astaguru.com/auctions/results"
   }
  ]
 }
