@@ -1,14 +1,48 @@
 {
  "week": "w/c 28 Dec 2026",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "featuredTopics": [
   "tate",
   "abstraction",
-  "cubism",
+  "romanticism",
   "baroque",
-  "romanticism"
+  "installation-art"
  ],
  "items": [
+  {
+   "id": "2026-12-paris-viswanathan",
+   "date": "2026-12-25",
+   "topic": "abstraction",
+   "level": 3,
+   "headline": "Indian painter Paris Viswanathan dies at 86",
+   "summary": "Paris Viswanathan, a Kerala-born painter and filmmaker who made his home in France, has died in Paris aged 86.",
+   "question": "Paris Viswanathan studied art in which Indian city?",
+   "options": [
+    "Chennai",
+    "Mumbai",
+    "Kolkata",
+    "Delhi"
+   ],
+   "answer": 0,
+   "explain": "He trained at the Government College of Fine Arts in Chennai, then called Madras, under K.C.S. Paniker, and was a founding member of the Cholamandal Artists’ Village in 1966 before moving to Paris in 1968."
+  },
+  {
+   "id": "2026-12-sharjah-art-museum",
+   "date": "2026-12-24",
+   "topic": "romanticism",
+   "level": 3,
+   "headline": "Sharjah Art Museum reopens with Barjeel Art Foundation gift",
+   "summary": "Sharjah Art Museum in the United Arab Emirates has reopened, free to visit, with 28 works of Arab art given by the Barjeel Art Foundation.",
+   "question": "Sharjah Art Museum shows Middle East scenes by which Scottish painter?",
+   "options": [
+    "David Roberts",
+    "J.M.W. Turner",
+    "John Constable",
+    "Thomas Gainsborough"
+   ],
+   "answer": 0,
+   "explain": "David Roberts, from Edinburgh, toured Egypt and the Holy Land in 1838 and 1839, and his views are part of the museum’s collection of Orientalist art."
+  },
   {
    "id": "2026-12-hassan-al-mulla",
    "date": "2026-12-27",
@@ -112,35 +146,6 @@
    "source": "https://hyperallergic.com/former-miami-jail-to-become-museum-for-african-diasporic-art/"
   },
   {
-   "id": "2026-12-guernica-zero-euros",
-   "date": "2026-12-23",
-   "topic": "cubism",
-   "level": 2,
-   "headline": "Picasso’s Guernica valued at €0 by the Reina Sofía",
-   "summary": "The Reina Sofía museum in Madrid has listed Picasso’s Guernica at €0 in its inventory, saying its value cannot be worked out.",
-   "question": "Picasso’s Guernica was a response to the bombing of a town in which country?",
-   "options": [
-    "Spain",
-    "France",
-    "Italy",
-    "Portugal"
-   ],
-   "answer": 0,
-   "explain": "Guernica responds to the 1937 bombing of the Basque town of Guernica in the Spanish Civil War, and Picasso painted it that year for Spain’s pavilion at the World’s Fair in Paris.",
-   "notes": {
-    "France": "Picasso lived in Paris and painted Guernica in his studio there, but the town that was bombed is in Spain."
-   },
-   "reveal": {
-    "img": "https://upload.wikimedia.org/wikipedia/en/7/74/PicassoGuernica.jpg",
-    "artist": "Pablo Picasso",
-    "title": "Guernica",
-    "year": 1937,
-    "place": "Reina Sofía, Madrid",
-    "credit": "Wikipedia",
-    "page": "https://www.museoreinasofia.es/en/collection/artwork/guernica-0"
-   }
-  },
-  {
    "id": "2026-12-rubens-decius-mus-vienna",
    "date": "2026-12-24",
    "topic": "baroque",
@@ -177,24 +182,6 @@
    ],
    "answer": 0,
    "explain": "The temple stands on Aegina, an island near Athens, and Turner imagined it rebuilt in its prime; today it is known as the Temple of Aphaia."
-  },
-  {
-   "id": "2026-12-oertel-rock-of-ages",
-   "date": "2026-12-23",
-   "topic": "art-fairs",
-   "level": 2,
-   "headline": "Johannes Oertel’s 1867 Rock of Ages resurfaces",
-   "summary": "An 1867 Rock of Ages by Johannes Oertel, which the dealer says is the earliest large version of a 19th-century hit image, will be offered for $350,000 at the Winter Show in New York in January.",
-   "question": "Johannes Oertel’s Rock of Ages shows a woman clinging to what?",
-   "options": [
-    "A stone cross",
-    "A ship’s mast",
-    "An anchor",
-    "A lighthouse"
-   ],
-   "answer": 0,
-   "explain": "Oertel painted a woman holding on to a stone cross in a stormy sea, an image that spread widely in prints, and this version may be on public view for the first time in about 160 years.",
-   "source": "https://news.artnet.com/art-world/rock-of-ages-painting-winter-show-2852462"
   }
  ]
 }
