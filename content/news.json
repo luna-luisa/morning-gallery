@@ -1,14 +1,88 @@
 {
  "week": "w/c 28 Dec 2026",
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "featuredTopics": [
+  "installation-art",
+  "abexp",
+  "art-fairs",
   "tate",
-  "abstraction",
-  "romanticism",
-  "baroque",
-  "installation-art"
+  "abstraction"
  ],
  "items": [
+  {
+   "id": "2027-01-pollock-public-domain",
+   "date": "2027-01-01",
+   "topic": "abexp",
+   "level": 2,
+   "headline": "Jackson Pollock’s paintings are now free of copyright",
+   "summary": "From 1 January, works by artists who died in 1956, including Jackson Pollock, Emil Nolde and Lyonel Feininger, are out of copyright in the UK and the EU.",
+   "question": "Why are Jackson Pollock’s works now free of copyright in the UK?",
+   "options": [
+    "He died 70 years ago",
+    "His family gave up the rights",
+    "A museum bought the rights",
+    "A court cancelled them"
+   ],
+   "answer": 0,
+   "explain": "In the UK and the EU, copyright in an artwork lasts until the end of the 70th year after the artist’s death, and Pollock died in a car crash in 1956.",
+   "reveal": "pollock-yellow-islands"
+  },
+  {
+   "id": "2026-12-nnena-kalu-dame",
+   "date": "2026-12-30",
+   "topic": "installation-art",
+   "level": 2,
+   "headline": "Turner Prize winner Nnena Kalu made a dame",
+   "summary": "Nnena Kalu, who won the Turner Prize in 2025, has been made a dame in the New Year Honours.",
+   "question": "Nnena Kalu makes her sculptures mainly by doing what?",
+   "options": [
+    "Wrapping and binding materials",
+    "Carving marble",
+    "Casting bronze",
+    "Blowing glass"
+   ],
+   "answer": 0,
+   "explain": "Kalu builds large sculptures by wrapping, binding and layering materials, and has worked with the studio ActionSpace for nearly 30 years.",
+   "source": "https://www.gov.uk/government/publications/new-year-honours-list-2027-high-awards/new-year-honours-list-2027-high-awards-html"
+  },
+  {
+   "id": "2026-12-mark-coreth-mbe",
+   "date": "2026-12-30",
+   "topic": "modern-british",
+   "level": 3,
+   "headline": "Animal sculptor Mark Coreth given an MBE",
+   "summary": "Mark Coreth, a British sculptor of wild animals in bronze who died in December, is among those given an MBE in the New Year Honours.",
+   "question": "Mark Coreth’s bronze The Waterhole is at which London museum?",
+   "options": [
+    "Natural History Museum",
+    "British Museum",
+    "Science Museum",
+    "National Gallery"
+   ],
+   "answer": 0,
+   "explain": "His Millennium sculpture there gathers more than 50 African animals around a waterhole."
+  },
+  {
+   "id": "2026-12-art-cologne-60",
+   "date": "2026-12-31",
+   "topic": "art-fairs",
+   "level": 2,
+   "headline": "Art Cologne to hold its 60th edition in a new hall",
+   "summary": "Art Cologne in Germany holds its 60th edition from 28 to 31 October 2027, moving to a new hall on the same grounds.",
+   "question": "Art Cologne, first held in 1967, is known as what?",
+   "options": [
+    "The world’s oldest modern art fair",
+    "The world’s biggest art fair",
+    "Germany’s only art fair",
+    "Europe’s newest art fair"
+   ],
+   "answer": 0,
+   "explain": "Founded by the dealers Hein Stünke and Rudolf Zwirner as the Kölner Kunstmarkt, it is regarded as the oldest fair for modern and contemporary art.",
+   "notes": {
+    "The world’s biggest art fair": "Art Basel in Switzerland is usually seen as the leading art fair."
+   },
+   "source": "https://www.artcologne.com"
+  },
   {
    "id": "2026-12-paris-viswanathan",
    "date": "2026-12-25",
@@ -25,23 +99,6 @@
    ],
    "answer": 0,
    "explain": "He trained at the Government College of Fine Arts in Chennai, then called Madras, under K.C.S. Paniker, and was a founding member of the Cholamandal Artists’ Village in 1966 before moving to Paris in 1968."
-  },
-  {
-   "id": "2026-12-sharjah-art-museum",
-   "date": "2026-12-24",
-   "topic": "romanticism",
-   "level": 3,
-   "headline": "Sharjah Art Museum reopens with Barjeel Art Foundation gift",
-   "summary": "Sharjah Art Museum in the United Arab Emirates has reopened, free to visit, with 28 works of Arab art given by the Barjeel Art Foundation.",
-   "question": "Sharjah Art Museum shows Middle East scenes by which Scottish painter?",
-   "options": [
-    "David Roberts",
-    "J.M.W. Turner",
-    "John Constable",
-    "Thomas Gainsborough"
-   ],
-   "answer": 0,
-   "explain": "David Roberts, from Edinburgh, toured Egypt and the Holy Land in 1838 and 1839, and his views are part of the museum’s collection of Orientalist art."
   },
   {
    "id": "2026-12-hassan-al-mulla",
@@ -82,106 +139,6 @@
     "photo": true,
     "title": "Tate Liverpool"
    }
-  },
-  {
-   "id": "2026-12-david-manzur",
-   "date": "2026-12-24",
-   "topic": "abstraction",
-   "level": 3,
-   "headline": "Colombian painter David Manzur dies at 97",
-   "summary": "David Manzur, one of Colombia’s best-known painters, has died aged 97 in the town of Barichara.",
-   "question": "In the United States, David Manzur was assistant to which sculptor?",
-   "options": [
-    "Naum Gabo",
-    "Auguste Rodin",
-    "Henry Moore",
-    "Constantin Brâncuși"
-   ],
-   "answer": 0,
-   "explain": "Manzur assisted Naum Gabo, a pioneer of Constructivism, and made abstract works from wood, thread and wire before returning to painting saints and horses.",
-   "notes": {
-    "Auguste Rodin": "Rodin died in 1917, twelve years before Manzur was born."
-   }
-  },
-  {
-   "id": "2026-12-bangkok-kunsthalle-pansera",
-   "date": "2026-12-24",
-   "topic": "installation-art",
-   "level": 2,
-   "headline": "Stefano Rabolli Pansera to leave Bangkok Kunsthalle",
-   "summary": "The founding director of the Bangkok Kunsthalle and the Khao Yai Art Forest, a sculpture park in Thailand, will step down as planned in February 2027.",
-   "question": "The Bangkok Kunsthalle opened in 2024 in a former what?",
-   "options": [
-    "Printing warehouse",
-    "Railway station",
-    "Royal palace",
-    "Rice mill"
-   ],
-   "answer": 0,
-   "explain": "The art centre took over the old printing house of the firm Thai Wattana Panich in Bangkok’s Chinatown.",
-   "notes": {
-    "Railway station": "The Musée d’Orsay in Paris is the famous museum in a former railway station."
-   },
-   "source": "https://news.artnet.com/art-world/stefano-rabolli-pansera-bangkok-kunsthalle-2852502"
-  },
-  {
-   "id": "2026-12-miami-jail-mocaad",
-   "date": "2026-12-24",
-   "topic": "black-figuration",
-   "level": 2,
-   "headline": "Old Miami jail to become African diaspora art museum",
-   "summary": "Miami-Dade County has handed a former women’s jail in Overtown to Miami MoCAAD, a planned museum of contemporary art from the African diaspora.",
-   "question": "Miami’s new museum of African diaspora art will fill a former what?",
-   "options": [
-    "Women’s jail",
-    "Railway station",
-    "Power station",
-    "Cinema"
-   ],
-   "answer": 0,
-   "explain": "The county gave the museum the deed to a women’s detention centre in Overtown that was used from 1978 to 2012, and architect Zena Howard is leading the conversion.",
-   "notes": {
-    "Power station": "Tate Modern in London is the famous museum in a former power station."
-   },
-   "source": "https://hyperallergic.com/former-miami-jail-to-become-museum-for-african-diasporic-art/"
-  },
-  {
-   "id": "2026-12-rubens-decius-mus-vienna",
-   "date": "2026-12-24",
-   "topic": "baroque",
-   "level": 2,
-   "headline": "Rubens’s restored Decius Mus paintings reunited in Vienna",
-   "summary": "All eight of Rubens’s newly restored Decius Mus paintings go on show together at the Liechtenstein Garden Palace in Vienna from 29 January 2027.",
-   "question": "Rubens painted his Decius Mus series as designs for what?",
-   "options": [
-    "Tapestries",
-    "Stained glass windows",
-    "Ceiling frescoes",
-    "Book illustrations"
-   ],
-   "answer": 0,
-   "explain": "The eight paintings of 1616 to 1617 were designs for large wall tapestries telling the story of the Roman general Decius Mus.",
-   "notes": {
-    "Ceiling frescoes": "Rubens did paint a famous ceiling, at the Banqueting House in London, but in oil on canvas rather than as a fresco."
-   },
-   "source": "https://www.palaisliechtenstein.com/en/news/news-details/238/special-exhibition-2027destined-for-grandeurdecius-mus-and-the-battle-at-mount-vesuvius.html"
-  },
-  {
-   "id": "2026-12-turner-temple-jupiter",
-   "date": "2026-12-24",
-   "topic": "romanticism",
-   "level": 3,
-   "headline": "Turner’s Greek temple painting leads Sotheby’s at up to $20m",
-   "summary": "Turner’s The Temple of Jupiter Panellenius, Restored has the highest estimate, $15 to $20 million, in Sotheby’s Old Masters sale in New York on 4 February.",
-   "question": "The Greek temple in Turner’s painting stands on which island?",
-   "options": [
-    "Aegina",
-    "Crete",
-    "Rhodes",
-    "Corfu"
-   ],
-   "answer": 0,
-   "explain": "The temple stands on Aegina, an island near Athens, and Turner imagined it rebuilt in its prime; today it is known as the Temple of Aphaia."
   }
  ]
 }
