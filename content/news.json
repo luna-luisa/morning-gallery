@@ -1,14 +1,50 @@
 {
  "week": "w/c 28 Dec 2026",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "featuredTopics": [
-  "installation-art",
   "abexp",
-  "art-fairs",
+  "surrealism",
+  "mary-cassatt",
   "tate",
-  "abstraction"
+  "installation-art"
  ],
  "items": [
+  {
+   "id": "2027-01-dali-us-public-domain",
+   "date": "2027-01-01",
+   "topic": "surrealism",
+   "level": 2,
+   "headline": "Dalí’s melting clocks enter the US public domain",
+   "summary": "Works from 1931, including Salvador Dalí’s The Persistence of Memory, came out of copyright in the United States on 1 January, though Dalí is still in copyright in Europe.",
+   "question": "Which New York museum owns Dalí’s The Persistence of Memory?",
+   "options": [
+    "Museum of Modern Art, New York",
+    "Metropolitan Museum of Art, New York",
+    "Guggenheim Museum, New York",
+    "Whitney Museum of American Art, New York"
+   ],
+   "answer": 0,
+   "explain": "MoMA was given the small painting, just 24 by 33 cm, in 1934, three years after Dalí painted it."
+  },
+  {
+   "id": "2027-01-cassatt-chicago-closes",
+   "date": "2027-01-02",
+   "topic": "mary-cassatt",
+   "level": 2,
+   "headline": "Mary Cassatt survey in Chicago ends on 3 January",
+   "summary": "A show of about 70 works by Mary Cassatt, mostly from after the last Impressionist exhibition in 1886, ends at the Art Institute of Chicago on 3 January.",
+   "question": "Which museum is ending its big Mary Cassatt show on 3 January?",
+   "options": [
+    "Art Institute of Chicago",
+    "Museum of Modern Art, New York",
+    "San Francisco Museum of Modern Art",
+    "Museum of Contemporary Art Chicago"
+   ],
+   "answer": 0,
+   "explain": "The Art Institute of Chicago’s show looked at Cassatt after Impressionism, with its own The Child’s Bath, pictured, at its heart.",
+   "source": "https://www.artic.edu/press/press-releases/423/mary-cassatt-after-impressionism",
+   "reveal": "childs-bath"
+  },
   {
    "id": "2027-01-pollock-public-domain",
    "date": "2027-01-01",
@@ -82,23 +118,6 @@
     "The world’s biggest art fair": "Art Basel in Switzerland is usually seen as the leading art fair."
    },
    "source": "https://www.artcologne.com"
-  },
-  {
-   "id": "2026-12-paris-viswanathan",
-   "date": "2026-12-25",
-   "topic": "abstraction",
-   "level": 3,
-   "headline": "Indian painter Paris Viswanathan dies at 86",
-   "summary": "Paris Viswanathan, a Kerala-born painter and filmmaker who made his home in France, has died in Paris aged 86.",
-   "question": "Paris Viswanathan studied art in which Indian city?",
-   "options": [
-    "Chennai",
-    "Mumbai",
-    "Kolkata",
-    "Delhi"
-   ],
-   "answer": 0,
-   "explain": "He trained at the Government College of Fine Arts in Chennai, then called Madras, under K.C.S. Paniker, and was a founding member of the Cholamandal Artists’ Village in 1966 before moving to Paris in 1968."
   },
   {
    "id": "2026-12-hassan-al-mulla",
